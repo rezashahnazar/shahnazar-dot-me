@@ -1,3 +1,5 @@
+import type { Sign } from "@/drawings/icons";
+
 export type Locale = "en" | "fa";
 
 export interface Position {
@@ -33,13 +35,25 @@ export interface Role {
 }
 
 /** One reason to write to him, named the way the person asking would name it. */
+/** Each service has its own drawing, so the names are fixed. */
+export type Service =
+  | "ai-in-medicine"
+  | "ai-agent-workshops"
+  | "ai-products"
+  | "medical-films"
+  | "ecg-teaching"
+  | "talks";
+
 export interface HelpItem {
-  id: string;
+  id: Service;
   title: string;
   body: string;
   /** Subject line of the email it opens. */
   subject: string;
 }
+
+/** A line with the sign that stands beside it. */
+export type Signed = [sign: Sign, text: string];
 
 export interface Session {
   date: [day: string, month: string];
@@ -65,6 +79,7 @@ export interface PageContent {
     course: string;
     background: string;
     publications: string;
+    music: string;
     films: string;
     contact: string;
   };
@@ -102,8 +117,18 @@ export interface PageContent {
     register: string;
     loopLabel: string;
     sessions: Session[];
-    included: { heading: string; items: string[] };
-    needed: { heading: string; items: string[] };
+    included: { heading: string; items: Signed[] };
+    needed: { heading: string; items: Signed[] };
+  };
+  /** The dates are in life.ts. */
+  life: {
+    heading: string;
+    leads: Record<"medicine" | "teaching" | "software" | "music", string>;
+    hint: string;
+    /** The accessible name of the years, which work like a slider. */
+    slider: string;
+    /** What stands between two schools in one row. */
+    and: string;
   };
   medicine: EntryGroup;
   teaching: EntryGroup;
@@ -111,6 +136,14 @@ export interface PageContent {
   books: EntryGroup;
   papers: EntryGroup;
   talks: EntryGroup;
-  end: { email: string };
+  /** The songs are in songs.ts. `stages` name the five parts of the drawing. */
+  music: {
+    heading: string;
+    lead: string;
+    stages: string[];
+    listen: string;
+    score: { heading: string; body: string; play: string; stop: string; reel: string };
+  };
+  end: { email: string; copy: string; copied: string };
   missing: { heading: string; body: string; back: string };
 }

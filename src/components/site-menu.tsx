@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Strip } from "@/drawings/strip";
 
 interface Props {
   label: string;
@@ -27,7 +28,7 @@ export function SiteMenu({ label, items }: Props) {
       <dialog
         ref={ref}
         aria-label={label}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-night p-5 text-ink"
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-x-clip bg-night p-5 text-ink"
       >
         <form method="dialog" className="flex justify-end">
           <button aria-label="Close" className="-me-3 -mt-2 grid size-11 place-items-center">
@@ -45,6 +46,9 @@ export function SiteMenu({ label, items }: Props) {
             </li>
           ))}
         </ul>
+        <div className="absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+1.75rem)]" dir="ltr">
+          <Strip />
+        </div>
       </dialog>
     </div>
   );

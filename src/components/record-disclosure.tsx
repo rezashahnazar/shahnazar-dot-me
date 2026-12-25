@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { ink, type Subject } from "@/pulse/ink";
 
 interface Props {
   id?: string;
   open: boolean;
+  subject: Subject;
   heading: ReactNode;
   children: ReactNode;
 }
 
 /** Folds on phones and unfolds when a link leads to it. On a wide screen it is always open. */
-export function RecordDisclosure({ id, open, heading, children }: Props) {
+export function RecordDisclosure({ id, open, subject, heading, children }: Props) {
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export function RecordDisclosure({ id, open, heading, children }: Props) {
   }, [id]);
 
   return (
-    <details ref={ref} id={id} open={open} className="record group/record border-t border-hair">
+    <details ref={ref} id={id} open={open} className="record strand group/record" style={{ color: ink[subject] }}>
       <summary className="flex min-h-[4.5rem] cursor-pointer items-center justify-between gap-4 text-ink lg:cursor-default">
         {heading}
         <svg
@@ -44,7 +46,7 @@ export function RecordDisclosure({ id, open, heading, children }: Props) {
           <path d="M10 3v14" className="group-open/record:hidden" />
         </svg>
       </summary>
-      <div className="pb-10 pt-1">{children}</div>
+      <div className="pb-10 pt-1 text-body">{children}</div>
     </details>
   );
 }

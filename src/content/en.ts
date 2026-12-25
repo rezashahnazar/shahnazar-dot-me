@@ -19,6 +19,7 @@ export const en: PageContent = {
     course: "Course",
     background: "Background",
     publications: "Publications",
+    music: "Music",
     films: "Films",
     contact: "Contact",
   },
@@ -43,7 +44,7 @@ export const en: PageContent = {
   help: {
     heading: "What I can **help with.**",
     about:
-      "I am a cardiologist who builds software. I trained at Tehran Heart Center and I lead the technology team of the marketing department at Digikala, Iran’s largest online marketplace. I teach live courses on AI agents, have written five books, and make short medical films.",
+      "I am a cardiologist who builds software. I trained at Tehran Heart Center and I lead the technology team of the marketing department at Digikala, Iran’s largest online marketplace. I teach live courses on AI agents, have written five books, and make short medical films. I have also composed and produced songs.",
     items: [
       {
         id: "ai-in-medicine",
@@ -128,20 +129,27 @@ export const en: PageContent = {
     included: {
       heading: "Included",
       items: [
-        "Six hours of live classes with questions and answers",
-        "A recording of each session within 48 hours",
-        "Ready files: instructions, message protocol, mistakes log and report template",
-        "A Telegram group for questions and exercises",
+        ["live", "Six hours of live classes with questions and answers"],
+        ["recording", "A recording of each session within 48 hours"],
+        ["files", "Ready files: instructions, message protocol, mistakes log and report template"],
+        ["group", "A Telegram group for questions and exercises"],
       ],
     },
     needed: {
       heading: "What you need",
       items: [
-        "No coding",
-        "A Mac or Windows laptop and a stable connection",
-        "A Claude or ChatGPT account. The full exercises need a paid plan, which the price does not include.",
+        ["words", "No coding"],
+        ["laptop", "A Mac or Windows laptop and a stable connection"],
+        ["account", "A Claude or ChatGPT account. The full exercises need a paid plan, which the price does not include."],
       ],
     },
+  },
+  life: {
+    heading: "Four lines that **meet.**",
+    leads: { medicine: "Medicine", teaching: "Teaching", software: "Software", music: "Music" },
+    hint: "Slide across the years to read any of them.",
+    slider: "Year",
+    and: ", ",
   },
   work: {
     heading: "Work",
@@ -205,7 +213,7 @@ export const en: PageContent = {
     heading: "Teaching",
     entries: [
       {
-        period: "2025 to now",
+        period: "2026 to now",
         title: "ECG Nightclub",
         note: "Online sessions on the ECG and clinical cardiology, with fellow cardiologists from Tehran Heart Center.",
       },
@@ -278,8 +286,23 @@ export const en: PageContent = {
       },
     ],
   },
+  music: {
+    heading: "From the first melody to **the master.**",
+    lead: "Music came before the films. I composed, arranged, mixed and mastered these songs, and sang two of them.",
+    stages: ["Melody", "Arrangement", "Voice", "Mix", "Master"],
+    listen: "Listen",
+    score: {
+      heading: "This orchestra plays **his ECG.**",
+      body: "That background goes into the scores of my films. In this one every ECG lead has its own note and his heartbeat sets the tempo. The gold note is wrong from the start. In these thirteen seconds it goes home.",
+      play: "Hear the thirteen seconds",
+      stop: "Stop",
+      reel: "How the score was built",
+    },
+  },
   end: {
     email: "For teaching, talks and collaborations",
+    copy: "Copy the address",
+    copied: "Copied",
   },
   missing: {
     heading: "This page doesn’t exist",

@@ -2,6 +2,7 @@ import type { PageContent } from "@/content/types";
 import { Dots, Pair } from "./brand";
 import { LanguageLink } from "./language-link";
 import { SiteMenu } from "./site-menu";
+import { SiteNav } from "./site-nav";
 
 interface Props {
   content: PageContent;
@@ -15,6 +16,7 @@ export function SiteHeader({ content, showCourse }: Props) {
     ...(showCourse ? [{ href: "#course", label: nav.course }] : []),
     { href: "#background", label: nav.background },
     { href: "#publications", label: nav.publications },
+    { href: "#music", label: nav.music },
     { href: "#films", label: nav.films },
     { href: "#contact", label: nav.contact },
   ];
@@ -27,17 +29,7 @@ export function SiteHeader({ content, showCourse }: Props) {
           <Pair name={hero.name} className="site-header-name" />
         </a>
         <div className="flex items-center gap-4 lg:gap-7">
-          <nav className="hidden lg:block">
-            <ul className="flex gap-7">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="inline-flex min-h-11 items-center hover:text-ink">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <SiteNav items={items} />
           <LanguageLink {...otherLanguage} />
           <SiteMenu label={nav.label} items={items} />
         </div>

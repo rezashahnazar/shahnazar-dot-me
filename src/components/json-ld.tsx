@@ -1,6 +1,7 @@
 import portrait from "@/assets/portrait.webp";
 import { course, courseIsOpen } from "@/content/course";
 import { medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
+import { songs } from "@/content/songs";
 import type { PageContent } from "@/content/types";
 import { plain } from "@/lib/markdown";
 
@@ -43,6 +44,7 @@ export function JsonLd({ content }: { content: PageContent }) {
       "Software engineering",
       "Medical education",
       "Medical films",
+      "Music composition and production",
       "Genetics",
       "Biostatistics",
     ],
@@ -112,6 +114,23 @@ export function JsonLd({ content }: { content: PageContent }) {
       author: { "@id": personId },
       publisher: { "@type": "Organization", name: book.at },
       sameAs: book.href,
+    })),
+    ...songs.map((song) => ({
+      "@type": "MusicRecording",
+      name: song.title,
+      alternateName: song.latin,
+      inLanguage: "fa",
+      dateCreated: song.created,
+      byArtist: song.singer
+        ? [{ "@type": "Person", name: song.singer }, { "@id": personId }]
+        : { "@id": personId },
+      recordingOf: {
+        "@type": "MusicComposition",
+        name: song.title,
+        composer: { "@id": personId },
+        lyricist: { "@type": "Person", name: song.poet },
+      },
+      url: song.href,
     })),
     ...content.papers.entries.map((paper) => ({
       "@type": "ScholarlyArticle",

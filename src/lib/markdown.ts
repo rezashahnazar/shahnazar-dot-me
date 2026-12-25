@@ -1,6 +1,8 @@
 import { course, courseIsOpen } from "@/content/course";
-import { films, openCall } from "@/content/films";
+import { films, openCall, scoreReel } from "@/content/films";
 import { medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
+import { digits, moments, roles, yearOf } from "@/content/life";
+import { songs } from "@/content/songs";
 import type { Entry, EntryGroup, PageContent } from "@/content/types";
 
 /** A heading as plain text: no marks for heavy or gold, no closing full stop. */
@@ -21,6 +23,24 @@ function group({ heading, lead, entries, more }: EntryGroup) {
   return `## ${title}\n\n${list([...entries, ...(more?.entries ?? [])].map(entry))}`;
 }
 
+/** Every role and event with its years, oldest first. */
+function timeline(content: PageContent) {
+  const { locale, life } = content;
+  const year = (time: number) => digits(yearOf(time, locale), locale);
+  const [until, now] = locale === "fa" ? ["تا", "اکنون"] : ["to", "now"];
+  const rows = [
+    ...roles.map(({ subject, from, to, title, at }) => {
+      const years = to && year(from) === year(to) ? year(from) : `${year(from)} ${until} ${to ? year(to) : now}`;
+      return { from, text: `${years}: ${[title[locale], at?.[locale]].filter(Boolean).join(life.and)} (${life.leads[subject]})` };
+    }),
+    ...moments.map(({ subject, on, title }) => ({
+      from: on,
+      text: `${year(on)}: ${title[locale]} (${life.leads[subject]})`,
+    })),
+  ];
+  return list(rows.sort((a, b) => a.from - b.from).map((row) => row.text));
+}
+
 /** The whole page as Markdown, from the same content as the HTML, so the two never drift apart. */
 export function pageMarkdown(content: PageContent): string {
   const { hero, help, meta, otherLanguage } = content;
@@ -39,10 +59,24 @@ export function pageMarkdown(content: PageContent): string {
         ...c.sessions.map(
           (s) => `### ${s.title}\n\n${s.date.join(" ")}. ${s.when.join(" ")}\n\n${list(s.topics)}`,
         ),
-        `### ${c.included.heading}\n\n${list(c.included.items)}`,
-        `### ${c.needed.heading}\n\n${list(c.needed.items)}`,
+        `### ${c.included.heading}\n\n${list(c.included.items.map(([, text]) => text))}`,
+        `### ${c.needed.heading}\n\n${list(c.needed.items.map(([, text]) => text))}`,
       ].join("\n\n"),
+    `## ${plain(content.life.heading)}\n\n${timeline(content)}`,
     ...[content.medicine, content.work, content.teaching, content.books, content.papers, content.talks].map(group),
+    [
+      `## ${content.nav.music}: ${plain(content.music.heading)}`,
+      content.music.lead,
+      list(
+        songs.map((song) => {
+          const title = content.locale === "en" ? `${song.latin} (${song.title})` : song.title;
+          const facts = [song.note[content.locale].replace(/\.$/, ""), song.year?.[content.locale]];
+          return `${link(title, song.href)}. ${facts.filter(Boolean).join(". ")}`;
+        }),
+      ),
+      `### ${plain(content.music.score.heading)}`,
+      `${content.music.score.body} ${link(content.music.score.reel, scoreReel)}`,
+    ].join("\n\n"),
     [
       `## ${plain(content.films.heading)}`,
       content.films.approach && `${plain(content.films.approach)}.`,
@@ -88,6 +122,7 @@ ${list(en.help.items.map((item) => `${link(plain(item.title), at(item.id))}: ${i
 - ${link("Cardiology specialty in the public register of the Medical Council of Iran", medicalRegister)}
 - ${link(syncopeAi.name.en, syncopeAi.href)}: ${en.work.entries.find((item) => item.href === syncopeAi.href)?.note}
 - ${link("Books, papers and interviews", at("publications"))}
+- ${link("Songs he composed and produced", at("music"))}
 - ${link("Medical films", at("films"))}
 ${courseIsOpen() ? `- ${link(`Course open for registration: ${course.title}`, at("course"))}\n` : ""}
 ## Profiles

@@ -8,7 +8,7 @@ import { Rich } from "./rich";
 /** The films, as one part of the page: the newest case to answer, then four more. */
 export function FilmsSection({ films }: { films: PageContent["films"] }) {
   return (
-    <section id="films" className="pt-24 lg:pt-32">
+    <section id="films" className="pt-28 lg:pt-40">
       <div className="page">
         <h2 className="type-title max-w-[17em]">
           <Rich>{films.heading}</Rich>

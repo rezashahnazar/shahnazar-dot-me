@@ -1,4 +1,5 @@
 import type { Entry, EntryGroup } from "@/content/types";
+import type { Subject } from "@/pulse/ink";
 import { RecordDisclosure } from "./record-disclosure";
 
 function Item({ entry, latin }: { entry: Entry; latin: boolean }) {
@@ -50,6 +51,7 @@ function Item({ entry, latin }: { entry: Entry; latin: boolean }) {
 
 interface Props {
   id?: string;
+  subject: Subject;
   group: EntryGroup;
   latin?: boolean;
   /** Open on phones too. Every column is open on a wide screen. */
@@ -57,7 +59,7 @@ interface Props {
 }
 
 /** One column of dated facts: study, teaching, work, books, papers or talks. */
-export function RecordColumn({ id, group, latin = false, open = false }: Props) {
+export function RecordColumn({ id, subject, group, latin = false, open = false }: Props) {
   const list = (entries: Entry[]) =>
     entries.map((entry) => (
       <Item key={`${entry.title}${entry.at ?? ""}${entry.period}`} entry={entry} latin={latin} />
@@ -66,6 +68,7 @@ export function RecordColumn({ id, group, latin = false, open = false }: Props) 
   return (
     <RecordDisclosure
       id={id}
+      subject={subject}
       open={open}
       heading={
         <h2 className="type-heading">

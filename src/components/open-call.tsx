@@ -1,28 +1,66 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import waiting from "@/assets/clips/waiting.webp";
 import { openCall } from "@/content/films";
 import { Dots, Pair } from "./brand";
+import { Clip, allowed, play, useAmbient } from "./clip";
 import { Rich } from "./rich";
 
+type Scene = "waiting" | "answer" | "held";
+
 /**
- * The series' own gesture, on the page: the evidence, then "Your call." The page
- * never says which call is right. That is the film's job.
+ * The series' own gesture, on the page: the evidence, then "Your call." She waits until the
+ * visitor makes it, breathing 29 times a minute as on her monitor. Then the light goes round
+ * her, as in the film. The page never says which call is right. That is the film's job.
  */
 export function OpenCall() {
   const [choice, setChoice] = useState<string>();
+  const [scene, setScene] = useState<Scene>("waiting");
+  const wait = useRef<HTMLVideoElement>(null);
+  const answer = useRef<HTMLVideoElement>(null);
+  useAmbient(wait, 0.2);
+
+  const call = (option: string) => {
+    setChoice(option);
+    const clip = answer.current;
+    // Without footage (reduced motion, saved data) the last picture is the whole answer.
+    if (!clip || !allowed()) return setScene("held");
+    clip.currentTime = 0;
+    clip.addEventListener("playing", () => setScene("answer"), { once: true });
+    play(clip);
+  };
+  const reopen = () => {
+    setChoice(undefined);
+    setScene("waiting");
+    play(wait.current);
+  };
+
+  const layer = "absolute inset-0 size-full object-cover object-[50%_20%]";
 
   return (
     <div lang="en" dir="ltr" className="relative overflow-hidden">
-      <div className="art-into-night relative aspect-square w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
-        <Image
-          src={openCall.art}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 62vw, 100vw"
-          className="object-cover object-top"
+      <div className="art-into-night relative aspect-[1.1] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
+        <Image src={waiting} alt="" sizes="(min-width: 1024px) 62vw, 100vw" className={layer} />
+        <Clip name="waiting" videoRef={wait} className={`${layer} ${scene === "waiting" ? "" : "invisible"}`} />
+        <Clip
+          name="answer"
+          loop={false}
+          videoRef={answer}
+          onEnded={() => setScene("held")}
+          className={`${layer} ${scene === "waiting" ? "invisible" : ""}`}
         />
+        {/* The cut the sweep has been building to. Loaded with the choice, so it is ready in time. */}
+        {choice && (
+          <Image
+            src={openCall.art}
+            alt=""
+            loading="eager"
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className={`absolute inset-0 size-full object-cover object-top ${scene === "held" ? "" : "invisible"}`}
+          />
+        )}
       </div>
 
       <div className="page relative -mt-8 pb-14 lg:mt-0 lg:flex lg:min-h-[46rem] lg:flex-col lg:justify-center lg:py-24">
@@ -52,7 +90,7 @@ export function OpenCall() {
                 <a href={openCall.href} className="button button-ink">
                   Watch the film
                 </a>
-                <button type="button" onClick={() => setChoice(undefined)} className="link">
+                <button type="button" onClick={reopen} className="link min-h-11">
                   Change your call
                 </button>
               </div>
@@ -60,12 +98,7 @@ export function OpenCall() {
           ) : (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {openCall.options.map((option, index) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setChoice(option)}
-                  className="flex h-16 items-center gap-4 rounded-2xl border border-hair bg-night/60 px-5 text-start text-lg backdrop-blur-sm transition-colors hover:border-gold"
-                >
+                <button key={option} type="button" onClick={() => call(option)} className="option">
                   <span className="text-quiet">{index + 1}</span>
                   <b>{option}</b>
                 </button>

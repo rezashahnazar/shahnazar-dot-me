@@ -3,6 +3,19 @@
 @tailwind utilities;
 
 @layer base {
+  /* Easing measured from one heartbeat, as in the films. Ejection starts at once and settles;
+     filling is a rush, a pause and the atrial kick. */
+  :root {
+    --ease-ejection: linear(0, 0.12 6.25%, 0.236 12.5%, 0.352 18.8%, 0.459 25%, 0.56 31.2%, 0.651 37.5%, 0.734 43.8%, 0.808 50%, 0.863 56.2%, 0.909 62.5%, 0.94 68.8%, 0.963 75%, 0.98 81.2%, 0.991 87.5%, 1 93.8%, 1);
+    --ease-filling: linear(0, 0.068 3.1%, 0.241 6.3%, 0.402 9.4%, 0.502 12.5%, 0.59 18.8%, 0.645 25%, 0.679 31.2%, 0.701 37.5%, 0.713 43.8%, 0.722 50%, 0.736 56.2%, 0.802 62.5%, 0.918 68.8%, 0.992 75%, 1 78.1%, 1);
+    --beat: 800ms;
+  }
+
+  ::selection {
+    background: theme("colors.gold");
+    color: theme("colors.night");
+  }
+
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
@@ -61,6 +74,11 @@
     letter-spacing: -0.035em;
   }
 
+  /* The covers set their heavy words a little narrow. Persian has no narrow cut. */
+  :is(.type-title-card, .type-call, .type-title, .type-cover, .type-heading) b {
+    font-stretch: 90%;
+  }
+
   .type-call {
     font-size: clamp(2.375rem, 1.35rem + 4.2vw, 5rem);
     line-height: 1;
@@ -92,6 +110,7 @@
   }
 
   .type-lead {
+    text-wrap: pretty;
     font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
     line-height: 1.4;
   }
@@ -153,8 +172,9 @@
   }
 
   /* The opening frame. On a phone he fills the top like a cover and the words sit on the dark. */
+  /* The first screen shows more than it says: under the frame, the four covers already begin. */
   .hero {
-    min-height: min(100svh, 54rem);
+    min-height: clamp(35.5rem, 100svh - 7.5rem, 50rem);
   }
 
   .hero-set {
@@ -162,16 +182,30 @@
   }
 
   .hero-figure {
-    width: min(132vw, 40rem);
+    width: min(118vw, 58svh, 38rem);
     left: 50%;
-    top: 6.5rem;
+    top: 5rem;
     translate: -45% 0;
   }
 
   /* His shoulders cover the bottom of the ring, so it ends behind them. */
   .hero-halo {
+    translate: -50% -50%;
     -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 84%);
     mask-image: linear-gradient(to bottom, #000 74%, transparent 84%);
+  }
+
+  /* Depth: the set is far, the ring behind him, he is near. */
+  .hero-set {
+    transform: scale(1.04) translate3d(calc(var(--look-x, 0) * -10px), calc(var(--look-y, 0) * -6px), 0);
+  }
+
+  .hero-halo {
+    transform: translate3d(calc(var(--look-x, 0) * -18px), calc(var(--look-y, 0) * -12px), 0);
+  }
+
+  .hero-person {
+    transform: translate3d(calc(var(--look-x, 0) * 14px), calc(var(--look-y, 0) * 6px), 0);
   }
 
   /* Words need a quiet ground: the frame darkens under them and keeps the light on his face. */
@@ -179,24 +213,15 @@
     background: linear-gradient(to top, theme("colors.night") 30%, rgb(7 8 11 / 0.72) 44%, transparent 66%);
   }
 
-  /* Film grain ties the photograph and the drawn set together. */
-  .hero-shade::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("../assets/grain.webp") 0 0 / 7.5rem;
-    mix-blend-mode: overlay;
-    opacity: 0.3;
-  }
 
   @media (min-width: 1024px) {
     .hero {
-      min-height: clamp(42rem, 100svh, 60rem);
+      min-height: clamp(34rem, 100svh - 11.5rem, 56rem);
     }
 
     /* Placed by the ring, not by the photo, so the ring always clears the name. */
     .hero-figure {
-      --figure: clamp(34rem, min(52vw, 84svh), 54rem);
+      --figure: clamp(29rem, min(52vw, 100svh - 14.5rem), 52rem);
       width: var(--figure);
       left: calc(50% + 4.5rem - 0.084 * var(--figure));
       top: auto;
@@ -214,7 +239,7 @@
     }
 
     [dir="rtl"] .hero-set {
-      transform: scaleX(-1);
+      scale: -1 1;
     }
   }
 
@@ -281,6 +306,325 @@
     }
   }
 
+  /* The estimate keeps the scrollbar and the menu's jumps honest until a part has been seen once. */
+  .later {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1900px;
+  }
+
+  @media (min-width: 1024px) {
+    .later {
+      contain-intrinsic-size: auto 1500px;
+    }
+  }
+
+  .whole .later {
+    content-visibility: visible;
+  }
+
+  @media (scripting: none) {
+    .later {
+      content-visibility: visible;
+    }
+  }
+
+  /* Services: one is open at a time. */
+  .service-dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #fff;
+    scale: 0;
+    transition: scale 320ms var(--ease-ejection);
+  }
+
+  .service[open] .service-dot {
+    scale: 1;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .service {
+      interpolate-size: allow-keywords;
+    }
+
+    .service::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 420ms var(--ease-ejection),
+        content-visibility 420ms allow-discrete;
+    }
+
+    .service[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  .option {
+    @apply flex h-16 items-center gap-4 rounded-2xl border border-hair bg-night/60 px-5 text-start text-lg backdrop-blur-sm;
+    transition: border-color 200ms;
+  }
+
+  .option:hover {
+    border-color: theme("colors.gold");
+  }
+
+  /* The time a service has left before the next one takes its place. */
+  .service-time {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    scale: 0 1;
+  }
+
+  [dir="rtl"] .service-time {
+    transform-origin: right;
+  }
+
+  .service-time[data-running="true"] {
+    animation: time 6.4s linear;
+  }
+
+  @keyframes time {
+    to {
+      scale: 1 1;
+    }
+  }
+
+  /* The words of a cover stand above its drawing; the drawing comes out of the dark below them. */
+  .cover-drawing {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  }
+
+  /* A cover cuts to its film; the pen runs along its lower edge while the clip plays. */
+  .cover {
+    outline-offset: -4px;
+  }
+
+  .cover-pen {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: theme("colors.gold");
+    scale: 0 1;
+    transform-origin: left;
+  }
+
+  .cover[data-rolling="true"] .cover-pen {
+    scale: 1 1;
+    transition: scale 4.4s linear;
+  }
+
+  /* Navigation: the pen rests under the part being read. */
+  .nav-dot {
+    position: absolute;
+    bottom: 0.125rem;
+    left: -0.1875rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: #fff;
+    opacity: 0;
+    transition: transform var(--beat) var(--ease-filling);
+  }
+
+  .nav-dot[data-on="true"] {
+    opacity: 1;
+  }
+
+  /* His career. The year reads like the number on a monitor; the years work like a slider. */
+  .career-year {
+    font-size: clamp(4rem, 9vw, 7.5rem);
+    font-weight: 800;
+    font-stretch: 90%;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: theme("colors.ink");
+  }
+
+  .career-mark {
+    position: absolute;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    transition: opacity 200ms;
+  }
+
+  /* As tall as its fullest year, so the page never jumps while someone reads. */
+  .career-reading {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem 2.5rem;
+    min-height: 20.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 1024px) {
+    .career-reading {
+      grid-template-columns: repeat(4, 1fr);
+      min-height: 17.5rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .career-reading {
+      min-height: 13.5rem;
+    }
+  }
+
+  .career {
+    cursor: ew-resize;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A finger can start anywhere near the years. */
+  .career::before {
+    content: "";
+    position: absolute;
+    inset: -1rem -1.25rem -2.5rem;
+  }
+
+  /* The line a part of the record belongs to, in that subject's colour. */
+  .strand {
+    border-top: 1px solid theme("colors.hair");
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 -1px / 2.5rem 3px;
+    background-origin: border-box;
+  }
+
+  [dir="rtl"] .strand {
+    background-position-x: 100%;
+  }
+
+  /* The shelf. */
+  .shelf {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    height: clamp(18rem, 30vw, 23rem);
+    max-width: 38rem;
+    border-bottom: 2px solid rgb(255 255 255 / 0.22);
+    padding-inline: 1.5rem;
+  }
+
+  .spine {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 1.25rem 1rem;
+    border-radius: 3px 3px 1px 1px;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.42), transparent 16%, rgb(255 255 255 / 0.07) 38%, transparent 62%, rgb(0 0 0 / 0.4)),
+      var(--cloth);
+    color: theme("colors.ink");
+    transition: translate 420ms var(--ease-ejection);
+  }
+
+  .spine:nth-child(1) { --cloth: #7c3329; }
+  .spine:nth-child(2) { --cloth: #56262a; }
+  .spine:nth-child(3) { --cloth: #35202b; }
+  .spine:nth-child(4) { --cloth: #2a1c2a; }
+  .spine:nth-child(5) { --cloth: #1e1824; }
+
+  /* The last book leans on the others. */
+  .spine:nth-child(5) {
+    rotate: 5deg;
+    transform-origin: bottom right;
+    margin-inline-start: 0.875rem;
+  }
+
+  .spine-sign {
+    width: 46%;
+    max-width: 2.25rem;
+    fill: none;
+    stroke: #ffb3a3;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .spine-title {
+    margin-top: auto;
+    writing-mode: vertical-rl;
+    font-size: clamp(0.8125rem, 1.3vw, 1.0625rem);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .shelf-section:has(.shelf-list li:nth-child(1) :is(a:hover, a:focus-visible)) .spine:nth-child(1),
+  .shelf-section:has(.shelf-list li:nth-child(2) :is(a:hover, a:focus-visible)) .spine:nth-child(2),
+  .shelf-section:has(.shelf-list li:nth-child(3) :is(a:hover, a:focus-visible)) .spine:nth-child(3),
+  .shelf-section:has(.shelf-list li:nth-child(4) :is(a:hover, a:focus-visible)) .spine:nth-child(4),
+  .shelf-section:has(.shelf-list li:nth-child(5) :is(a:hover, a:focus-visible)) .spine:nth-child(5) {
+    translate: 0 -1.25rem;
+  }
+
+  /* The stage of the work the pen is in. */
+  .stage {
+    color: theme("colors.quiet");
+    transition: color 200ms;
+  }
+
+  .stage[data-on="true"] {
+    color: theme("colors.ink");
+  }
+
+  .song-title {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1.5;
+  }
+
+  .voices {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  /* The last stamp. Two dots ask; the third lands when the call is answered. */
+  .end-dots {
+    display: flex;
+    gap: 0.625rem;
+    height: 2.75rem;
+    align-items: flex-end;
+  }
+
+  .end-dots i {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .end-dots i:nth-child(2) {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: 0.9375rem;
+  }
+
+  .end-dots i:nth-child(3) {
+    background: theme("colors.gold");
+    margin-inline-end: -1.75rem;
+    opacity: 0;
+    translate: 0 -3.5rem;
+  }
+
+  .end-dots[data-answered="true"] i:nth-child(3) {
+    opacity: 1;
+    translate: 0 0;
+    transition: translate 360ms cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+
   .points > li {
     position: relative;
     padding-inline-start: 1.125rem;
@@ -331,18 +675,119 @@
       }
     }
 
-    .loop-runner {
-      animation: run 9s linear infinite;
-    }
-
-    @keyframes run {
-      to {
-        offset-distance: 100%;
-      }
-    }
   }
 
   summary::-webkit-details-marker {
     display: none;
+  }
+}
+
+/* Nobody has to know there is more: after a few seconds the covers rise on one beat, lub and dub. */
+@media (prefers-reduced-motion: no-preference) {
+  .covers {
+    animation: lift 1.2s 4.4s ease-in-out;
+  }
+
+  @keyframes lift {
+    18% {
+      translate: 0 -18px;
+    }
+    36% {
+      translate: 0 -4px;
+    }
+    52% {
+      translate: 0 -12px;
+    }
+  }
+}
+
+/* Changing the language is a cut on stage: he walks to the other side, the words change. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .hero-figure {
+    view-transition-name: person;
+  }
+
+  .hero-title {
+    view-transition-name: title;
+  }
+
+  ::view-transition-group(person) {
+    animation-duration: 700ms;
+    animation-timing-function: var(--ease-ejection);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-dot,
+  .service::details-content,
+  .nav-dot,
+  .spine,
+  .cover-pen,
+  .end-dots i {
+    transition: none !important;
+  }
+}
+
+/* Browsers put player controls on every video when scripts are off. The still says enough. */
+@media (scripting: none) {
+  video {
+    display: none;
+  }
+}
+
+/* On paper: the words and the facts, in ink. */
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #222;
+  }
+
+  * {
+    color: #222 !important;
+    text-shadow: none !important;
+  }
+
+  .later {
+    content-visibility: visible;
+  }
+
+  header,
+  [aria-hidden="true"],
+  [role="slider"],
+  .hero-stage,
+  #films,
+  video,
+  canvas,
+  svg,
+  .shelf,
+  section[aria-label]:has(> ul > li > .cover) {
+    display: none !important;
+  }
+
+  .hero {
+    display: block;
+    min-height: 0;
+    margin: 0;
+  }
+
+  details::details-content {
+    block-size: auto !important;
+    content-visibility: visible !important;
+  }
+
+  li,
+  h2,
+  h3 {
+    break-inside: avoid;
   }
 }

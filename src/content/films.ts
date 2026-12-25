@@ -16,6 +16,8 @@ export interface Film {
   line: string;
   href: string;
   cover: StaticImageData;
+  /** A silent loop from the film, in public/clips. It never shows the answer. */
+  clip: string;
 }
 
 const reel = (id: string) => `https://www.instagram.com/reel/${id}/`;
@@ -35,6 +37,9 @@ export const openCall = {
   art: callArt,
 };
 
+/** The breakdown of the score of "ST elevation. PCI or thrombolytic?". */
+export const scoreReel = reel("Dfd7KXjOnFW");
+
 /** The newest after the open call. The row holds four. */
 export const films: Film[] = [
   {
@@ -43,6 +48,7 @@ export const films: Film[] = [
     line: "Why atrial fibrillation needs an anticoagulant.",
     href: reel("DgyL8vhBYaD"),
     cover: clotCover,
+    clip: "clot",
   },
   {
     title: "120/80. Where is the 80 in your heartbeat?",
@@ -50,6 +56,7 @@ export const films: Film[] = [
     line: "Finding the 80 inside one beat.",
     href: reel("DfiyPrRIW5e"),
     cover: eightyCover,
+    clip: "eighty",
   },
   {
     title: "ST elevation. PCI or thrombolytic?",
@@ -57,6 +64,7 @@ export const films: Film[] = [
     line: "His ECG says STEMI. What do you give him?",
     href: reel("DfaTsK1Tkos"),
     cover: pciCover,
+    clip: "ten",
   },
   {
     title: "72 to 186. In one beat.",
@@ -64,5 +72,6 @@ export const films: Film[] = [
     line: "It was 72 a moment ago. What changed in one beat?",
     href: reel("DfHmsywuEHu"),
     cover: oneBeatCover,
+    clip: "beat",
   },
 ];

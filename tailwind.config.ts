@@ -14,7 +14,7 @@ const config: Config = {
         gold: "#ffc857",
         trace: "#45e68c",
       },
-      maxWidth: { page: "78rem", wall: "100rem" },
+      maxWidth: { page: "78rem", wall: "120rem" },
     },
   },
 };

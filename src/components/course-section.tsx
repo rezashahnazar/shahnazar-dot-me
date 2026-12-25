@@ -1,18 +1,22 @@
 import { course } from "@/content/course";
-import type { PageContent } from "@/content/types";
-import { AgentLoop } from "./agent-loop";
+import type { PageContent, Signed } from "@/content/types";
+import { Icon } from "@/drawings/icons";
+import { CourseLoop, SessionLoop } from "@/drawings/loops";
 import { Pair } from "./brand";
 import { Rich } from "./rich";
 
-function List({ heading, items }: { heading: string; items: string[] }) {
+function SignedList({ heading, items }: { heading: string; items: Signed[] }) {
   return (
     <div>
       <h3>
         <b>{heading}</b>
       </h3>
-      <ul className="points mt-3 space-y-2">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
+      <ul className="mt-5 space-y-4">
+        {items.map(([sign, text]) => (
+          <li key={text} className="flex gap-4">
+            <Icon sign={sign} />
+            <span className="pt-0.5 rtl:-mt-0.5 rtl:pt-0">{text}</span>
+          </li>
         ))}
       </ul>
     </div>
@@ -23,7 +27,7 @@ export function CourseSection({ content }: { content: PageContent }) {
   const text = content.course;
 
   return (
-    <section id="course" aria-labelledby="course-title" className="relative overflow-hidden">
+    <section id="course" aria-labelledby="course-title" className="relative mt-16 overflow-hidden lg:mt-24">
       <div className="light-loop absolute inset-0" />
       <div className="page relative py-16 lg:py-24">
         <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
@@ -46,35 +50,38 @@ export function CourseSection({ content }: { content: PageContent }) {
             </div>
           </div>
           <div className="mx-auto w-full max-w-[34rem] lg:max-w-none">
-            <AgentLoop label={text.loopLabel} />
+            <CourseLoop label={text.loopLabel} />
           </div>
         </div>
 
-        <ol className="mt-16 grid gap-x-16 gap-y-12 lg:mt-20 lg:grid-cols-2">
-          {text.sessions.map((session) => (
-            <li key={session.title} className="border-t border-hair pt-7 sm:grid sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-              <p className="flex items-baseline gap-2.5 sm:block">
-                <b className="block text-7xl leading-none tracking-tight rtl:tracking-normal">{session.date[0]}</b>
-                <span className="text-lg text-quiet sm:mt-2 sm:block">{session.date[1]}</span>
-              </p>
-              <div className="mt-5 sm:mt-0">
-                <p>
-                  <Pair name={session.when[0]} value={session.when[1]} />
+        <ol className="mt-16 grid gap-x-16 gap-y-12 lg:mt-24 lg:grid-cols-2">
+          {text.sessions.map((session, index) => (
+            <li key={session.title} className="border-t border-hair pt-7">
+              <div className="flex items-start justify-between gap-6">
+                <p className="flex items-baseline gap-3">
+                  <b className="text-7xl leading-none tracking-tight rtl:tracking-normal">{session.date[0]}</b>
+                  <span className="text-lg text-quiet">{session.date[1]}</span>
                 </p>
-                <h3 className="type-heading mt-2 font-extrabold">{session.title}</h3>
-                <ul className="points mt-4 space-y-2">
-                  {session.topics.map((topic) => (
-                    <li key={topic}>{topic}</li>
-                  ))}
-                </ul>
+                <span className="size-20 lg:size-24">
+                  <SessionLoop session={index === 0 ? 1 : 2} />
+                </span>
               </div>
+              <p className="mt-6">
+                <Pair name={session.when[0]} value={session.when[1]} />
+              </p>
+              <h3 className="type-heading mt-2 font-extrabold">{session.title}</h3>
+              <ul className="points mt-4 space-y-2">
+                {session.topics.map((topic) => (
+                  <li key={topic}>{topic}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
 
-        <div className="mt-14 grid gap-x-16 gap-y-10 border-t border-hair pt-7 lg:grid-cols-2">
-          <List {...text.included} />
-          <List {...text.needed} />
+        <div className="mt-14 grid gap-x-16 gap-y-12 border-t border-hair pt-8 lg:grid-cols-2">
+          <SignedList {...text.included} />
+          <SignedList {...text.needed} />
         </div>
       </div>
     </section>

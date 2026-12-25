@@ -21,20 +21,47 @@ All text and links live in `src/content`:
 | File | What it holds |
 | --- | --- |
 | `en.ts`, `fa.ts` | The words of each page, including `help`: what people can ask for |
-| `films.ts` | The open call and the row of four films |
+| `life.ts` | Every role and event with its dates: the career recording and the Markdown timeline |
+| `films.ts` | The open call, the row of four films and the breakdown of the score |
+| `songs.ts` | His songs, their credits and links |
+| `score.ts` | The notes of thirteen seconds of a film score, copied from the score itself |
 | `course.ts` | The course now open: dates, price and registration link |
 | `papers.ts` | Papers, shared by both languages |
 | `profile.ts` | Name, email, profiles, the medical register record and SyncopeAI |
 
 Headings use two marks: `**word**` is heavy, `[word]` is heavy and gold. Gold marks one phrase per frame.
 
-**Add a film.** Put a 3:4 cover (720 x 960, WebP) in `src/assets/films`, add it at the top of `films` in `films.ts`, and remove the oldest: the row holds four.
+**Add a film.** Put a 3:4 cover (720 x 960, WebP) in `src/assets/films` and a silent clip of four to five seconds (600 x 800) in `public/clips` as `name.av1.mp4` and `name.mp4`. Add the film at the top of `films` in `films.ts` and remove the oldest: the row holds four. The clip must never show the answer.
+
+**Add a role.** Add it to `roles` in `life.ts` with its first and last month. Leave `to` out while it goes on. Then add it to the record in `en.ts` and `fa.ts`.
 
 **Announce a course.** Update `course.ts` and the `course` text in `en.ts` and `fa.ts`. The section and its links disappear when the first session starts; the pages rebuild hourly.
 
 ## The look
 
-It comes from the films: a near-black frame, Bricolage Grotesque in two weights, one gold phrase, the two dots of "Your call.", and lead II at its true proportions (10 mm/mV, 25 mm/s, 75 beats a minute). The halo in the opening frame is that trace bent into a circle. The course diagram is a pressure-volume loop.
+It comes from the films: a near-black frame, Bricolage Grotesque in two weights, one gold phrase, the two dots of "Your call.", and lead II at its true proportions (10 mm/mV, 25 mm/s, 75 beats a minute).
+
+**One heartbeat.** Every drawing reads the clock in `src/pulse/clock.ts`, so the whole page beats together at 75 a minute. It draws only what is on the screen, starts when the page has loaded, and shows each drawing finished for visitors who ask for less motion. `usePulse` ties a component to it.
+
+**One pen, one colour for each subject.** A white dot writes every line. Medicine is green, software violet, teaching coral, music blue, films gold (`src/pulse/ink.tsx`). Context is quiet; one line is lit.
+
+**Every drawing says something true.** They are in `src/drawings`:
+
+| File | What it shows |
+| --- | --- |
+| `career.tsx` | His roles as a four-lead recording on one time scale; a slider reads any year |
+| `score.tsx` | The real notes of a film score, with its sound |
+| `song.tsx` | The five stages of making a song |
+| `reader.tsx` | A model marks the normal beats; the odd one goes to the physician |
+| `vector.tsx` | The heart's vector and its shadow on lead II, from leads I and II |
+| `workshop.tsx`, `layers.tsx`, `filmstrip.tsx`, `voices.tsx` | The other services, and the interviews |
+| `loops.tsx`, `icons.tsx` | The course, as a pressure-volume loop, and its signs |
+| `papers.tsx` | The subject of each paper |
+| `covers.tsx`, `strip.tsx`, `lead-off.tsx` | The four covers, the phone menu, the missing page |
+
+## Speed
+
+Parts below the first screen wait until they are near (`.later`). `jumps.tsx` lays the whole page out before the first jump, so links always land where they should. Clips and sound load only when they are about to play.
 
 ## Search engines and AI agents
 
@@ -46,7 +73,7 @@ Everything below is generated from `src/content`, so it cannot drift from the pa
 | `/` and `/fa` with `Accept: text/markdown` | The same Markdown at the page's own address (`src/proxy.ts`) |
 | `/llms.txt` | A short index: who he is, what to ask him for, where the evidence is |
 | `/robots.txt`, `/sitemap.xml` | Open to every crawler |
-| JSON-LD in each page | Person, services, credentials, books, papers and the open course |
+| JSON-LD in each page | Person, services, credentials, books, papers, songs and the open course |
 
 Structured data and Markdown say only what the page also shows.
 
@@ -57,3 +84,7 @@ Each language has its own root layout, in `src/app/(en)` and `src/app/(fa)`, so 
 ## Fonts
 
 Bricolage Grotesque is used under the SIL Open Font License (`src/fonts/bricolage/OFL.txt`). Persian text is set in IRANYekan.
+
+## Sound and footage
+
+The clips and the score come from his own films. The score's reverb uses two recordings under CC BY: the hall of Spokane Woman's Club (OpenAIR library) and an EMT 140 plate (Greg Hopkins). The page credits both.
