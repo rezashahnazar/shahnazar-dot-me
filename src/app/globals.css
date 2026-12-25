@@ -328,6 +328,43 @@
     }
   }
 
+  /* A jump lands on the words, not on the empty space above them. */
+  #help,
+  #background {
+    scroll-margin-top: -4.5rem;
+  }
+
+  #music,
+  #films {
+    scroll-margin-top: -5.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    #help {
+      scroll-margin-top: -7.5rem;
+    }
+
+    #background {
+      scroll-margin-top: -6.75rem;
+    }
+
+    #music,
+    #films {
+      scroll-margin-top: -8.5rem;
+    }
+  }
+
+  /* Laptops: the career and its reading share one screen. */
+  @media (min-width: 1024px) and (max-height: 820px) {
+    #background .career-reading {
+      margin-top: 1.75rem;
+    }
+
+    #background .career-year {
+      font-size: 5rem;
+    }
+  }
+
   /* Services: one is open at a time. */
   .service-dot {
     flex: none;
@@ -440,7 +477,7 @@
 
   /* His career. The year reads like the number on a monitor; the years work like a slider. */
   .career-year {
-    font-size: clamp(4rem, 9vw, 7.5rem);
+    font-size: clamp(4rem, 8vw, 6.75rem);
     font-weight: 800;
     font-stretch: 90%;
     font-variant-numeric: tabular-nums;
@@ -465,6 +502,19 @@
     min-height: 20.25rem;
     font-size: 0.9375rem;
     line-height: 1.4;
+  }
+
+  /* Small phones: longer lines wrap, so the fullest year needs more room. */
+  @media (max-width: 384px) {
+    .career-reading {
+      min-height: 22.75rem;
+    }
+  }
+
+  @media (max-width: 344px) {
+    .career-reading {
+      min-height: 24rem;
+    }
   }
 
   @media (min-width: 1024px) {

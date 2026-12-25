@@ -39,13 +39,13 @@ interface Size {
 }
 const WIDE: Size = {
   width: 1184,
-  height: 420,
-  base: { medicine: 78, teaching: 218, software: 302, music: 366 },
-  middle: 222,
-  lift: 30,
-  step: 10,
+  height: 344,
+  base: { medicine: 58, teaching: 174, software: 240, music: 302 },
+  middle: 178,
+  lift: 26,
+  step: 9,
   ease: 26,
-  axis: 402,
+  axis: 328,
 };
 const TALL: Size = {
   width: 350,
@@ -313,7 +313,7 @@ function Chart({ size, plan, wide, life, locale, onRead, reading }: ChartProps) 
                 className="career-mark text-ink"
                 style={{
                   insetInlineStart: `${(plan.x(role.from) / size.width) * 100}%`,
-                  top: `${((size.base[role.subject] - size.lift - topLane(role) * size.step - 34) / size.height) * 100}%`,
+                  top: `${((size.base[role.subject] - size.lift - topLane(role) * size.step - 29) / size.height) * 100}%`,
                 }}
               >
                 {role.mark[locale]}
@@ -370,7 +370,7 @@ export function Career({ life, locale, heading }: Props) {
           {digits(year, locale)}
         </p>
       </div>
-      <dl className="career-reading max-lg:mt-5 lg:order-1 lg:mt-14">
+      <dl className="career-reading max-lg:mt-5 lg:order-1 lg:mt-12">
         {leads.map(({ lead, rows }) => (
           <div key={lead} className="max-lg:grid max-lg:grid-cols-[5.5rem_1fr] max-lg:gap-3">
             <dt className="flex items-center gap-2.5 self-start" style={{ color: rows.length ? ink[lead] : undefined }}>
@@ -388,7 +388,7 @@ export function Career({ life, locale, heading }: Props) {
           </div>
         ))}
       </dl>
-      <div className="max-lg:mt-4 lg:mt-12">
+      <div className="max-lg:mt-4 lg:mt-8">
         <Chart {...chart} size={WIDE} plan={PLANS.wide} wide />
         <Chart {...chart} size={TALL} plan={PLANS.tall} wide={false} />
       </div>
