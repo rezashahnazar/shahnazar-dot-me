@@ -29,6 +29,7 @@ export function SiteMenu({ label, items }: Props) {
       <dialog
         ref={ref}
         aria-label={label}
+        data-ground="night"
         className="m-0 h-dvh max-h-none w-screen max-w-none overflow-x-clip bg-night p-5 text-ink"
       >
         <form method="dialog" className="flex justify-end">
@@ -40,7 +41,7 @@ export function SiteMenu({ label, items }: Props) {
         </form>
         <ul className="mt-10 space-y-3">
           {items.map((item) => (
-            <li key={item.href} className={item.className}>
+            <li key={item.href}>
               <a href={item.href} onClick={close} className="type-title inline-block font-extrabold">
                 {item.label}
               </a>

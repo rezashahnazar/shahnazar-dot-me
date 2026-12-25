@@ -21,7 +21,7 @@ function entry({ title, at, note, period, href, proof, earlier }: Entry) {
 
 function group({ heading, lead, entries, more }: EntryGroup) {
   const title = [heading, lead].filter(Boolean).join(". ").replace(/\.$/, "");
-  return `## ${title}\n\n${list([...entries, ...(more?.entries ?? [])].map(entry))}`;
+  return `### ${title}\n\n${list([...entries, ...(more?.entries ?? [])].map(entry))}`;
 }
 
 /** Every role and event with its years, oldest first. */
@@ -46,35 +46,46 @@ const firstSession = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZ
   new Date(course.startsAt),
 );
 
-/** The whole page as Markdown, from the same content as the HTML, so the two never drift apart. */
+/** The whole page as Markdown, in the page's four parts, from the same content as the HTML. */
 export function pageMarkdown(content: PageContent): string {
-  const { hero, help, meta, otherLanguage } = content;
+  const { hero, help, background, life, works, films: shown, music, end, nav, meta, otherLanguage } = content;
   const c = content.course;
 
   const sections = [
     `# ${hero.name}\n\n${hero.byline}\n\n> ${meta.description}`,
-    `${help.about}`,
-    `## ${plain(help.heading)}\n\n${help.items
-      .map((item) => {
-        const page = item.page ? `\n\n${link(item.page.label, `${site.url}${item.page.href}`)}` : "";
-        return `### ${plain(item.title)}\n\n${item.body}${page}`;
-      })
-      .join("\n\n")}\n\n${help.write}: ${site.email}\n\n${help.boundary}`,
+
+    `## ${plain(help.heading)}`,
+    `### ${plain(help.visit.title)}\n\n${help.visit.body}\n\n${link(help.visit.page.label, `${site.url}${help.visit.page.href}`)}`,
     courseIsOpen() &&
       [
-        `## ${plain(c.title)}\n\n${c.status}\n\n${c.body}`,
+        `### ${plain(c.title)}\n\n${c.status}\n\n${c.body}`,
         [link(c.register, course.href), c.price?.join(" ")].filter(Boolean).join(". "),
         ...c.sessions.map(
-          (s) => `### ${s.title}\n\n${s.date.join(" ")}. ${s.when.join(" ")}\n\n${list(s.topics)}`,
+          (s) => `#### ${s.title}\n\n${s.date.join(" ")}. ${s.when.join(" ")}\n\n${list(s.topics)}`,
         ),
-        `### ${c.included.heading}\n\n${list(c.included.items.map(([, text]) => text))}`,
-        `### ${c.needed.heading}\n\n${list(c.needed.items.map(([, text]) => text))}`,
+        `#### ${c.included.heading}\n\n${list(c.included.items.map(([, text]) => text))}`,
+        `#### ${c.needed.heading}\n\n${list(c.needed.items.map(([, text]) => text))}`,
       ].join("\n\n"),
-    `## ${plain(content.life.heading)}\n\n${timeline(content)}`,
-    ...[content.medicine, content.work, content.teaching, content.books, content.papers, content.talks].map(group),
+    `### ${plain(help.invite.heading)}\n\n${help.invite.note} ${help.write}: ${site.email}\n\n${list(
+      help.items.map((item) => `**${plain(item.title)}.** ${item.body}`),
+    )}`,
+
+    `## ${plain(background.heading)}\n\n${background.about}`,
+    `### ${plain(life.heading)}\n\n${timeline(content)}`,
+    ...[content.medicine, content.work, content.teaching].map(group),
+
+    `## ${plain(works.heading)}`,
     [
-      `## ${content.nav.music}: ${plain(content.music.heading)}`,
-      content.music.lead,
+      `### ${shown.heading}`,
+      shown.approach && plain(`${shown.approach} `).trim(),
+      list([openCall, ...films].map((film) => `${link(plain(film.title), film.href)} ${film.line}`)),
+      shown.disclaimer,
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+    [
+      `### ${music.heading}`,
+      music.lead,
       list(
         songs.map((song) => {
           const title = content.locale === "en" ? `${song.latin} (${song.title})` : song.title;
@@ -82,24 +93,18 @@ export function pageMarkdown(content: PageContent): string {
           return `${link(title, song.href)}. ${facts.filter(Boolean).join(". ")}`;
         }),
       ),
-      `### ${plain(content.music.score.heading)}`,
-      `${content.music.score.body} ${link(content.music.score.reel, scoreReel)}`,
+      `#### ${plain(music.score.heading)}`,
+      `${music.score.body} ${link(music.score.reel, scoreReel)}`,
     ].join("\n\n"),
-    [
-      `## ${plain(content.films.heading)}`,
-      content.films.approach && `${plain(content.films.approach)}.`,
-      list([openCall, ...films].map((film) => `${link(plain(film.title), film.href)} ${film.line}`)),
-      content.films.disclaimer,
-    ]
-      .filter(Boolean)
-      .join("\n\n"),
-    `## ${content.nav.contact}\n\n${list([
+    ...[content.books, content.papers, content.talks].map(group),
+
+    `## ${nav.contact}\n\n${list([
       site.email,
-      link(content.end.telegram, links.telegram),
-      ...(content.end.phone ? [`${content.end.phone.number}. ${content.end.phone.note}`] : []),
+      link(end.telegram, links.telegram),
+      ...(end.phone ? [`${end.phone.number}. ${end.phone.note}`] : []),
       ...profiles.map((profile) => link(profile.label, profile.href)),
       link(otherLanguage.label, `${site.url}${otherLanguage.href}`),
-    ])}`,
+    ])}\n\n${help.boundary}`,
   ];
 
   return `${sections.filter(Boolean).join("\n\n")}\n`;
@@ -145,7 +150,7 @@ export function siteIndex(en: PageContent, fa: PageContent): string {
 
 > ${en.meta.description}
 
-${en.help.about}
+${en.background.about}
 
 Email: ${site.email}. Telegram: ${links.telegram}. ${en.help.boundary}
 
@@ -157,14 +162,17 @@ Email: ${site.email}. Telegram: ${links.telegram}. ${en.help.boundary}
 
 ## ${plain(en.help.heading)}
 
-${list(en.help.items.map((item) => `${link(plain(item.title), item.page ? `${site.url}${item.page.href}` : at(item.id))}: ${item.body}`))}
+- ${link(plain(en.help.visit.title), `${site.url}${en.help.visit.page.href}`)}: ${en.help.visit.body}
+${list(en.help.items.map((item) => `${link(plain(item.title), at(item.id))}: ${item.body}`))}
 
 ## Evidence
 
 - ${link("Medicine, software work and teaching, with dates", at("background"))}
 - ${link("Cardiology specialty in the public register of the Medical Council of Iran", medicalRegister)}
 - ${link(syncopeAi.name.en, syncopeAi.href)}: ${en.work.entries.find((item) => item.href === syncopeAi.href)?.note}
-- ${link("Books, papers and interviews", at("publications"))}
+- ${link("Books", at("publications"))}
+- ${link("Papers", at("papers"))}
+- ${link("Interviews and conversations", at("conversations"))}
 - ${link("Songs he composed and produced", at("music"))}
 - ${link("Medical films", at("films"))}
 ${courseIsOpen() ? `- ${link(`Course open for registration: ${course.title}`, at("course"))}, first session ${firstSession}\n` : ""}

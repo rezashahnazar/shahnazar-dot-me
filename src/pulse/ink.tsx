@@ -1,13 +1,14 @@
 import type { SVGProps } from "react";
 
-/** One colour, one meaning, on every page. */
+/** One colour, one meaning, on every page. The ground gives each its light or its dark tone. */
 export const ink = {
-  medicine: "#45e68c",
-  software: "#a78bff",
-  teaching: "#ff7f6b",
-  films: "#ffc857",
-  music: "#5cc4ff",
-  paper: "#f5f3ee",
+  medicine: "var(--medicine)",
+  software: "var(--software)",
+  teaching: "var(--teaching)",
+  films: "var(--films)",
+  music: "var(--music)",
+  /** Words and quiet lines. */
+  paper: "var(--ink)",
 } as const;
 
 export type Subject = keyof typeof ink;
@@ -57,11 +58,11 @@ export const Dot = ({ x = 0, y = 0, size = 8, ...props }: PathProps & { x?: numb
   />
 );
 
-/** The white pen that writes everything on this site. */
+/** The pen that writes everything on this site: white on night, black on paper. */
 export const Pen = ({ x = 0, y = 0 }: { x?: number; y?: number }) => (
   <g data-pen="" transform={`translate(${x} ${y})`}>
-    <Dot size={22} stroke="#fff" strokeOpacity="0.14" />
-    <Dot size={8} stroke="#fff" />
+    <Dot size={22} stroke="var(--pen)" strokeOpacity="0.14" />
+    <Dot size={8} stroke="var(--pen)" />
   </g>
 );
 

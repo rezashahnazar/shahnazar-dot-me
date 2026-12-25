@@ -40,9 +40,9 @@ export function OpenCall() {
   const layer = "absolute inset-0 size-full object-cover object-[50%_20%]";
 
   return (
-    <div lang="en" dir="ltr" className="relative overflow-hidden">
+    <article lang="en" dir="ltr" data-ground="night" className="panel">
       <div className="art-into-night relative aspect-[1.1] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
-        <Image src={waiting} alt="" sizes="(min-width: 1024px) 62vw, 100vw" className={layer} />
+        <Image src={waiting} alt="" sizes="(min-width: 1024px) 560px, 100vw" className={layer} />
         <Clip name="waiting" videoRef={wait} className={`${layer} ${scene === "waiting" ? "" : "invisible"}`} />
         <Clip
           name="answer"
@@ -57,13 +57,13 @@ export function OpenCall() {
             src={openCall.art}
             alt=""
             loading="eager"
-            sizes="(min-width: 1024px) 62vw, 100vw"
+            sizes="(min-width: 1024px) 560px, 100vw"
             className={`absolute inset-0 size-full object-cover object-top ${scene === "held" ? "" : "invisible"}`}
           />
         )}
       </div>
 
-      <div className="page relative -mt-8 pb-14 lg:mt-0 lg:flex lg:min-h-[46rem] lg:flex-col lg:justify-center lg:py-24">
+      <div className="relative -mt-8 px-6 pb-8 lg:mt-0 lg:flex lg:min-h-[35rem] lg:flex-col lg:justify-center lg:px-10 lg:py-10">
         <ul className="flex flex-wrap gap-x-4 gap-y-1 max-sm:text-[0.9375rem] sm:gap-x-7">
           {openCall.vitals.map(([name, value]) => (
             <li key={name}>
@@ -71,12 +71,12 @@ export function OpenCall() {
             </li>
           ))}
         </ul>
-        <h3 className="type-call mt-5 max-w-[8.5em] lg:max-w-[6em]">
+        <h4 className="type-call mt-5 max-w-[8.5em] lg:max-w-[6em]">
           <Rich>{openCall.title}</Rich>
-        </h3>
+        </h4>
         <p className="type-lead mt-5 max-w-[24rem]">{openCall.line}</p>
 
-        <div className="mt-10 min-h-[9.5rem] max-w-[30rem]" aria-live="polite">
+        <div className="mt-8 min-h-[9.5rem] max-w-[23rem]" aria-live="polite">
           <p className="flex items-center gap-3 text-xl text-ink">
             <Dots state="open" className="h-5" />
             <b>Your call.</b>
@@ -107,6 +107,6 @@ export function OpenCall() {
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

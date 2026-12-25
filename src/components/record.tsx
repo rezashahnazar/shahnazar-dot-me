@@ -71,10 +71,10 @@ export function RecordColumn({ id, subject, group, latin = false, open = false }
       subject={subject}
       open={open}
       heading={
-        <h2 className="type-heading">
+        <h4 className="type-heading">
           <b>{group.heading}</b>
           {group.lead && <span className="text-quiet"> {group.lead}</span>}
-        </h2>
+        </h4>
       }
     >
       <ul className="space-y-6">{list(group.entries)}</ul>

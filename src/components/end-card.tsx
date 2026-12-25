@@ -4,10 +4,11 @@ import { EndCall } from "./end-call";
 
 /** The last frame carries the films' stamp. Here the open call is an invitation to write. */
 export function EndCard({ content }: { content: PageContent }) {
-  const { end, hero } = content;
+  const { end, hero, help, nav } = content;
 
   return (
-    <footer id="contact" className="page pb-14 pt-32 text-center lg:pb-20 lg:pt-52">
+    <footer id="contact" data-part={nav.contact} data-ground="night" className="part flex min-h-svh items-center text-center">
+      <div className="page">
       <EndCall text={end} email={site.email} />
       <ul lang="en" dir="ltr" className="mt-20 flex flex-wrap justify-center gap-x-7 lg:mt-28">
         {profiles.map((profile) => (
@@ -23,7 +24,9 @@ export function EndCard({ content }: { content: PageContent }) {
         <span dir="ltr" className="inline-block text-quiet">
           @rezashahnazar
         </span>
-      </p>
+        </p>
+        <p className="type-small mt-6 text-quiet">{help.boundary}</p>
+      </div>
     </footer>
   );
 }

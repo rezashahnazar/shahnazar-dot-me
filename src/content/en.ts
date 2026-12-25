@@ -10,19 +10,10 @@ export const en: PageContent = {
   meta: {
     title: "Reza Shahnazar, MD: cardiologist and software engineer",
     description:
-      "Reza Shahnazar is a cardiologist and software engineer. He advises on AI in medicine, teaches AI agents and the ECG, and makes medical films.",
+      "Reza Shahnazar is a cardiologist and software engineer. He offers personal AI consulting, advises on AI in medicine, teaches AI agents and the ECG, and makes medical films.",
   },
   skipLink: "Skip to content",
-  nav: {
-    label: "Menu",
-    help: "Work with me",
-    course: "Course",
-    background: "Background",
-    publications: "Publications",
-    music: "Music",
-    films: "Films",
-    contact: "Contact",
-  },
+  nav: { label: "Menu", help: "Work with me", background: "Background", works: "Works", contact: "Contact" },
   otherLanguage: { label: "فارسی", href: "/fa", locale: "fa" },
   hero: {
     name: "Reza Shahnazar, MD",
@@ -42,17 +33,17 @@ export const en: PageContent = {
     ],
   },
   help: {
-    heading: "What I can **help with.**",
-    about:
-      "I am a cardiologist who builds software. I trained at Tehran Heart Center and I lead the technology team of the marketing department at Digikala, Iran’s largest online marketplace. I teach live courses on AI agents, have written five books, and make short medical films. I have also composed and produced songs.",
+    heading: "Work **with me**",
+    doors: { visit: "Bring me a problem", course: "Join a class", invite: "Invite me" },
+    visit: {
+      id: "private-sessions",
+      title: "A visit **for your work**",
+      body: "Bring a problem with AI the way you would bring one to a doctor: say what is wrong, we examine it together, and you leave with a written prescription. Once, as ongoing sessions, or as one-to-one teaching.",
+      subject: "AI consulting",
+      page: { href: "/consult", label: "Get an appointment" },
+    },
+    invite: { heading: "Invite **me**", note: "For organisations, universities and the press." },
     items: [
-      {
-        id: "private-sessions",
-        title: "A visit **for your work**",
-        body: "Bring a problem with AI the way you would bring one to a doctor: say what is wrong, we examine it together, and you leave with a written prescription. Once, as ongoing sessions, or as one-to-one teaching.",
-        subject: "AI consulting visit",
-        page: { href: "/consult", label: "Get an appointment" },
-      },
       {
         id: "ai-in-medicine",
         title: "AI **in medicine**",
@@ -93,12 +84,18 @@ export const en: PageContent = {
     write: "Write to me",
     boundary: "For questions about your own health, please see your own doctor.",
   },
+  background: {
+    heading: "**Background**",
+    about:
+      "I am a cardiologist who builds software. I trained at Tehran Heart Center and I lead the technology team of the marketing department at Digikala, Iran’s largest online marketplace. I teach live courses on AI agents, have written five books, and make short medical films. I have also composed and produced songs.",
+  },
+  works: { heading: "**Works**" },
   films: {
-    heading: "Medical films where **you make the call.**",
+    heading: "Films",
     all: "All films",
     watch: "Watch on Instagram:",
     approach:
-      "I call this approach **Story-Designed Scientific Explanation:** a human story, accurate science, and ideas in the order that makes the mechanism clear.",
+      "Medical films where you make the call. I call this approach **Story-Designed Scientific Explanation:** a human story, accurate science, and ideas in the order that makes the mechanism clear.",
     disclaimer: "The films are for teaching. They are not advice for an individual patient.",
   },
   course: {
@@ -106,6 +103,7 @@ export const en: PageContent = {
     title: "[Self-Improving] Multi-Agent Researcher",
     body: "Build a team of AI agents that divides a real question, searches, checks each other’s sources, and writes a report in which every claim leads to its source. Then teach it to learn from its mistakes.",
     register: "Register on Skyroom",
+    more: "What happens in the two sessions",
     loopLabel:
       "The team works in a loop: search, sources, reasoning, synthesis, report, improve. The second report is better than the first.",
     sessions: [
@@ -307,7 +305,7 @@ export const en: PageContent = {
     ],
   },
   music: {
-    heading: "From the first melody to **the master.**",
+    heading: "Music",
     lead: "Music came before the films. I composed, arranged, mixed and mastered these songs, and sang two of them.",
     stages: ["Melody", "Arrangement", "Voice", "Mix", "Master"],
     listen: "Listen",

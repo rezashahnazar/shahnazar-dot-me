@@ -51,8 +51,6 @@ export interface HelpItem {
   body: string;
   /** Subject line of the email it opens. */
   subject: string;
-  /** A page of its own, in place of the email. */
-  page?: { href: string; label: string };
 }
 
 /** A line with the sign that stands beside it. */
@@ -76,16 +74,8 @@ export interface PageContent {
   path: "/" | "/fa";
   meta: { title: string; description: string };
   skipLink: string;
-  nav: {
-    label: string;
-    help: string;
-    course: string;
-    background: string;
-    publications: string;
-    music: string;
-    films: string;
-    contact: string;
-  };
+  /** The four parts of the page, in order. The headings on the page use the same words. */
+  nav: { label: string; help: string; background: string; works: string; contact: string };
   otherLanguage: { label: string; href: "/" | "/fa"; locale: Locale };
   hero: {
     name: string;
@@ -96,14 +86,22 @@ export interface PageContent {
     courseNotice: string;
   };
   roles: { label: string; items: Role[] };
+  /** Part one: what a visitor can ask him for, the nearest first. */
   help: {
     heading: string;
-    /** Who he is in plain sentences. People and search engines quote this. */
-    about: string;
+    /** The three doors of this part, as links. */
+    doors: { visit: string; course: string; invite: string };
+    /** A visit for your work has a page and a panel of its own. */
+    visit: HelpItem & { page: { href: string; label: string } };
+    invite: { heading: string; note: string };
     items: HelpItem[];
     write: string;
     boundary: string;
   };
+  /** Part two: who he is, in plain sentences. People and search engines quote this. */
+  background: { heading: string; about: string };
+  /** Part three: what he has made. */
+  works: { heading: string };
   films: {
     heading: string;
     all: string;
@@ -120,6 +118,8 @@ export interface PageContent {
     price?: [amount: string, currency: string];
     register: string;
     loopLabel: string;
+    /** Opens the two sessions, what is included and what is needed. */
+    more: string;
     sessions: Session[];
     included: { heading: string; items: Signed[] };
     needed: { heading: string; items: Signed[] };

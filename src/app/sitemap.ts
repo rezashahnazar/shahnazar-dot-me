@@ -1,15 +1,13 @@
 import type { MetadataRoute } from "next";
 import { consult } from "@/content/consult";
-import { site } from "@/content/profile";
+import { site, updated } from "@/content/profile";
 
-const languages = { en: `${site.url}/`, fa: `${site.url}/fa` };
-const sessions = { en: `${site.url}${consult.en.path}`, fa: `${site.url}${consult.fa.path}` };
+/** Both languages of a page, each naming the other. */
+const pair = (en: string, fa: string, lastModified: string): MetadataRoute.Sitemap => {
+  const languages = { en: `${site.url}${en}`, fa: `${site.url}${fa}`, "x-default": `${site.url}${en}` };
+  return [languages.en, languages.fa].map((url) => ({ url, lastModified, alternates: { languages } }));
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: languages.en, alternates: { languages } },
-    { url: languages.fa, alternates: { languages } },
-    { url: sessions.en, alternates: { languages: sessions } },
-    { url: sessions.fa, alternates: { languages: sessions } },
-  ];
+  return [...pair("/", "/fa", updated.home), ...pair(consult.en.path, consult.fa.path, updated.consult)];
 }

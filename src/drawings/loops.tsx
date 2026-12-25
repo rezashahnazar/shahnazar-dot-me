@@ -118,7 +118,7 @@ export function CourseLoop({ label }: { label: string }) {
         })}
       </g>
       <g textAnchor="middle" className="text-[21px] lg:text-[17px]">
-        <text x="284" y="338" fill="#a19eaa" data-report="first">
+        <text x="284" y="338" fill="var(--quiet)" data-report="first">
           First report
         </text>
         <text x="288" y="142" fontWeight="800" fill={ink.films} data-report="second">

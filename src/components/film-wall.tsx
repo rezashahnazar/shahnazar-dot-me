@@ -15,7 +15,7 @@ interface Props {
 const TURN_MS = 4800;
 
 /**
- * Four covers edge to edge, parted by the thin gutter of the films' split frames.
+ * Four covers in a row, as posters on a wall.
  * On a wide screen they cut to their films one after another, and wait under a pointer.
  * The films are in English in every language, so the captions stay English.
  */
@@ -44,7 +44,7 @@ export function FilmWall({ films, watch }: Props) {
       onPointerLeave={(event) => event.pointerType === "mouse" && setRunning(true)}
       lang="en"
       dir="ltr"
-      className="mx-auto grid max-w-wall grid-cols-2 gap-x-1.5 gap-y-8 lg:grid-cols-4"
+      className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4"
     >
       {films.map((film, i) => (
         <li key={film.href}>
@@ -109,11 +109,11 @@ function FilmCover({ film, watch, turn }: { film: Film; watch: string; turn: boo
       onFocus={roll}
       onBlur={stop}
     >
-      <span className="relative block overflow-hidden">
+      <span className="relative block overflow-hidden rounded-lg">
         <Image
           src={film.cover}
           alt={film.title}
-          sizes="(min-width: 1920px) 480px, (min-width: 1024px) 25vw, 50vw"
+          sizes="(min-width: 1024px) 215px, 50vw"
           className="aspect-[3/4] w-full object-cover"
         />
         <Clip
@@ -123,7 +123,7 @@ function FilmCover({ film, watch, turn }: { film: Film; watch: string; turn: boo
         />
         <span className="cover-pen" />
       </span>
-      <span className="relative block px-4 pt-4 sm:px-5">
+      <span className="relative block pt-3">
         <span className="sr-only">{watch} </span>
         <Pair name={film.pair[0]} value={film.pair[1]} />
         <span className="type-small mt-1 block transition-colors group-hover:text-ink">{film.line}</span>

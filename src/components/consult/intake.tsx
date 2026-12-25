@@ -120,7 +120,7 @@ export function Intake({ content, doctor }: Props) {
         )}
       </fieldset>
 
-      <div className={`slip max-lg:mt-6 ${folded ? "" : "max-lg:hidden"}`}>
+      <div data-ground="paper" className={`slip max-lg:mt-6 ${folded ? "" : "max-lg:hidden"}`}>
         <div className="flex items-start justify-between gap-4">
           <p>
             <b className="block text-lg leading-tight">{doctor.name}</b>

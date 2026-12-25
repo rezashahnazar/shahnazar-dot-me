@@ -19,7 +19,7 @@ export function JsonLd({ content }: { content: PageContent }) {
     name: site.name.en,
     alternateName: [site.name.fa, site.legalName.en, site.legalName.fa],
     honorificSuffix: "MD",
-    description: content.help.about,
+    description: content.background.about,
     url: `${site.url}/`,
     email: `mailto:${site.email}`,
     image: new URL(portrait.src, site.url).toString(),
@@ -54,7 +54,7 @@ export function JsonLd({ content }: { content: PageContent }) {
       recognizedBy: { "@type": "CollegeOrUniversity", name: "Tehran University of Medical Sciences" },
       url: entry.proof?.href,
     })),
-    makesOffer: content.help.items.map((item) => ({
+    makesOffer: [content.help.visit, ...content.help.items].map((item) => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
@@ -96,6 +96,9 @@ export function JsonLd({ content }: { content: PageContent }) {
       description: content.meta.description,
       inLanguage: content.locale,
       isPartOf: { "@id": siteId },
+      dateCreated: "2025-12-01",
+      dateModified: updated.home,
+      primaryImageOfPage: { "@type": "ImageObject", url: new URL(portrait.src, site.url).toString() },
       mainEntity: { "@id": personId },
     },
     {
@@ -107,6 +110,34 @@ export function JsonLd({ content }: { content: PageContent }) {
       inLanguage: "fa",
       url: syncopeAi.href,
       creator: { "@id": personId },
+    },
+    // Interviews: others asking him, which is evidence he does not write himself.
+    ...content.talks.entries.map((talk) => ({
+      "@type": talk.href?.includes("youtube.com") ? "VideoObject" : "PodcastEpisode",
+      name: talk.title,
+      description: `${talk.title}. ${talk.at}`,
+      url: talk.href,
+      inLanguage: "fa",
+      about: { "@id": personId },
+      ...talk.facts,
+    })),
+    {
+      "@type": "CreativeWorkSeries",
+      "@id": `${site.url}/#films`,
+      name: "Your Call",
+      description: plain(content.films.approach ?? content.films.heading),
+      genre: "Medical education",
+      inLanguage: "en",
+      creator: { "@id": personId },
+      url: links.instagram,
+      hasPart: [openCall, ...films].map((film) => ({
+        "@type": "CreativeWork",
+        learningResourceType: "Short film",
+        name: plain(film.title),
+        description: film.line,
+        url: film.href,
+        creator: { "@id": personId },
+      })),
     },
     ...content.books.entries.map((book) => ({
       "@type": "Book",

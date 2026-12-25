@@ -64,22 +64,22 @@ export function Recording({ name, size, plan, locale, bold, children }: Props) {
           {plan.dots.map(({ moment, x, y }) => (
             <g key={moment.title.en}>
               <Dot x={round(x)} y={round(y)} size={bold ? 11 : 9} stroke={ink[moment.subject]} />
-              <Dot x={round(x)} y={round(y)} size={bold ? 5 : 4} stroke="#06070a" />
+              <Dot x={round(x)} y={round(y)} size={bold ? 5 : 4} stroke="var(--night)" />
             </g>
           ))}
         </g>
         <g data-caliper="" transform={`translate(${plan.x(NOW)} 0)`}>
           <Quiet d={`M0 0V${size.axis - 14}`} strokeOpacity="0.35" />
-          <Dot y={size.axis - 7} size={bold ? 24 : 28} stroke="#fff" strokeOpacity="0.16" />
-          <Dot y={size.axis - 7} size={bold ? 10 : 11} stroke="#fff" />
+          <Dot y={size.axis - 7} size={bold ? 24 : 28} stroke="var(--pen)" strokeOpacity="0.16" />
+          <Dot y={size.axis - 7} size={bold ? 10 : 11} stroke="var(--pen)" />
         </g>
         <g data-now="" transform={`translate(${plan.x(NOW)} ${size.middle})`}>
-          <Dot size={20} stroke="#fff" strokeOpacity="0.16" />
-          <Dot size={9} stroke="#fff" />
+          <Dot size={20} stroke="var(--pen)" strokeOpacity="0.16" />
+          <Dot size={9} stroke="var(--pen)" />
         </g>
         {roles.map((role, i) => (
           <g key={i} data-pen-of={i} style={{ opacity: 0 }}>
-            <Dot size={bold ? 7 : 6} stroke="#fff" />
+            <Dot size={bold ? 7 : 6} stroke="var(--pen)" />
           </g>
         ))}
       </svg>

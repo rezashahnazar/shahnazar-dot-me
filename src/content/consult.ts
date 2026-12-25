@@ -51,13 +51,13 @@ export const consult: Record<Locale, ConsultContent> = {
   en: {
     path: "/consult",
     meta: {
-      title: "A visit for your work with AI, by Reza Shahnazar, MD",
+      title: "AI consulting with Reza Shahnazar, MD: a visit for your work",
       description:
-        "Bring a problem with AI the way you would bring one to a doctor: say what is wrong, look at it together, and leave with a written plan. One visit, ongoing sessions or one-to-one teaching, online, in Persian or English.",
+        "Personal AI consulting that works like a visit to a doctor: say what is wrong, examine it together, and leave with a written plan. One visit, ongoing sessions or one-to-one teaching, online, in Persian or English.",
     },
-    name: "AI consulting visit",
+    name: "AI consulting",
     heading: "A visit for **your work.**",
-    lead: "Like any good visit: you say what is wrong, we examine it together, and you leave with a prescription. Only here, the patient is your work with AI.",
+    lead: "AI consulting that goes like any good visit: you say what is wrong, we examine it together, and you leave with a prescription. Only here, the patient is your work.",
     begin: "Get an appointment",
     which: "What **brings you in?**",
     whichNote: "You don’t need to know the name of the problem. Finding it is my part.",
@@ -178,13 +178,13 @@ export const consult: Record<Locale, ConsultContent> = {
   fa: {
     path: "/fa/consult",
     meta: {
-      title: "ویزیت کار شما با هوش مصنوعی، رضا شاه‌نظر",
+      title: "مشاورهٔ هوش مصنوعی با رضا شاه‌نظر: ویزیت کار شما",
       description:
-        "مشکلتان با هوش مصنوعی را مثل یک ویزیت بیاورید: می‌گویید مشکل چیست، با هم بررسی می‌کنیم و با نسخهٔ مکتوب بیرون می‌روید. یک ویزیت، جلسه‌های پیوسته یا آموزش فردی، آنلاین.",
+        "مشاورهٔ هوش مصنوعی مثل یک ویزیت: می‌گویید مشکل چیست، با هم بررسی می‌کنیم و با نسخهٔ مکتوب بیرون می‌روید. یک ویزیت، جلسه‌های پیوسته یا آموزش فردی، آنلاین.",
     },
-    name: "ویزیت کار با هوش مصنوعی",
+    name: "مشاورهٔ هوش مصنوعی",
     heading: "یک ویزیت **برای کار شما.**",
-    lead: "مثل هر ویزیت خوبی: می‌گویید مشکل چیست، با هم معاینه‌اش می‌کنیم و با نسخه بیرون می‌روید. فقط اینجا بیمار، کار شما با هوش مصنوعی است.",
+    lead: "مشاورهٔ هوش مصنوعی، مثل هر ویزیت خوبی: می‌گویید مشکل چیست، با هم معاینه‌اش می‌کنیم و با نسخه بیرون می‌روید. فقط اینجا بیمار، کار شماست.",
     begin: "نوبت بگیرید",
     which: "مشکلتان **چیست؟**",
     whichNote: "لازم نیست اسم مشکل را بدانید. پیدا کردنش با من.",

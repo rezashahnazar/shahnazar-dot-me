@@ -72,7 +72,7 @@ export function Vector() {
               textAnchor="middle"
               fontSize="13"
               fontWeight={main ? 800 : 400}
-              fill={main ? ink.paper : "#8f8c98"}
+              fill={main ? ink.paper : "var(--quiet)"}
             >
               {name}
             </text>

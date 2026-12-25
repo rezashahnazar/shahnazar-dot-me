@@ -90,8 +90,8 @@ function Roll({ wide, at }: { wide: boolean; at: (ms: number) => number }) {
         <Quiet d={`M0 0V${size.height}`} strokeOpacity="0.35" />
       </g>
       <g data-pen="" transform={`translate(${size.width} ${high(SCORE_MS)})`}>
-        <Dot size={22} stroke="#fff" strokeOpacity="0.14" />
-        <Dot size={8} stroke="#fff" />
+        <Dot size={22} stroke="var(--pen)" strokeOpacity="0.14" />
+        <Dot size={8} stroke="var(--pen)" />
       </g>
     </svg>
   );

@@ -9,11 +9,55 @@
     --ease-ejection: linear(0, 0.12 6.25%, 0.236 12.5%, 0.352 18.8%, 0.459 25%, 0.56 31.2%, 0.651 37.5%, 0.734 43.8%, 0.808 50%, 0.863 56.2%, 0.909 62.5%, 0.94 68.8%, 0.963 75%, 0.98 81.2%, 0.991 87.5%, 1 93.8%, 1);
     --ease-filling: linear(0, 0.068 3.1%, 0.241 6.3%, 0.402 9.4%, 0.502 12.5%, 0.59 18.8%, 0.645 25%, 0.679 31.2%, 0.701 37.5%, 0.713 43.8%, 0.722 50%, 0.736 56.2%, 0.802 62.5%, 0.918 68.8%, 0.992 75%, 1 78.1%, 1);
     --beat: 800ms;
+    /* The one gold, for buttons on either ground. */
+    --key: #ffc857;
+  }
+
+  /*
+   * Two grounds, and they mean something. Paper is for reading. Night is for what plays or
+   * opens: the opening frame, the career recording, the films, the panels a visitor can enter.
+   */
+  :root,
+  [data-ground="night"] {
+    --night: #07080b;
+    --ink: #f5f3ee;
+    --body: #bdbac3;
+    --quiet: #8f8c98;
+    --hair: rgb(255 255 255 / 0.13);
+    --gold: #ffc857;
+    --pen: #fff;
+    --rest: #55525c;
+    --medicine: #45e68c;
+    --software: #a78bff;
+    --teaching: #ff7f6b;
+    --films: #ffc857;
+    --music: #5cc4ff;
+  }
+
+  [data-ground="paper"] {
+    --night: #f5f3ee;
+    --ink: #0c0d11;
+    --body: #46444c;
+    --quiet: #696671;
+    --hair: rgb(12 13 17 / 0.16);
+    --gold: #8a5b00;
+    --pen: #0c0d11;
+    --rest: #b7b3ab;
+    --medicine: #0b7a45;
+    --software: #5b3fd1;
+    --teaching: #c03a26;
+    --films: #96650a;
+    --music: #0c69a6;
+  }
+
+  [data-ground] {
+    background-color: var(--night);
+    color: var(--body);
   }
 
   ::selection {
-    background: theme("colors.gold");
-    color: theme("colors.night");
+    background: var(--key);
+    color: #07080b;
   }
 
   html {
@@ -39,7 +83,9 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4,
+  h5 {
     @apply font-normal text-ink;
     text-wrap: balance;
   }
@@ -75,12 +121,12 @@
   }
 
   /* The covers set their heavy words a little narrow. Persian has no narrow cut. */
-  :is(.type-title-card, .type-call, .type-title, .type-cover, .type-heading) b {
+  :is(.type-title-card, .type-part, .type-call, .type-title, .type-panel, .type-cover, .type-heading) b {
     font-stretch: 90%;
   }
 
   .type-call {
-    font-size: clamp(2.375rem, 1.35rem + 4.2vw, 5rem);
+    font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem);
     line-height: 1;
     letter-spacing: -0.03em;
   }
@@ -103,6 +149,20 @@
     letter-spacing: -0.03em;
   }
 
+  /* One size per rank. A part's title is the largest thing in it, and there are only four. */
+  .type-part {
+    font-size: clamp(3.25rem, 1.5rem + 6.6vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  /* The title of a panel or of a piece shown on its own. */
+  .type-panel {
+    font-size: clamp(1.875rem, 1.35rem + 1.9vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
   .type-heading {
     font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
     line-height: 1.15;
@@ -121,7 +181,7 @@
   }
 
   /* English passages inside the Persian page keep the Latin setting above. */
-  [dir="rtl"] :is(.type-title-card, .type-title, .type-heading, .type-cover):not([dir="ltr"], [dir="ltr"] *) {
+  [dir="rtl"] :is(.type-title-card, .type-part, .type-title, .type-panel, .type-heading, .type-cover):not([dir="ltr"], [dir="ltr"] *) {
     letter-spacing: 0;
     line-height: 1.4;
   }
@@ -141,20 +201,21 @@
   }
 
   .button {
-    @apply inline-flex h-12 items-center justify-center rounded-full px-6 font-extrabold text-night;
+    @apply inline-flex h-12 items-center justify-center rounded-full px-6 font-extrabold;
     transition: background-color 150ms;
   }
 
   .button-ink {
-    @apply bg-ink;
+    @apply bg-ink text-night;
   }
 
   .button-ink:hover {
-    background: #d9d6cf;
+    background: color-mix(in srgb, var(--ink) 86%, var(--night));
   }
 
   .button-gold {
-    @apply bg-gold;
+    background: var(--key);
+    color: #07080b;
   }
 
   .button-gold:hover {
@@ -312,8 +373,6 @@
   .slip {
     padding: 1.5rem;
     border-radius: 0.375rem;
-    background: theme("colors.ink");
-    color: #3d3c3a;
     line-height: 1.45;
   }
 
@@ -330,16 +389,12 @@
     }
   }
 
-  .slip :is(b, .dots-open) {
-    color: theme("colors.night");
-  }
-
   .slip-beat {
     display: block;
     width: 100%;
     margin: 0.75rem 0 1rem;
     fill: none;
-    stroke: theme("colors.night");
+    stroke: theme("colors.ink");
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -352,17 +407,17 @@
   }
 
   .slip-link {
-    @apply inline-flex min-h-11 items-center font-extrabold text-night underline decoration-2;
+    @apply inline-flex min-h-11 items-center font-extrabold text-ink underline decoration-2;
     text-decoration-color: #b9b4a9;
     text-underline-offset: 0.35em;
   }
 
   .slip-link:hover {
-    text-decoration-color: theme("colors.night");
+    text-decoration-color: theme("colors.ink");
   }
 
   .slip :focus-visible {
-    outline-color: theme("colors.night");
+    outline-color: theme("colors.ink");
   }
 
   /* A question and the line for its answer. */
@@ -382,7 +437,7 @@
     background: none;
     border-bottom: 1.5px solid #b9b4a9;
     border-radius: 0;
-    color: theme("colors.night");
+    color: theme("colors.ink");
     font-weight: 600;
     /* Never below 16 px, or a phone zooms in. */
     font-size: 1.0625rem;
@@ -398,18 +453,12 @@
   .field :is(input, textarea):focus,
   .field [aria-invalid="true"] {
     outline: none;
-    border-color: theme("colors.night");
-    box-shadow: 0 1px 0 theme("colors.night");
+    border-color: theme("colors.ink");
+    box-shadow: 0 1px 0 theme("colors.ink");
   }
 
   .light-loop {
-    background:
-      linear-gradient(to bottom, theme("colors.night"), transparent 12rem),
-      radial-gradient(46rem 36rem at 74% 24rem, #38131f 0%, #1c0c15 44%, transparent 78%);
-  }
-
-  [dir="rtl"] .light-loop {
-    transform: scaleX(-1);
+    background: radial-gradient(70% 90% at 50% 100%, #4a1a2a 0%, #1c0c15 60%, transparent);
   }
 
   /* The drawing falls into the dark on every side it could be cut. */
@@ -430,7 +479,8 @@
   }
 
   .site-header {
-    background: rgb(7 8 11 / 0.82);
+    background: color-mix(in srgb, var(--night) 84%, transparent);
+    transition: color 200ms;
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
   }
@@ -486,33 +536,75 @@
     }
   }
 
-  /* A jump lands on the words, not on the empty space above them. */
-  #help {
-    scroll-margin-top: -4.5rem;
-  }
-
-  /* On phones the career needs the whole screen. */
-  #background {
-    scroll-margin-top: -5.75rem;
-  }
-
-  #music,
-  #films {
-    scroll-margin-top: -5.5rem;
+  /* A jump to a part fills the screen with it, so its ground is all a visitor sees. */
+  .part {
+    scroll-margin-top: -5rem;
+    padding-block: 6rem 5rem;
   }
 
   @media (min-width: 1024px) {
-    #help {
-      scroll-margin-top: -7.5rem;
+    .part {
+      padding-block: 8.5rem 9rem;
+    }
+  }
+
+  /* A panel is a screen set into the page: it opens or plays. */
+  .panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+
+  /* A room holds one kind of work. Its name stands at the side and stays while you look around. */
+  .room {
+    border-top: 2px solid var(--ink);
+    padding-block: 1.5rem 4.5rem;
+    scroll-margin-top: 0.5rem;
+  }
+
+  .room:last-child {
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .room {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      column-gap: 4rem;
+      padding-block: 2rem 7rem;
     }
 
-    #background {
-      scroll-margin-top: -6.75rem;
+    .room-name {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
     }
+  }
 
-    #music,
-    #films {
-      scroll-margin-top: -8.5rem;
+  /* The index of a part: one line that says what is in it. */
+  .index a {
+    @apply inline-flex min-h-11 items-center text-ink underline decoration-2 decoration-hair;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 150ms;
+  }
+
+  .index a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Six invitations. Their drawings stand finished; one at a time is at work. */
+  .sketch text {
+    display: none;
+  }
+
+  .sketch {
+    width: 7rem;
+  }
+
+  @media (min-width: 1024px) {
+    .sketch {
+      width: 13rem;
+      margin-inline-start: -0.5rem;
     }
   }
 
@@ -532,70 +624,14 @@
     display: none !important;
   }
 
-  /* Services: one is open at a time. */
-  .service-dot {
-    flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: #fff;
-    scale: 0;
-    transition: scale 320ms var(--ease-ejection);
-  }
-
-  .service[open] .service-dot {
-    scale: 1;
-  }
-
-  @supports (interpolate-size: allow-keywords) {
-    .service {
-      interpolate-size: allow-keywords;
-    }
-
-    .service::details-content {
-      block-size: 0;
-      overflow: clip;
-      transition:
-        block-size 420ms var(--ease-ejection),
-        content-visibility 420ms allow-discrete;
-    }
-
-    .service[open]::details-content {
-      block-size: auto;
-    }
-  }
-
   .option {
-    @apply flex h-16 items-center gap-4 rounded-2xl border border-hair bg-night/60 px-5 text-start text-lg backdrop-blur-sm;
+    @apply flex h-14 items-center gap-3 rounded-xl border border-hair px-4 text-start backdrop-blur-sm;
+    background: color-mix(in srgb, var(--night) 60%, transparent);
     transition: border-color 200ms;
   }
 
   .option:hover {
     border-color: theme("colors.gold");
-  }
-
-  /* The time a service has left before the next one takes its place. */
-  .service-time {
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 1px;
-    background: currentColor;
-    transform-origin: left;
-    scale: 0 1;
-  }
-
-  [dir="rtl"] .service-time {
-    transform-origin: right;
-  }
-
-  .service-time[data-running="true"] {
-    animation: time 6.4s linear;
-  }
-
-  @keyframes time {
-    to {
-      scale: 1 1;
-    }
   }
 
   /* The words of a cover stand above its drawing; the drawing comes out of the dark below them. */
@@ -633,7 +669,7 @@
     width: 0.375rem;
     height: 0.375rem;
     border-radius: 999px;
-    background: #fff;
+    background: var(--pen);
     opacity: 0;
     transition: transform var(--beat) var(--ease-filling);
   }
@@ -780,7 +816,7 @@
     gap: 0.25rem;
     height: clamp(18rem, 30vw, 23rem);
     max-width: 38rem;
-    border-bottom: 2px solid rgb(255 255 255 / 0.22);
+    border-bottom: 2px solid var(--ink);
     padding-inline: 1.5rem;
   }
 
@@ -794,7 +830,7 @@
     background:
       linear-gradient(90deg, rgb(0 0 0 / 0.42), transparent 16%, rgb(255 255 255 / 0.07) 38%, transparent 62%, rgb(0 0 0 / 0.4)),
       var(--cloth);
-    color: theme("colors.ink");
+    color: #f5f3ee;
     transition: translate 420ms var(--ease-ejection);
   }
 
@@ -993,8 +1029,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-dot,
-  .service::details-content,
   .nav-dot,
   .spine,
   .cover-pen,

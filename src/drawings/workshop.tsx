@@ -39,7 +39,7 @@ export function Workshop() {
       {SEATS.map(([x, y], i) => (
         <g key={i} data-seat={i}>
           <Quiet d={`M${x - 15} ${y}a15 15 0 1 0 30 0a15 15 0 1 0 -30 0`} data-orbit="" stroke={ink.teaching} strokeOpacity="0.45" />
-          <Dot x={x} y={y} size={13} stroke="#07080b" />
+          <Dot x={x} y={y} size={13} stroke="var(--night)" />
           <Dot x={x} y={y} size={11} stroke={ink.teaching} data-person="" />
           <Dot x={x + 15} y={y} size={5} stroke={ink.paper} data-agent="" />
         </g>
@@ -70,7 +70,7 @@ function draw(ms: number, svg: SVGSVGElement) {
     const turn = ORDER.indexOf(i);
     const knows = turn < beat || (turn === beat && reach > 0.98);
     const [x, y] = SEATS[i];
-    group.querySelector<SVGElement>("[data-person]")!.style.stroke = knows ? ink.teaching : "#55525c";
+    group.querySelector<SVGElement>("[data-person]")!.style.stroke = knows ? ink.teaching : "var(--rest)";
     group.querySelector<SVGElement>("[data-orbit]")!.style.opacity = knows ? "1" : "0";
     const agent = group.querySelector<SVGElement>("[data-agent]")!;
     agent.style.opacity = knows ? "1" : "0";

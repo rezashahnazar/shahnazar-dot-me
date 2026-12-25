@@ -7,6 +7,12 @@ export const site = {
   email: "reza.shahnazar@gmail.com",
 } as const;
 
+/**
+ * The day each page's content last changed, for search engines. Change it with the content,
+ * never with a deployment: a date that is always today tells them nothing.
+ */
+export const updated = { home: "2026-12-26", consult: "2026-12-26" } as const;
+
 export const links = {
   telegram: "https://t.me/rezashahnazar",
   instagram: "https://www.instagram.com/rezashahnazar/",
