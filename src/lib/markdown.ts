@@ -105,9 +105,9 @@ export function pageMarkdown(content: PageContent): string {
   return `${sections.filter(Boolean).join("\n\n")}\n`;
 }
 
-/** The private sessions as Markdown, so an agent can tell a person whether it fits and how to ask. */
+/** The visits as Markdown, so an agent can tell a person whether it fits and how to ask. */
 export function consultMarkdown(locale: Locale): string {
-  const { meta, heading, lead, which, situations, leaveWith, steps, know, form } = consult[locale];
+  const { meta, heading, lead, which, whichNote, situations, prescription, ways, steps, slip, begin } = consult[locale];
 
   return `# ${plain(heading)}
 
@@ -117,19 +117,21 @@ ${lead}
 
 ## ${plain(which)}
 
-${situations.map((one) => `### ${one.say}\n\n**${one.fit}.** ${one.how}\n\n${leaveWith}: ${one.leave}`).join("\n\n")}
+${whichNote}
+
+${situations.map((one) => `### ${one.say}\n\n**${one.fit}.** ${one.how}\n\n${prescription}: ${one.leave}`).join("\n\n")}
+
+## ${plain(ways.heading)}
+
+${list(ways.items.map((way) => `**${way.title}.** ${way.body}`))}
 
 ## ${plain(steps.heading)}
 
 ${steps.items.map(([title, body], i) => `${i + 1}. **${title}:** ${body}`).join("\n")}
 
-## ${plain(know.heading)}
+## ${link(begin, `${site.url}${consult[locale].path}`)}
 
-${list(know.items.map(([title, body]) => `**${title}** ${body}`))}
-
-## ${link(plain(heading), `${site.url}${consult[locale].path}`)}
-
-${form.free}
+${slip.free}
 
 ${list([links.telegram, site.email])}
 `;
@@ -151,7 +153,7 @@ Email: ${site.email}. Telegram: ${links.telegram}. ${en.help.boundary}
 
 - [English page in Markdown](${site.url}/index.md): everything on the site
 - [Persian page in Markdown](${site.url}/fa.md): همهٔ سایت به فارسی
-- [Private sessions on AI, in Markdown](${site.url}/consult.md): who it is for, what a person leaves with, and how to ask
+- [Consulting on AI, in Markdown](${site.url}/consult.md): one visit, ongoing sessions or one-to-one teaching, and how to get an appointment
 
 ## ${plain(en.help.heading)}
 

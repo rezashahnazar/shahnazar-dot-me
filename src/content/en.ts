@@ -48,10 +48,10 @@ export const en: PageContent = {
     items: [
       {
         id: "private-sessions",
-        title: "Private **sessions**",
-        body: "For one person or one team with their own question about AI: where to begin, why something isn’t reliable, or whether an idea holds. We work on your problem and you leave with a decision or a plan.",
-        subject: "Private session on AI",
-        page: { href: "/consult", label: "Bring me your problem" },
+        title: "A visit **for your work**",
+        body: "Bring a problem with AI the way you would bring one to a doctor: say what is wrong, we examine it together, and you leave with a written prescription. Once, as ongoing sessions, or as one-to-one teaching.",
+        subject: "AI consulting visit",
+        page: { href: "/consult", label: "Get an appointment" },
       },
       {
         id: "ai-in-medicine",
@@ -91,7 +91,7 @@ export const en: PageContent = {
       },
     ],
     write: "Write to me",
-    boundary: "This site is not for patient appointments or advice about a patient.",
+    boundary: "For questions about your own health, please see your own doctor.",
   },
   films: {
     heading: "Medical films where **you make the call.**",

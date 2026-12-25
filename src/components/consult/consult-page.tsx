@@ -46,11 +46,32 @@ export function ConsultPage({ content }: { content: PageContent }) {
           </div>
         </section>
 
-        <section id="start" className="page scroll-mt-0 pt-14 lg:pt-20">
+        <section id="start" className="page pt-14 lg:pt-20">
           <h2 className="type-title">
             <Rich>{text.which}</Rich>
           </h2>
-          <Intake content={text} />
+          <p className="mt-3">{text.whichNote}</p>
+          <Intake content={text} doctor={content.hero} />
+        </section>
+
+        <section className="page pt-24 lg:pt-36">
+          <h2 className="type-title">
+            <Rich>{text.ways.heading}</Rich>
+          </h2>
+          <ul className="mt-10 grid gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-3">
+            {text.ways.items.map((way) => (
+              <li key={way.id} className="flex flex-col items-start border-t border-hair pt-6">
+                <h3 className="type-heading">
+                  <b>{way.title}</b>
+                </h3>
+                <p className="mb-3 mt-3 max-w-[24rem]">{way.body}</p>
+                <a href={`#${way.id}`} className="link mt-auto inline-flex min-h-11 items-center">
+                  {text.ways.choose}
+                  <span className="sr-only">: {way.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="page pt-24 lg:pt-36">
@@ -69,34 +90,22 @@ export function ConsultPage({ content }: { content: PageContent }) {
           </ol>
         </section>
 
-        <section className="page grid gap-x-16 gap-y-20 pt-24 lg:grid-cols-2 lg:pt-36">
+        <section className="page pt-24 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:pt-36">
+          <h2 className="type-title">
+            <Rich>{text.about.heading}</Rich>
+          </h2>
           <div>
-            <h2 className="type-title">
-              <Rich>{text.know.heading}</Rich>
-            </h2>
-            <ul className="mt-8 space-y-6 lg:mt-10">
-              {text.know.items.map(([title, body]) => (
-                <li key={title} className="max-w-[34rem]">
-                  <b>{title}</b> {body}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="type-title">
-              <Rich>{text.about.heading}</Rich>
-            </h2>
-            <p className="mt-8 max-w-[34rem] lg:mt-10">{text.about.body}</p>
-            <a href={path} className="link mt-3 inline-flex min-h-11 items-center">
+            <p className="type-lead mt-5 max-w-[34rem] lg:mt-1">{text.about.body}</p>
+            <a href={path} className="link mt-4 inline-flex min-h-11 items-center">
               {text.about.link}
             </a>
             {showCourse && (
-              <div className="while-open mt-10 border-t border-hair pt-7">
-                <p className="max-w-[34rem]">{text.course.text}</p>
-                <a href={`${path}#course`} className="link mt-3 inline-flex min-h-11 items-center">
+              <p className="while-open mt-8 max-w-[34rem] border-t border-hair pt-7">
+                {text.course.text}{" "}
+                <a href={`${path}#course`} className="link">
                   {text.course.link}
                 </a>
-              </div>
+              </p>
             )}
           </div>
         </section>

@@ -5,7 +5,7 @@ import { fill, phase } from "@/pulse/motion";
 import { usePulse } from "@/pulse/use-pulse";
 
 /*
- * What a private session is: the same problem, seen from another side. One curve in space.
+ * What a visit for your work does: the same problem, seen from another side. One curve in space.
  * From where a person stands it is a tangle. Turned a quarter, it is a line with a rhythm.
  * Nothing about the curve changes, only the side it is looked at from.
  */

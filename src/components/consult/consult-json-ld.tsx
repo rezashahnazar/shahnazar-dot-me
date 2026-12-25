@@ -11,7 +11,7 @@ export function ConsultJsonLd({ locale }: { locale: Locale }) {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${site.url}/consult#service`,
-    name: text.message.subject,
+    name: text.name,
     description: text.meta.description,
     serviceType: "AI consulting",
     url,
@@ -26,7 +26,7 @@ export function ConsultJsonLd({ locale }: { locale: Locale }) {
     audience: text.situations.map((one) => ({ "@type": "Audience", audienceType: one.say })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: text.message.subject,
+      name: text.name,
       itemListElement: formats.map((one) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: one.fit, description: one.how },
