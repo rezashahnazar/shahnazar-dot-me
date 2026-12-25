@@ -8,6 +8,7 @@ export const site = {
 } as const;
 
 export const links = {
+  telegram: "https://t.me/rezashahnazar",
   instagram: "https://www.instagram.com/rezashahnazar/",
   youtube: "https://www.youtube.com/channel/UCxxOP0KMS9Q-HcNX1hJxoOQ",
   linkedin: "https://www.linkedin.com/in/reza-shahnazar/",

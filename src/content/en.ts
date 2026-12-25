@@ -148,6 +148,8 @@ export const en: PageContent = {
     leads: { medicine: "Medicine", teaching: "Teaching", software: "Software", music: "Music" },
     hint: "Slide across the years to read any of them.",
     slider: "Year",
+    earlier: "Earlier",
+    later: "Later",
     and: ", ",
   },
   work: {
@@ -312,6 +314,7 @@ export const en: PageContent = {
   },
   end: {
     email: "For teaching, talks and collaborations",
+    telegram: "Message me on Telegram",
     copy: "Copy the address",
     copied: "Copied",
   },

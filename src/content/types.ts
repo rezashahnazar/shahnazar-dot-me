@@ -128,6 +128,9 @@ export interface PageContent {
     hint: string;
     /** The accessible name of the years, which work like a slider. */
     slider: string;
+    /** Names of the two arrows on phones. */
+    earlier: string;
+    later: string;
     /** What stands between two schools in one row. */
     and: string;
   };
@@ -145,6 +148,13 @@ export interface PageContent {
     listen: string;
     score: { heading: string; body: string; play: string; stop: string; reel: string };
   };
-  end: { email: string; copy: string; copied: string };
+  end: {
+    email: string;
+    copy: string;
+    copied: string;
+    telegram: string;
+    /** Persian page only. The number opens a message, because he asks for one before a call. */
+    phone?: { number: string; note: string };
+  };
   missing: { heading: string; body: string; back: string };
 }

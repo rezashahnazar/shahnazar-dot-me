@@ -49,7 +49,7 @@ It comes from the films: a near-black frame, Bricolage Grotesque in two weights,
 
 | File | What it shows |
 | --- | --- |
-| `career.tsx` | His roles as a four-lead recording on one time scale; a slider reads any year |
+| `career.tsx` | The career as a four-lead recording. `career-wide.tsx` reads it with a mouse; `career-phone.tsx` fits one phone screen and is swiped; `career-plan.ts` holds the geometry |
 | `score.tsx` | The real notes of a film score, with its sound |
 | `song.tsx` | The five stages of making a song |
 | `reader.tsx` | A model marks the normal beats; the odd one goes to the physician |

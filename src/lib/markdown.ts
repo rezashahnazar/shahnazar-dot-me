@@ -1,6 +1,6 @@
 import { course, courseIsOpen } from "@/content/course";
 import { films, openCall, scoreReel } from "@/content/films";
-import { medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
+import { links, medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
 import { digits, moments, roles, yearOf } from "@/content/life";
 import { songs } from "@/content/songs";
 import type { Entry, EntryGroup, PageContent } from "@/content/types";
@@ -91,6 +91,8 @@ export function pageMarkdown(content: PageContent): string {
       .join("\n\n"),
     `## ${content.nav.contact}\n\n${list([
       site.email,
+      link(content.end.telegram, links.telegram),
+      ...(content.end.phone ? [`${content.end.phone.number}. ${content.end.phone.note}`] : []),
       ...profiles.map((profile) => link(profile.label, profile.href)),
       link(otherLanguage.label, `${site.url}${otherLanguage.href}`),
     ])}`,
@@ -109,7 +111,7 @@ export function siteIndex(en: PageContent, fa: PageContent): string {
 
 ${en.help.about}
 
-Email: ${site.email}. ${en.help.boundary}
+Email: ${site.email}. Telegram: ${links.telegram}. ${en.help.boundary}
 
 ## Pages
 

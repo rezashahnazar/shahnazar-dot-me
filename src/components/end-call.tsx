@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { links } from "@/content/profile";
 import type { PageContent } from "@/content/types";
 
 /**
@@ -42,11 +43,27 @@ export function EndCall({ text, email }: { text: PageContent["end"]; email: stri
       >
         {email}
       </a>
-      <p className="mt-4">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+        <a href={links.telegram} onClick={() => setAnswered(true)} className="button button-ink">
+          {text.telegram}
+        </a>
         <button type="button" onClick={copy} className="link min-h-11" aria-live="polite">
           {copied ? text.copied : text.copy}
         </button>
-      </p>
+      </div>
+      {text.phone && (
+        <p className="mt-9">
+          <a
+            href={`sms:${text.phone.number}`}
+            dir="ltr"
+            onClick={() => setAnswered(true)}
+            className="inline-flex min-h-11 items-center text-2xl font-extrabold text-ink"
+          >
+            {text.phone.number}
+          </a>
+          <span className="block">{text.phone.note}</span>
+        </p>
+      )}
     </>
   );
 }

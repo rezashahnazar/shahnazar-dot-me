@@ -1,6 +1,6 @@
 import portrait from "@/assets/portrait.webp";
 import { course, courseIsOpen } from "@/content/course";
-import { medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
+import { links, medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
 import { songs } from "@/content/songs";
 import type { PageContent } from "@/content/types";
 import { plain } from "@/lib/markdown";
@@ -68,12 +68,13 @@ export function JsonLd({ content }: { content: PageContent }) {
     contactPoint: {
       "@type": "ContactPoint",
       email: site.email,
+      url: links.telegram,
       contactType: "professional inquiries",
       availableLanguage: ["English", "Persian"],
     },
     award: "Gold medal, Iran National Biology Olympiad",
     memberOf: { "@type": "Organization", name: "Medical Council of Iran", url: "https://irimc.org" },
-    sameAs: [...profiles.map((profile) => profile.href), medicalRegister],
+    sameAs: [...profiles.map((profile) => profile.href), links.telegram, medicalRegister],
   };
 
   const graph: object[] = [

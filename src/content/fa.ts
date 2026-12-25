@@ -154,6 +154,8 @@ export const fa: PageContent = {
     leads: { medicine: "پزشکی", teaching: "تدریس", software: "نرم‌افزار", music: "موسیقی" },
     hint: "برای دیدن هر سال، نشانگر را روی خط زمان ببرید.",
     slider: "سال",
+    earlier: "قبلی", // new
+    later: "بعدی", // new
     and: "، ",
   },
   work: {
@@ -367,6 +369,8 @@ export const fa: PageContent = {
   },
   end: {
     email: "تماس",
+    telegram: "پیام در تلگرام", // new
+    phone: { number: "+989394718185", note: "لطفاً پیش از تماس پیام بدهید." }, // new
     copy: "کپی آدرس", // new
     copied: "کپی شد", // new
   },
