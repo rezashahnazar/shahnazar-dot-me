@@ -1,64 +1,68 @@
 import Image from "next/image";
+import set from "@/assets/hero-set.webp";
 import portrait from "@/assets/portrait.webp";
-import { caseFilms } from "@/content/films";
 import { links, site } from "@/content/profile";
 import type { PageContent } from "@/content/types";
-import { FilmShelf } from "./film-shelf";
+import { EcgHalo } from "./ecg-halo";
+import { Rich } from "./rich";
 
 interface Props {
   content: PageContent;
   showCourse: boolean;
 }
 
-/**
- * Name, portrait and case films in one composition. The photo ends exactly on the
- * edge of the band that holds the covers, so its cut never shows between them.
- */
+/** The opening frame, built like the films' covers: a set, a trace, him, then the words. */
 export function Hero({ content, showCourse }: Props) {
-  const { hero, films, path } = content;
+  const { hero } = content;
 
   return (
-    <div className="overflow-x-clip">
-      <div className="page relative">
+    <section className="hero relative -mt-16 flex flex-col justify-end overflow-hidden lg:justify-center">
+      <Image
+        src={set}
+        alt=""
+        fill
+        loading="eager"
+        sizes="100vw"
+        className="hero-set pointer-events-none object-cover"
+      />
+      <div className="hero-figure pointer-events-none absolute">
+        <EcgHalo className="hero-halo absolute left-[43.2%] top-[36%] aspect-square w-[98%] -translate-x-1/2 -translate-y-1/2" />
         <Image
           src={portrait}
           alt={hero.name}
-          priority
-          sizes="(min-width: 1024px) 544px, (min-width: 640px) 352px, 52vw"
-          className="pointer-events-none absolute bottom-0 -end-3 w-[52vw] max-w-[15rem] sm:end-4 sm:max-w-[22rem] lg:end-4 lg:w-[34rem] lg:max-w-none"
+          preload
+          fetchPriority="high"
+          sizes="(min-width: 1024px) 860px, 130vw"
+          className="relative w-full"
         />
-
-        <div className="relative pt-7 sm:pt-12 lg:pt-16 rtl:lg:pt-28">
-          <h1 className="display max-w-[6.3em] rtl:max-w-none">{hero.name}</h1>
-          <p className="mt-4 max-w-[27rem] text-lg leading-snug text-ink sm:mt-6 sm:max-w-[22rem] sm:text-xl sm:leading-snug lg:max-w-[29rem] rtl:leading-relaxed">
-            {hero.lead}
-          </p>
-          <div className="mt-5 flex items-center gap-5 sm:mt-7">
-            <a href={links.instagram} className="button">
-              {hero.follow}
-            </a>
-            <a href={`mailto:${site.email}`} className="link inline-flex min-h-11 items-center">
-              {hero.write}
-            </a>
-          </div>
-          {showCourse && (
-            <a href={`${path}#course`} className="link mt-1 inline-flex min-h-11 items-center sm:mt-3">
-              {hero.courseLink}
-            </a>
-          )}
-        </div>
-
-        <div id="films" className="relative max-w-[47%] pb-6 pt-14">
-          <h2 className="heading">{films.casesHeading}</h2>
-          <p className="mt-2 max-w-[24rem]">{films.casesLead}</p>
-        </div>
       </div>
+      <div className="hero-shade pointer-events-none absolute inset-0" />
 
-      <div className="bg-stage pb-10 pt-5 sm:pt-8 lg:pb-14">
-        <div className="mx-auto max-w-page lg:px-8">
-          <FilmShelf films={caseFilms} watch={films.watch} eager />
+      <div className="page relative pb-12 lg:pb-0 lg:pt-10">
+        <h1>
+          <span className="type-title-card block max-w-[7.5em]">
+            <Rich>{hero.title}</Rich>
+          </span>
+          <span className="type-heading mt-4 block">{hero.byline}</span>
+        </h1>
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-9">
+          <a href={`mailto:${site.email}`} className="button button-ink">
+            {hero.write}
+          </a>
+          <a href={links.instagram} className="link inline-flex min-h-11 items-center">
+            {hero.follow}
+          </a>
         </div>
+        {showCourse && (
+          <a
+            href="#course"
+            className="mt-3 inline-flex min-h-11 items-center gap-2.5 text-ink hover:text-gold lg:mt-5"
+          >
+            <span className="size-2 rounded-full bg-gold" />
+            {hero.courseNotice}
+          </a>
+        )}
       </div>
-    </div>
+    </section>
   );
 }

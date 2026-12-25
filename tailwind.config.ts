@@ -1,20 +1,20 @@
 import type { Config } from "tailwindcss";
 
+/** The films' palette: a night frame, off-white words, one gold key word. */
 const config: Config = {
-  darkMode: ["class"],
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ground: "var(--ground)",
-        ink: "var(--ink)",
-        body: "var(--body)",
-        quiet: "var(--quiet)",
-        hair: "var(--hair)",
-        stress: "var(--stress)",
-        stage: "var(--stage)",
+        night: "#07080b",
+        ink: "#f5f3ee",
+        body: "#bdbac3",
+        quiet: "#8f8c98",
+        hair: "rgb(255 255 255 / 0.13)",
+        gold: "#ffc857",
+        trace: "#45e68c",
       },
-      maxWidth: { page: "72rem", text: "38rem" },
+      maxWidth: { page: "78rem", wall: "100rem" },
     },
   },
 };

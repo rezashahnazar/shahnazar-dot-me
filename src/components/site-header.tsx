@@ -1,6 +1,7 @@
 import type { PageContent } from "@/content/types";
+import { Dots, Pair } from "./brand";
 import { LanguageLink } from "./language-link";
-import { ThemeToggle } from "./theme";
+import { SiteMenu } from "./site-menu";
 
 interface Props {
   content: PageContent;
@@ -8,34 +9,38 @@ interface Props {
 }
 
 export function SiteHeader({ content, showCourse }: Props) {
-  const { nav, path, otherLanguage, themeLabel } = content;
+  const { hero, nav, path, otherLanguage } = content;
   const items = [
-    { id: "films", label: nav.films },
-    ...(showCourse ? [{ id: "course", label: nav.course }] : []),
-    { id: "work", label: nav.work },
-    { id: "publications", label: nav.publications },
-    { id: "contact", label: nav.contact },
+    { href: "#help", label: nav.help },
+    ...(showCourse ? [{ href: "#course", label: nav.course }] : []),
+    { href: "#background", label: nav.background },
+    { href: "#publications", label: nav.publications },
+    { href: "#films", label: nav.films },
+    { href: "#contact", label: nav.contact },
   ];
 
   return (
-    <header className="page flex items-center justify-between pt-3">
-      <nav className="-ms-2 hidden md:block">
-        <ul className="flex">
-          {items.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`${path}#${item.id}`}
-                className="inline-flex min-h-11 items-center px-2 text-body hover:text-ink hover:underline lg:px-3"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className="ms-auto flex items-center gap-1">
-        <LanguageLink {...otherLanguage} />
-        <ThemeToggle label={themeLabel} />
+    <header className="site-header sticky top-0 z-20">
+      <div className="page flex h-16 items-center justify-between gap-6">
+        <a href={path} className="flex min-h-11 items-center gap-2.5 text-ink">
+          <Dots state="open" className="h-4" />
+          <Pair name={hero.name} className="site-header-name" />
+        </a>
+        <div className="flex items-center gap-4 lg:gap-7">
+          <nav className="hidden lg:block">
+            <ul className="flex gap-7">
+              {items.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="inline-flex min-h-11 items-center hover:text-ink">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <LanguageLink {...otherLanguage} />
+          <SiteMenu label={nav.label} items={items} />
+        </div>
       </div>
     </header>
   );

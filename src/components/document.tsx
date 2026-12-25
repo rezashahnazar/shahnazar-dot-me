@@ -2,7 +2,6 @@ import "@/app/globals.css";
 import { bricolage } from "@/fonts/latin";
 import type { PageContent } from "@/content/types";
 import type { ReactNode } from "react";
-import { ThemeProvider } from "./theme";
 
 interface Props {
   content: PageContent;
@@ -18,11 +17,8 @@ export function Document({ content, fontClass = "", children }: Props) {
       lang={content.htmlLang}
       dir={content.dir}
       className={`${bricolage.variable} ${fontClass}`.trim()}
-      suppressHydrationWarning
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -19,6 +19,16 @@ export const links = {
   medium: "https://medium.com/@reza.shahnazar",
 } as const;
 
+/** The syncope clinic's patient assistant. */
+export const syncopeAi = {
+  name: { en: "SyncopeAI", fa: "سنکوپ‌یار" },
+  href: "https://syncopeai.shahnazar.me/",
+};
+
+/** His record in the public register of the Medical Council of Iran: name and specialty. */
+export const medicalRegister =
+  "https://membersearch.irimc.org/member/profile?id=5bcb5a07-8341-4f17-8566-4f7f35738c23";
+
 /** Shown in the footer, in this order. */
 export const profiles: { label: string; href: string }[] = [
   { label: "Instagram", href: links.instagram },

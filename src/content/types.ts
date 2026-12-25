@@ -1,22 +1,57 @@
 export type Locale = "en" | "fa";
 
-export interface Entry {
-  period: string;
+export interface Position {
   title: string;
+  period: string;
+}
+
+export interface Entry extends Position {
   /** Organisation, publisher or place. */
   at?: string;
   note?: string;
   href?: string;
+  /** An independent record of the same fact. */
+  proof?: { label: string; href: string };
   /** Earlier roles at the same place, newest first. */
-  earlier?: { period: string; title: string }[];
+  earlier?: Position[];
 }
 
 export interface EntryGroup {
   heading: string;
   lead?: string;
   entries: Entry[];
+  /** Entries kept behind a "more" button. */
+  more?: { label: string; entries: Entry[] };
 }
 
+/** One of the four covers under the opening frame. */
+export interface Role {
+  /** The section it opens. */
+  id: "medicine" | "work" | "teaching" | "films";
+  title: string;
+  pair: [name: string, value: string];
+}
+
+/** One reason to write to him, named the way the person asking would name it. */
+export interface HelpItem {
+  id: string;
+  title: string;
+  body: string;
+  /** Subject line of the email it opens. */
+  subject: string;
+}
+
+export interface Session {
+  date: [day: string, month: string];
+  when: [weekday: string, hours: string];
+  title: string;
+  topics: string[];
+}
+
+/**
+ * Headings follow the covers: one sentence in two weights. `**word**` is heavy and
+ * `[word]` is heavy and gold. Gold marks one phrase per sentence, never more.
+ */
 export interface PageContent {
   locale: Locale;
   dir: "ltr" | "rtl";
@@ -24,33 +59,58 @@ export interface PageContent {
   path: "/" | "/fa";
   meta: { title: string; description: string };
   skipLink: string;
-  nav: { films: string; course: string; work: string; publications: string; contact: string };
+  nav: {
+    label: string;
+    help: string;
+    course: string;
+    background: string;
+    publications: string;
+    films: string;
+    contact: string;
+  };
   otherLanguage: { label: string; href: "/" | "/fa"; locale: Locale };
-  themeLabel: string;
-  hero: { name: string; lead: string; follow: string; write: string; courseLink: string };
+  hero: {
+    name: string;
+    byline: string;
+    title: string;
+    write: string;
+    follow: string;
+    courseNotice: string;
+  };
+  roles: { label: string; items: Role[] };
+  help: {
+    heading: string;
+    /** Who he is in plain sentences. People and search engines quote this. */
+    about: string;
+    items: HelpItem[];
+    write: string;
+    boundary: string;
+  };
   films: {
-    casesHeading: string;
-    casesLead: string;
-    explainersHeading: string;
-    explainersLead: string;
+    heading: string;
     all: string;
+    /** Start of every cover link's accessible name. */
+    watch: string;
     approach?: string;
     disclaimer: string;
-    /** Prefix for the accessible name of a cover link. */
-    watch: string;
   };
   course: {
-    heading: string;
+    status: string;
+    title: string;
     body: string;
-    facts: { label: string; value: string }[];
+    price: [amount: string, currency: string];
     register: string;
+    loopLabel: string;
+    sessions: Session[];
+    included: { heading: string; items: string[] };
+    needed: { heading: string; items: string[] };
   };
-  work: EntryGroup;
   medicine: EntryGroup;
   teaching: EntryGroup;
+  work: EntryGroup;
   books: EntryGroup;
   papers: EntryGroup;
   talks: EntryGroup;
-  contact: { heading: string; lead: string };
+  end: { email: string };
   missing: { heading: string; body: string; back: string };
 }

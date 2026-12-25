@@ -13,6 +13,7 @@ export function pageMetadata(content: PageContent): Metadata {
     alternates: {
       canonical: path,
       languages: { en: "/", fa: "/fa", "x-default": "/" },
+      types: { "text/markdown": path === "/" ? "/index.md" : "/fa.md" },
     },
     openGraph: {
       type: "profile",
@@ -26,14 +27,9 @@ export function pageMetadata(content: PageContent): Metadata {
       alternateLocale: locale === "fa" ? "en_US" : "fa_IR",
     },
     twitter: { card: "summary_large_image", creator: "@rezashahnazar" },
-    robots: { index: true, follow: true, "max-image-preview": "large" },
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf7f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#131017" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#07080b" };

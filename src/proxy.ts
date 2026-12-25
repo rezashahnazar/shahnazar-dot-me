@@ -1,19 +1,44 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { representation } from "@/lib/accept";
+
+const MARKDOWN = { "/": "/index.md", "/fa": "/fa.md" } as const;
 
 /**
- * The home page is English. A visitor whose browser asks for Persian first goes
- * to /fa, unless they have already picked a language with the link in the header.
+ * Each page has one address and two forms: HTML for browsers and Markdown for
+ * agents that ask for it. The home page is English; a visitor whose browser asks
+ * for Persian first goes to /fa, unless they have picked a language in the header.
  */
 export function proxy(request: NextRequest) {
-  const chosen = request.cookies.get("lang")?.value;
-  const preferred = request.headers.get("accept-language")?.trim().toLowerCase() ?? "";
+  const path = request.nextUrl.pathname as keyof typeof MARKDOWN;
+  const wanted = representation(request.headers.get("accept"));
 
-  const wantsPersian = chosen ? chosen === "fa" : /^fa\b/.test(preferred);
-  if (!wantsPersian) return NextResponse.next();
+  if (wanted === "none") {
+    return new NextResponse("Available as text/html and text/markdown.\n", {
+      status: 406,
+      headers: { "content-type": "text/plain; charset=utf-8", vary: "Accept" },
+    });
+  }
 
-  const url = request.nextUrl.clone();
-  url.pathname = "/fa";
-  return NextResponse.redirect(url);
+  let response: NextResponse;
+  if (wanted === "markdown") {
+    response = NextResponse.rewrite(new URL(MARKDOWN[path], request.url));
+  } else if (path === "/" && prefersPersian(request)) {
+    response = NextResponse.redirect(new URL("/fa", request.url));
+  } else {
+    response = NextResponse.next();
+    response.headers.set(
+      "link",
+      `<${MARKDOWN[path]}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/markdown"`,
+    );
+  }
+  response.headers.append("vary", path === "/" ? "Accept, Accept-Language, Cookie" : "Accept");
+  return response;
 }
 
-export const config = { matcher: "/" };
+function prefersPersian(request: NextRequest) {
+  const chosen = request.cookies.get("lang")?.value;
+  const preferred = request.headers.get("accept-language")?.trim().toLowerCase() ?? "";
+  return chosen ? chosen === "fa" : /^fa\b/.test(preferred);
+}
+
+export const config = { matcher: ["/", "/fa"] };

@@ -1,6 +1,6 @@
 # shahnazar.me
 
-The personal site of Reza Shahnazar, MD: cardiologist, software engineer, and maker of short medical films. English at `/`, Persian at `/fa`.
+The personal site of Reza Shahnazar, MD, cardiologist and software engineer. English at `/`, Persian at `/fa`.
 
 Built with Next.js, React, TypeScript and Tailwind CSS. Deployed on Vercel from `main`.
 
@@ -20,21 +20,39 @@ All text and links live in `src/content`:
 
 | File | What it holds |
 | --- | --- |
-| `en.ts`, `fa.ts` | The words of each page |
-| `films.ts` | The two rows of films: title, line, link and cover |
+| `en.ts`, `fa.ts` | The words of each page, including `help`: what people can ask for |
+| `films.ts` | The open call and the row of four films |
 | `course.ts` | The course now open: dates, price and registration link |
 | `papers.ts` | Papers, shared by both languages |
-| `profile.ts` | Name, email and profile links |
+| `profile.ts` | Name, email, profiles, the medical register record and SyncopeAI |
 
-**Add a film.** Put a 3:4 cover (720 x 960, WebP) in `src/assets/films`, then add an entry at the top of `caseFilms` or `explainers` in `films.ts`. The desktop layout shows five covers in a row, so move the oldest one out.
+Headings use two marks: `**word**` is heavy, `[word]` is heavy and gold. Gold marks one phrase per frame.
 
-**Announce a course.** Update `course.ts` and the `course` text in `en.ts` and `fa.ts`. The section and its links disappear on their own when the first session starts; the pages rebuild hourly.
+**Add a film.** Put a 3:4 cover (720 x 960, WebP) in `src/assets/films`, add it at the top of `films` in `films.ts`, and remove the oldest: the row holds four.
 
-`public/llms.txt` repeats the main facts as plain text for language models. Update it when a role, film or book changes.
+**Announce a course.** Update `course.ts` and the `course` text in `en.ts` and `fa.ts`. The section and its links disappear when the first session starts; the pages rebuild hourly.
+
+## The look
+
+It comes from the films: a near-black frame, Bricolage Grotesque in two weights, one gold phrase, the two dots of "Your call.", and lead II at its true proportions (10 mm/mV, 25 mm/s, 75 beats a minute). The halo in the opening frame is that trace bent into a circle. The course diagram is a pressure-volume loop.
+
+## Search engines and AI agents
+
+Everything below is generated from `src/content`, so it cannot drift from the page.
+
+| Address | For |
+| --- | --- |
+| `/index.md`, `/fa.md` | Each page as Markdown |
+| `/` and `/fa` with `Accept: text/markdown` | The same Markdown at the page's own address (`src/proxy.ts`) |
+| `/llms.txt` | A short index: who he is, what to ask him for, where the evidence is |
+| `/robots.txt`, `/sitemap.xml` | Open to every crawler |
+| JSON-LD in each page | Person, services, credentials, books, papers and the open course |
+
+Structured data and Markdown say only what the page also shows.
 
 ## How the languages work
 
-Each language has its own root layout, in `src/app/(en)` and `src/app/(fa)`, so `lang` and `dir` are right in the first HTML. `src/proxy.ts` sends a visitor whose browser asks for Persian first from `/` to `/fa`. Choosing a language in the header sets a `lang` cookie, which wins from then on.
+Each language has its own root layout, in `src/app/(en)` and `src/app/(fa)`, so `lang` and `dir` are right in the first HTML. A visitor whose browser asks for Persian first goes from `/` to `/fa`. Choosing a language in the header sets a `lang` cookie, which wins from then on.
 
 ## Fonts
 

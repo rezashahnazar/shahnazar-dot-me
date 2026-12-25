@@ -1,4 +1,5 @@
 import { papers } from "./papers";
+import { medicalRegister, syncopeAi } from "./profile";
 import type { PageContent } from "./types";
 
 export const en: PageContent = {
@@ -7,59 +8,158 @@ export const en: PageContent = {
   htmlLang: "en",
   path: "/",
   meta: {
-    title: "Reza Shahnazar, MD: cardiologist, software engineer, medical films",
+    title: "Reza Shahnazar, MD: cardiologist and software engineer",
     description:
-      "Reza Shahnazar is a cardiologist and software engineer in Tehran. He makes short medical films about the heart and the ECG in which the viewer makes the call.",
+      "Reza Shahnazar is a cardiologist and software engineer. He advises on AI in medicine, teaches AI agents and the ECG, and makes medical films.",
   },
   skipLink: "Skip to content",
   nav: {
-    films: "Films",
+    label: "Menu",
+    help: "Work with me",
     course: "Course",
-    work: "Work",
-    publications: "Books and papers",
+    background: "Background",
+    publications: "Publications",
+    films: "Films",
     contact: "Contact",
   },
   otherLanguage: { label: "فارسی", href: "/fa", locale: "fa" },
-  themeLabel: "Switch between light and dark",
   hero: {
     name: "Reza Shahnazar, MD",
-    lead: "I’m a cardiologist and software engineer in Tehran. I make short medical films where you make the call.",
-    follow: "Follow on Instagram",
+    byline: "Cardiologist and software engineer",
+    title: "Reza [Shahnazar, MD]",
     write: "Email me",
-    courseLink: "New live course on AI agents, in Persian",
+    follow: "Instagram",
+    courseNotice: "New live course on AI agents, in Persian",
+  },
+  roles: {
+    label: "What I do",
+    items: [
+      { id: "medicine", title: "I trained as a **cardiologist.**", pair: ["Tehran Heart Center", "2018 to 2022"] },
+      { id: "work", title: "I lead a **software team.**", pair: ["Digikala", "2026 to now"] },
+      { id: "teaching", title: "I teach, and wrote **five books.**", pair: ["Teaching", "since 2009"] },
+      { id: "films", title: "I make **medical films.**", pair: ["Instagram", "@rezashahnazar"] },
+    ],
+  },
+  help: {
+    heading: "What I can **help with.**",
+    about:
+      "I am a cardiologist who builds software. I trained at Tehran Heart Center and I lead the technology team of the marketing department at Digikala, Iran’s largest online marketplace. I teach live courses on AI agents, have written five books, and make short medical films.",
+    items: [
+      {
+        id: "ai-in-medicine",
+        title: "AI **in medicine**",
+        body: "For health startups, clinics and researchers building or choosing AI tools: what the model may decide, what stays with the physician, how it fits clinical work, and how to test it. I design and build SyncopeAI, a patient assistant at Tehran Heart Center.",
+        subject: "AI in medicine",
+      },
+      {
+        id: "ai-agent-workshops",
+        title: "AI agent **workshops**",
+        body: "Practical training for physicians, researchers, and marketing or product teams who want to work well with AI agents. No coding needed. In Persian.",
+        subject: "AI agent workshop",
+      },
+      {
+        id: "ai-products",
+        title: "AI and software **products**",
+        body: "Advice for companies bringing AI into their products and daily work: product design, architecture, cost, privacy, and who approves what.",
+        subject: "AI and software products",
+      },
+      {
+        id: "medical-films",
+        title: "Medical **films**",
+        body: "Short films that explain a disease, a drug or a mechanism, from the story and the science to the finished animation.",
+        subject: "Medical film",
+      },
+      {
+        id: "ecg-teaching",
+        title: "ECG and cardiology **teaching**",
+        body: "Lectures, sessions and teaching material for medical students, interns and general physicians.",
+        subject: "ECG and cardiology teaching",
+      },
+      {
+        id: "talks",
+        title: "Talks **and interviews**",
+        body: "On medicine and AI, learning, and working across two professions, for conferences, podcasts and the press.",
+        subject: "Talk or interview",
+      },
+    ],
+    write: "Write to me",
+    boundary: "This site is not for patient appointments or advice about a patient.",
   },
   films: {
-    casesHeading: "Case films",
-    casesLead: "Each film opens with a question. You make the call, then the heart answers it.",
-    explainersHeading: "One mechanism at a time",
-    explainersLead: "Shorter films on why a trace, a number or a drug behaves the way it does.",
-    all: "See every film on Instagram",
-    approach:
-      "I call this approach Story-Designed Scientific Explanation: a human story, accurate science, and ideas in the order that makes the mechanism clear.",
-    disclaimer: "The films are for teaching. They are not advice for an individual patient.",
+    heading: "Medical films where **you make the call.**",
+    all: "All films",
     watch: "Watch on Instagram:",
+    approach:
+      "I call this approach **Story-Designed Scientific Explanation:** a human story, accurate science, and ideas in the order that makes the mechanism clear.",
+    disclaimer: "The films are for teaching. They are not advice for an individual patient.",
   },
   course: {
-    heading: "Live course, taught in Persian",
-    body: "You build a team of AI agents that divides a real question, searches, checks each other’s sources, and writes a report in which every claim leads to its source. Then you teach the team to record its mistakes and use them in the next run.",
-    facts: [
-      { label: "When", value: "Wednesday 6 and Thursday 14 January 2027, 15:00 to 18:00 Tehran time" },
-      { label: "Format", value: "Six hours live online, with a recording of each session" },
-      { label: "You need", value: "A Mac or Windows laptop and a Claude or ChatGPT account. The full exercises need a paid plan, which the price does not include. No coding." },
-      { label: "Price", value: "3,790,000 toman" },
-    ],
+    status: "Registration open for a live online course, in Persian",
+    title: "[Self-Improving] Multi-Agent Researcher",
+    body: "Build a team of AI agents that divides a real question, searches, checks each other’s sources, and writes a report in which every claim leads to its source. Then teach it to learn from its mistakes.",
+    price: ["3,790,000", "toman"],
     register: "Register on Skyroom",
+    loopLabel:
+      "The team works in a loop: search, sources, reasoning, synthesis, report, improve. The second report is better than the first.",
+    sessions: [
+      {
+        date: ["6", "January"],
+        when: ["Wednesday", "15:00 to 18:00, Tehran time"],
+        title: "You build your own research agent",
+        topics: [
+          "Why a model can be confidently wrong",
+          "Writing instructions and setting the report format",
+          "Safe access to folders, the browser and connectors",
+          "Checking citations and finding invalid sources",
+        ],
+      },
+      {
+        date: ["14", "January"],
+        when: ["Thursday", "15:00 to 18:00, Tehran time"],
+        title: "From one agent to a team that improves",
+        topics: [
+          "Dividing roles, and the message protocol between agents",
+          "Each agent’s work reviewed by another",
+          "Turning mistakes into rules or Skills for the next run",
+          "A full research run: the first report against the second",
+        ],
+      },
+    ],
+    included: {
+      heading: "Included",
+      items: [
+        "Six hours of live classes with questions and answers",
+        "A recording of each session within 48 hours",
+        "Ready files: instructions, message protocol, mistakes log and report template",
+        "A Telegram group for questions and exercises",
+      ],
+    },
+    needed: {
+      heading: "What you need",
+      items: [
+        "No coding",
+        "A Mac or Windows laptop and a stable connection",
+        "A Claude or ChatGPT account. The full exercises need a paid plan, which the price does not include.",
+      ],
+    },
   },
   work: {
     heading: "Work",
     entries: [
       {
         period: "2026 to now",
+        title: syncopeAi.name.en,
+        at: "Research project at Tehran Heart Center",
+        note: "An assistant that teaches patients about vasovagal syncope and helps them record their episodes, alongside their care. I design and build it. The clinic gives patients their accounts.",
+        href: syncopeAi.href,
+      },
+      {
+        period: "2026 to now",
         title: "Software Engineering Manager, Marketing Enablement",
-        at: "Digikala",
-        note: "I lead the technology team of the marketing department at Iran’s largest online marketplace.",
+        at: "Digikala, Iran’s largest online marketplace",
+        note: "I lead the technology team of the marketing department.",
         earlier: [
-          { period: "Late 2025", title: "Software Engineer, Technology division" },
+          { period: "2025", title: "Software Engineer, Technology division" },
           { period: "2024 to 2025", title: "Product Marketing Manager" },
           { period: "2023 to 2024", title: "Product Marketing Supervisor" },
           { period: "2023", title: "Data Science Supervisor" },
@@ -87,6 +187,7 @@ export const en: PageContent = {
         period: "2018 to 2022",
         title: "Cardiology specialty",
         at: "Tehran Heart Center, Tehran University of Medical Sciences",
+        proof: { label: "Medical Council of Iran, official record", href: medicalRegister },
       },
       {
         period: "2009 to 2016",
@@ -122,7 +223,7 @@ export const en: PageContent = {
   },
   books: {
     heading: "Books",
-    lead: "Five books, in Persian.",
+    lead: "In Persian.",
     entries: [
       {
         period: "2013 to 2020",
@@ -177,13 +278,12 @@ export const en: PageContent = {
       },
     ],
   },
-  contact: {
-    heading: "Contact",
-    lead: "For teaching, talks and collaborations, write to",
+  end: {
+    email: "For teaching, talks and collaborations",
   },
   missing: {
     heading: "This page doesn’t exist",
-    body: "The address may have changed. The films and everything else are on the home page.",
+    body: "The address may have changed. Everything is on the home page.",
     back: "Go to the home page",
   },
 };

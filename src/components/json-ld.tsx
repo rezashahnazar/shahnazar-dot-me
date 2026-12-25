@@ -1,11 +1,16 @@
 import portrait from "@/assets/portrait.webp";
 import { course, courseIsOpen } from "@/content/course";
-import { profiles, site } from "@/content/profile";
+import { medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
 import type { PageContent } from "@/content/types";
+import { plain } from "@/lib/markdown";
 
+/**
+ * Structured data for search engines. It says only what the page also shows.
+ */
 export function JsonLd({ content }: { content: PageContent }) {
   const personId = `${site.url}/#person`;
   const siteId = `${site.url}/#website`;
+  const pageUrl = new URL(content.path, site.url).toString();
 
   const person = {
     "@type": "Person",
@@ -13,7 +18,9 @@ export function JsonLd({ content }: { content: PageContent }) {
     name: site.name.en,
     alternateName: [site.name.fa, site.legalName.en, site.legalName.fa],
     honorificSuffix: "MD",
-    url: site.url,
+    description: content.help.about,
+    url: `${site.url}/`,
+    email: `mailto:${site.email}`,
     image: new URL(portrait.src, site.url).toString(),
     birthDate: site.birthDate,
     jobTitle: ["Cardiologist", "Software Engineering Manager"],
@@ -31,12 +38,40 @@ export function JsonLd({ content }: { content: PageContent }) {
     knowsAbout: [
       "Cardiology",
       "Electrocardiography",
-      "Medical education",
+      "Artificial intelligence in medicine",
+      "AI agents",
       "Software engineering",
-      "Artificial intelligence",
+      "Medical education",
+      "Medical films",
+      "Genetics",
+      "Biostatistics",
     ],
+    hasCredential: content.medicine.entries.slice(0, 2).map((entry) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: entry.title,
+      recognizedBy: { "@type": "CollegeOrUniversity", name: "Tehran University of Medical Sciences" },
+      url: entry.proof?.href,
+    })),
+    makesOffer: content.help.items.map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        "@id": `${pageUrl}#${item.id}`,
+        name: plain(item.title),
+        description: item.body,
+        url: `${pageUrl}#${item.id}`,
+        provider: { "@id": personId },
+      },
+    })),
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: site.email,
+      contactType: "professional inquiries",
+      availableLanguage: ["English", "Persian"],
+    },
     award: "Gold medal, Iran National Biology Olympiad",
-    sameAs: profiles.map((profile) => profile.href),
+    memberOf: { "@type": "Organization", name: "Medical Council of Iran", url: "https://irimc.org" },
+    sameAs: [...profiles.map((profile) => profile.href), medicalRegister],
   };
 
   const graph: object[] = [
@@ -52,12 +87,40 @@ export function JsonLd({ content }: { content: PageContent }) {
     },
     {
       "@type": "ProfilePage",
-      url: new URL(content.path, site.url).toString(),
+      "@id": pageUrl,
+      url: pageUrl,
       name: content.meta.title,
+      description: content.meta.description,
       inLanguage: content.locale,
       isPartOf: { "@id": siteId },
       mainEntity: { "@id": personId },
     },
+    {
+      "@type": "WebApplication",
+      name: syncopeAi.name.en,
+      alternateName: syncopeAi.name.fa,
+      description: content.work.entries.find((entry) => entry.href === syncopeAi.href)?.note,
+      applicationCategory: "HealthApplication",
+      inLanguage: "fa",
+      url: syncopeAi.href,
+      creator: { "@id": personId },
+    },
+    ...content.books.entries.map((book) => ({
+      "@type": "Book",
+      name: book.title,
+      inLanguage: "fa",
+      author: { "@id": personId },
+      publisher: { "@type": "Organization", name: book.at },
+      sameAs: book.href,
+    })),
+    ...content.papers.entries.map((paper) => ({
+      "@type": "ScholarlyArticle",
+      headline: paper.title,
+      datePublished: paper.period,
+      author: { "@id": personId },
+      isPartOf: { "@type": "Periodical", name: paper.at },
+      sameAs: paper.href,
+    })),
   ];
 
   if (courseIsOpen()) {
@@ -72,6 +135,13 @@ export function JsonLd({ content }: { content: PageContent }) {
       location: { "@type": "VirtualLocation", url: course.href },
       organizer: { "@id": personId },
       performer: { "@id": personId },
+      offers: {
+        "@type": "Offer",
+        url: course.href,
+        price: course.priceRial,
+        priceCurrency: "IRR",
+        availability: "https://schema.org/InStock",
+      },
     });
   }
 

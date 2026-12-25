@@ -1,5 +1,6 @@
 "use client";
 
+import { farsiLabel } from "@/fonts/latin";
 import type { Locale } from "@/content/types";
 
 interface Props {
@@ -19,7 +20,9 @@ export function LanguageLink({ href, locale, label }: Props) {
       onClick={() => {
         document.cookie = `lang=${locale}; path=/; max-age=31536000; samesite=lax`;
       }}
-      className="inline-flex min-h-11 items-center px-2 font-bold text-ink hover:underline"
+      className={`inline-flex min-h-11 items-center text-ink hover:text-gold ${
+        locale === "fa" ? `${farsiLabel.className} text-[0.9375rem]` : "font-extrabold"
+      }`}
     >
       {label}
     </a>
