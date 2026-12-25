@@ -1,9 +1,10 @@
+import { consult } from "@/content/consult";
 import { course, courseIsOpen } from "@/content/course";
 import { films, openCall, scoreReel } from "@/content/films";
 import { links, medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
 import { digits, moments, roles, yearOf } from "@/content/life";
 import { songs } from "@/content/songs";
-import type { Entry, EntryGroup, PageContent } from "@/content/types";
+import type { Entry, EntryGroup, PageContent, Locale } from "@/content/types";
 
 /** A heading as plain text: no marks for heavy or gold, no closing full stop. */
 export const plain = (text: string) => text.replace(/\*\*|\[|\]/g, "").replace(/\.$/, "");
@@ -54,7 +55,10 @@ export function pageMarkdown(content: PageContent): string {
     `# ${hero.name}\n\n${hero.byline}\n\n> ${meta.description}`,
     `${help.about}`,
     `## ${plain(help.heading)}\n\n${help.items
-      .map((item) => `### ${plain(item.title)}\n\n${item.body}`)
+      .map((item) => {
+        const page = item.page ? `\n\n${link(item.page.label, `${site.url}${item.page.href}`)}` : "";
+        return `### ${plain(item.title)}\n\n${item.body}${page}`;
+      })
       .join("\n\n")}\n\n${help.write}: ${site.email}\n\n${help.boundary}`,
     courseIsOpen() &&
       [
@@ -101,6 +105,36 @@ export function pageMarkdown(content: PageContent): string {
   return `${sections.filter(Boolean).join("\n\n")}\n`;
 }
 
+/** The private sessions as Markdown, so an agent can tell a person whether it fits and how to ask. */
+export function consultMarkdown(locale: Locale): string {
+  const { meta, heading, lead, which, situations, leaveWith, steps, know, form } = consult[locale];
+
+  return `# ${plain(heading)}
+
+> ${meta.description}
+
+${lead}
+
+## ${plain(which)}
+
+${situations.map((one) => `### ${one.say}\n\n**${one.fit}.** ${one.how}\n\n${leaveWith}: ${one.leave}`).join("\n\n")}
+
+## ${plain(steps.heading)}
+
+${steps.items.map(([title, body], i) => `${i + 1}. **${title}:** ${body}`).join("\n")}
+
+## ${plain(know.heading)}
+
+${list(know.items.map(([title, body]) => `**${title}** ${body}`))}
+
+## ${link(plain(heading), `${site.url}${consult[locale].path}`)}
+
+${form.free}
+
+${list([links.telegram, site.email])}
+`;
+}
+
 /** llms.txt: who he is, what to ask him for, and where each answer is. See llmstxt.org. */
 export function siteIndex(en: PageContent, fa: PageContent): string {
   const at = (hash: string) => `${site.url}/#${hash}`;
@@ -117,10 +151,11 @@ Email: ${site.email}. Telegram: ${links.telegram}. ${en.help.boundary}
 
 - [English page in Markdown](${site.url}/index.md): everything on the site
 - [Persian page in Markdown](${site.url}/fa.md): همهٔ سایت به فارسی
+- [Private sessions on AI, in Markdown](${site.url}/consult.md): who it is for, what a person leaves with, and how to ask
 
 ## ${plain(en.help.heading)}
 
-${list(en.help.items.map((item) => `${link(plain(item.title), at(item.id))}: ${item.body}`))}
+${list(en.help.items.map((item) => `${link(plain(item.title), item.page ? `${site.url}${item.page.href}` : at(item.id))}: ${item.body}`))}
 
 ## Evidence
 

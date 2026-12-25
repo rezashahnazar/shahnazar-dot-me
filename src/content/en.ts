@@ -47,6 +47,13 @@ export const en: PageContent = {
       "I am a cardiologist who builds software. I trained at Tehran Heart Center and I lead the technology team of the marketing department at Digikala, Iran’s largest online marketplace. I teach live courses on AI agents, have written five books, and make short medical films. I have also composed and produced songs.",
     items: [
       {
+        id: "private-sessions",
+        title: "Private **sessions**",
+        body: "For one person or one team with their own question about AI: where to begin, why something isn’t reliable, or whether an idea holds. We work on your problem and you leave with a decision or a plan.",
+        subject: "Private session on AI",
+        page: { href: "/consult", label: "Bring me your problem" },
+      },
+      {
         id: "ai-in-medicine",
         title: "AI **in medicine**",
         body: "For health startups, clinics and researchers building or choosing AI tools: what the model may decide, what stays with the physician, how it fits clinical work, and how to test it. I design and build SyncopeAI, a patient assistant at Tehran Heart Center.",

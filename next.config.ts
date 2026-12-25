@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Both pages answer in HTML or Markdown, so caches must keep the two apart.
+  // These pages answer in HTML or Markdown, so caches must keep the two apart.
   headers: async () => [
-    ...["/", "/fa"].map((source) => ({ source, headers: [{ key: "Vary", value: "Accept" }] })),
+    ...["/", "/fa", "/consult", "/fa/consult"].map((source) => ({ source, headers: [{ key: "Vary", value: "Accept" }] })),
     // A clip never changes under its name: a new cut gets a new name.
     {
       source: "/:folder(clips|sound)/:file*",

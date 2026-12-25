@@ -244,6 +244,82 @@
   }
 
   /* The mood of the teaching scenes: warm plum on black. */
+  /* The light of the subject the sessions are about. */
+  .light-turn {
+    background: radial-gradient(50% 50% at 50% 50%, #221c3d, transparent);
+  }
+
+  /* Six sentences to choose from. The chosen one is lit; its dot is the pen's. */
+  .consult-start {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .consult-say {
+    @apply relative flex min-h-[4.25rem] cursor-pointer items-center justify-between gap-5 border-b border-hair py-4 text-quiet;
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    transition: color 200ms var(--ease-filling);
+  }
+
+  .consult-say:first-of-type {
+    border-top: 1px solid theme("colors.hair");
+  }
+
+  .consult-say:hover,
+  .consult-say:has(:checked) {
+    color: theme("colors.ink");
+  }
+
+  .consult-say:has(:focus-visible) {
+    outline: 2px solid theme("colors.gold");
+    outline-offset: 2px;
+  }
+
+  .consult-say i {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #fff;
+    transform: scale(0);
+    transition: transform 200ms var(--ease-ejection);
+  }
+
+  .consult-say :checked ~ i {
+    transform: none;
+  }
+
+  /* A question and the place for its answer: a line to write on, as wide as the words. */
+  .field {
+    display: block;
+  }
+
+  .field :is(input, textarea) {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    resize: none;
+    background: none;
+    border-bottom: 2px solid theme("colors.hair");
+    border-radius: 0;
+    color: theme("colors.ink");
+    /* Never below 16 px, or a phone zooms in. */
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    field-sizing: content;
+    transition: border-color 200ms;
+  }
+
+  .field :is(input, textarea):focus {
+    outline: none;
+    border-color: theme("colors.gold");
+  }
+
+  .field [aria-invalid="true"] {
+    border-color: theme("colors.gold");
+  }
+
   .light-loop {
     background:
       linear-gradient(to bottom, theme("colors.night"), transparent 12rem),

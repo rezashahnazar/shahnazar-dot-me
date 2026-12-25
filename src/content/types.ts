@@ -42,7 +42,8 @@ export type Service =
   | "ai-products"
   | "medical-films"
   | "ecg-teaching"
-  | "talks";
+  | "talks"
+  | "private-sessions";
 
 export interface HelpItem {
   id: Service;
@@ -50,6 +51,8 @@ export interface HelpItem {
   body: string;
   /** Subject line of the email it opens. */
   subject: string;
+  /** A page of its own, in place of the email. */
+  page?: { href: string; label: string };
 }
 
 /** A line with the sign that stands beside it. */

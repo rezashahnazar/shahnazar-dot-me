@@ -6,6 +6,7 @@ import type { PageContent, Service } from "@/content/types";
 import { Filmstrip } from "@/drawings/filmstrip";
 import { Layers } from "@/drawings/layers";
 import { Reader } from "@/drawings/reader";
+import { Turn } from "@/drawings/turn";
 import { Vector } from "@/drawings/vector";
 import { Voices } from "@/drawings/voices";
 import { Workshop } from "@/drawings/workshop";
@@ -13,6 +14,7 @@ import { Rich } from "./rich";
 
 /** `trim` takes the empty air around a flat drawing away on phones, where it sits in the text. */
 const DRAWINGS: Record<Service, { drawing: ReactNode; light: string; trim?: string }> = {
+  "private-sessions": { drawing: <Turn />, light: "#221c3d", trim: "-mb-4 -mt-6" },
   "ai-in-medicine": { drawing: <Reader />, light: "#0e2c2c", trim: "-mb-12 -mt-16" },
   "ai-agent-workshops": { drawing: <Workshop />, light: "#33181a" },
   "ai-products": { drawing: <Layers />, light: "#221c3d" },
@@ -27,7 +29,7 @@ const STAY_MS = 6400;
 /**
  * What people can come to him for. One service is open at a time and its drawing plays:
  * beside the list on a wide screen, inside it on a phone. Every service keeps its own address.
- * On a wide screen the list goes through all six by itself, waits under a pointer, and stops
+ * On a wide screen the list goes through all of them by itself, waits under a pointer, and stops
  * for good once a visitor chooses.
  */
 export function HelpSection({ help }: { help: PageContent["help"] }) {
@@ -144,10 +146,10 @@ export function HelpSection({ help }: { help: PageContent["help"] }) {
                   </div>
                   <p className="max-w-[36rem]">{item.body}</p>
                   <a
-                    href={`mailto:${site.email}?subject=${encodeURIComponent(item.subject)}`}
+                    href={item.page?.href ?? `mailto:${site.email}?subject=${encodeURIComponent(item.subject)}`}
                     className="link mt-3 inline-flex min-h-11 items-center"
                   >
-                    {help.write}
+                    {item.page?.label ?? help.write}
                   </a>
                 </div>
               </details>

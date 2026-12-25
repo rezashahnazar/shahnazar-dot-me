@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { consult } from "./consult";
 import { site } from "./profile";
-import type { PageContent } from "./types";
+import type { Locale, PageContent } from "./types";
 
 export function pageMetadata(content: PageContent): Metadata {
   const { meta, path, locale } = content;
@@ -29,6 +30,33 @@ export function pageMetadata(content: PageContent): Metadata {
     twitter: { card: "summary_large_image", creator: "@rezashahnazar" },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  };
+}
+
+export function consultMetadata(locale: Locale): Metadata {
+  const { meta, path } = consult[locale];
+
+  return {
+    metadataBase: new URL(site.url),
+    title: meta.title,
+    description: meta.description,
+    authors: [{ name: site.name.en, url: site.url }],
+    alternates: {
+      canonical: path,
+      languages: { en: consult.en.path, fa: consult.fa.path, "x-default": consult.en.path },
+      types: { "text/markdown": `${path}.md` },
+    },
+    openGraph: {
+      type: "website",
+      url: path,
+      siteName: site.name.en,
+      title: meta.title,
+      description: meta.description,
+      locale: locale === "fa" ? "fa_IR" : "en_US",
+      alternateLocale: locale === "fa" ? "en_US" : "fa_IR",
+    },
+    twitter: { card: "summary_large_image", creator: "@rezashahnazar" },
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   };
 }
 

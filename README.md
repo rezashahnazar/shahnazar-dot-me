@@ -25,6 +25,7 @@ All text and links live in `src/content`:
 | `films.ts` | The open call, the row of four films and the breakdown of the score |
 | `songs.ts` | His songs, their credits and links |
 | `score.ts` | The notes of thirteen seconds of a film score, copied from the score itself |
+| `consult.ts` | Private sessions on AI (`/consult`): situations, answers and the message a visitor sends |
 | `course.ts` | The course now open: dates, end of registration, price (Persian page only) and link |
 | `papers.ts` | Papers, shared by both languages |
 | `profile.ts` | Name, email, profiles, the medical register record and SyncopeAI |
