@@ -2,7 +2,7 @@ import { consult } from "@/content/consult";
 import { links, site } from "@/content/profile";
 import type { Locale } from "@/content/types";
 
-/** The service for search engines and agents. No price, because none has been set. */
+/** The service for search engines and agents. The price is agreed in messages, so none is named. */
 export function ConsultJsonLd({ locale }: { locale: Locale }) {
   const text = consult[locale];
   const url = `${site.url}${text.path}`;

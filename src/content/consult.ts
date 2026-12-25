@@ -1,8 +1,9 @@
 import type { Locale } from "./types";
 
 /**
- * Private sessions on AI: the page behind the one link he answers messages with. It names no
- * price, length or time. Those are his to set, and until he does they come in his answer.
+ * Private sessions on AI: the page behind the one link he answers messages with. It ends in one
+ * complete message to him. He agrees on the time, the price and the payment there himself, so
+ * the site names none of them and takes no payments.
  */
 export type Situation = "start" | "stuck" | "decide" | "review" | "team" | "learn";
 
@@ -121,7 +122,7 @@ export const consult: Record<Locale, ConsultContent> = {
       heading: "How it **goes**",
       items: [
         ["You tell me", "Two or three sentences are enough to begin."],
-        ["I answer", "Whether I can help, a time and the price. If I am not the right person, I say so before you pay."],
+        ["I answer", "What fits your problem, with a time and the price. Then you decide."],
         ["We work on it", "Online, in Persian or English."],
         ["You keep it", "What we found and decided, in writing."],
       ],
@@ -131,8 +132,6 @@ export const consult: Record<Locale, ConsultContent> = {
       items: [
         ["One session is complete.", "If more work makes sense, you get a separate offer and are free to say no."],
         ["No technical words needed.", "Say what happens in your work. Finding the name for it is my part."],
-        ["Not a medical visit.", "These sessions are about AI. I give no advice about a patient or your own health here."],
-        ["No promised results.", "I tell you what I would do and why, and where I am not sure."],
       ],
     },
     course: {
@@ -227,7 +226,7 @@ export const consult: Record<Locale, ConsultContent> = {
       heading: "مسیر **کار**",
       items: [
         ["شما می‌گویید", "برای شروع دو سه جمله کافی است."],
-        ["من جواب می‌دهم", "کمکی از من برمی‌آید یا نه، زمان و هزینه. اگر آدم مناسبش نباشم، پیش از پرداخت می‌گویم."],
+        ["من جواب می‌دهم", "چه چیزی به مسئلهٔ شما می‌خورد، با زمان و هزینه. بعد تصمیم با شماست."],
         ["با هم کار می‌کنیم", "آنلاین، به فارسی یا انگلیسی."],
         ["نتیجه می‌ماند", "آنچه پیدا کردیم و تصمیم گرفتیم، مکتوب."],
       ],
@@ -237,8 +236,6 @@ export const consult: Record<Locale, ConsultContent> = {
       items: [
         ["یک جلسه کامل است.", "اگر کار بیشتری لازم باشد، پیشنهاد جداگانه‌ای می‌گیرید و می‌توانید نپذیرید."],
         ["اصطلاح فنی لازم نیست.", "بگویید در کارتان چه می‌گذرد. پیدا کردن اسمش با من."],
-        ["ویزیت پزشکی نیست.", "این جلسه‌ها دربارهٔ هوش مصنوعی است. اینجا دربارهٔ بیمار یا سلامت خودتان نظر نمی‌دهم."],
-        ["قول نتیجه نمی‌دهم.", "می‌گویم اگر جای شما بودم چه می‌کردم و چرا، و کجا مطمئن نیستم."],
       ],
     },
     course: {
