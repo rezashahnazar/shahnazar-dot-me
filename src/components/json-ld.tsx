@@ -1,6 +1,7 @@
 import portrait from "@/assets/portrait.webp";
 import { course, courseIsOpen } from "@/content/course";
-import { links, medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
+import { films, openCall } from "@/content/films";
+import { links, medicalRegister, profiles, site, syncopeAi, updated } from "@/content/profile";
 import { songs } from "@/content/songs";
 import type { PageContent } from "@/content/types";
 import { plain } from "@/lib/markdown";
@@ -40,6 +41,7 @@ export function JsonLd({ content }: { content: PageContent }) {
       "Cardiology",
       "Electrocardiography",
       "Artificial intelligence in medicine",
+      "AI consulting",
       "AI agents",
       "Software engineering",
       "Medical education",
@@ -96,7 +98,7 @@ export function JsonLd({ content }: { content: PageContent }) {
       description: content.meta.description,
       inLanguage: content.locale,
       isPartOf: { "@id": siteId },
-      dateCreated: "2025-12-01",
+      dateCreated: site.since,
       dateModified: updated.home,
       primaryImageOfPage: { "@type": "ImageObject", url: new URL(portrait.src, site.url).toString() },
       mainEntity: { "@id": personId },
@@ -111,15 +113,15 @@ export function JsonLd({ content }: { content: PageContent }) {
       url: syncopeAi.href,
       creator: { "@id": personId },
     },
-    // Interviews: others asking him, which is evidence he does not write himself.
+    // Interviews: others asking him, so evidence he did not write himself.
     ...content.talks.entries.map((talk) => ({
-      "@type": talk.href?.includes("youtube.com") ? "VideoObject" : "PodcastEpisode",
+      "@type": "CreativeWork",
+      genre: "Interview",
       name: talk.title,
-      description: `${talk.title}. ${talk.at}`,
       url: talk.href,
       inLanguage: "fa",
+      publisher: { "@type": "Organization", name: talk.at },
       about: { "@id": personId },
-      ...talk.facts,
     })),
     {
       "@type": "CreativeWorkSeries",

@@ -35,7 +35,7 @@ export const fa: PageContent = {
     courseNotice: "دورهٔ جدید Multi-Agent Researcher",
   },
   roles: {
-    label: "سوابق",
+    label: "در یک نگاه",
     items: [
       { id: "medicine", title: "متخصص **قلب و عروق**", pair: ["مرکز قلب تهران", "۱۳۹۷ تا ۱۴۰۱"] },
       { id: "work", title: "مدیر **تیم فنی و محصول**", pair: ["دیجی‌کالا", "۱۴۰۵ تا اکنون"] },

@@ -53,7 +53,7 @@ export const consult: Record<Locale, ConsultContent> = {
     meta: {
       title: "AI consulting with Reza Shahnazar, MD: a visit for your work",
       description:
-        "Personal AI consulting that works like a visit to a doctor: say what is wrong, examine it together, and leave with a written plan. One visit, ongoing sessions or one-to-one teaching, online, in Persian or English.",
+        "Personal AI consulting that works like a visit to a doctor: say what is wrong, examine it together, leave with a written plan. Online, in Persian or English.",
     },
     name: "AI consulting",
     heading: "A visit for **your work.**",

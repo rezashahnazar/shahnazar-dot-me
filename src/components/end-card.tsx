@@ -13,7 +13,7 @@ export function EndCard({ content }: { content: PageContent }) {
       <ul lang="en" dir="ltr" className="mt-20 flex flex-wrap justify-center gap-x-7 lg:mt-28">
         {profiles.map((profile) => (
           <li key={profile.href}>
-            <a href={profile.href} rel="me noopener" className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
+            <a href={profile.href} rel="me noopener" className="inline-flex min-h-11 min-w-6 items-center justify-center transition-colors hover:text-ink">
               {profile.label}
             </a>
           </li>

@@ -4,6 +4,8 @@ export const site = {
   name: { en: "Reza Shahnazar", fa: "رضا شاه‌نظر" },
   legalName: { en: "Reza Shahnazar Nezhad Khalesi", fa: "رضا شاه نظر نژاد خالصی" },
   birthDate: "1991-10-30",
+  /** The first version of this site. */
+  since: "2025-01-22",
   email: "reza.shahnazar@gmail.com",
 } as const;
 

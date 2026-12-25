@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { compose, type ConsultContent, type Situation, type Told } from "@/content/consult";
 import { links, site } from "@/content/profile";
 import { Dots } from "../brand";
+import { useSlipTool } from "./slip-tool";
 
 interface Props {
   content: ConsultContent;
@@ -44,6 +45,13 @@ export function Intake({ content, doctor }: Props) {
   useEffect(() => {
     if (folded && window.matchMedia("(max-width: 1023px)").matches) top.current?.scrollIntoView();
   }, [folded, chosen]);
+
+  useSlipTool(content, (reason, words) => {
+    if (reason) setChosen(reason);
+    setTold(words);
+    setState("free");
+    setFolded(true);
+  });
 
   const visit = situations.find((one) => one.id === chosen)!;
   const message = compose(content, chosen, told, site.url);

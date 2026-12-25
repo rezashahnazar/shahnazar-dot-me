@@ -60,9 +60,22 @@ It comes from the films: a near-black frame, Bricolage Grotesque in two weights,
 | `papers.tsx` | The subject of each paper |
 | `covers.tsx`, `strip.tsx`, `lead-off.tsx` | The four covers, the phone menu, the missing page |
 
+## The order of the page
+
+Four parts, each with its own ground. **Paper is for reading, night is for what plays or opens.**
+
+| Part | Ground | Holds |
+| --- | --- | --- |
+| Work with me (`#help`) | Paper | A visit, the open course, six ways to invite him |
+| Background (`#background`) | Night | The career recording and the dated record |
+| Works (`#works`) | Paper | Films, music, books, papers, conversations, one room each |
+| Contact (`#contact`) | Night | Email, Telegram, profiles |
+
+A part sets its ground with `data-ground`, and every colour follows from it (`globals.css`). The header takes the ground of the part under it and names that part. Four sizes of type carry the order: part, panel, heading, small.
+
 ## Speed
 
-Parts below the first screen wait until they are near (`.later`). `jumps.tsx` lays the whole page out before the first jump, so links always land where they should. Clips and sound load only when they are about to play.
+Parts below the first screen wait until they are near (`.later` in `home-page.tsx`, with the height each one needs). They are never wrapped in Suspense: React would send them hidden until a script runs, and most assistants' crawlers do not run scripts. `jumps.tsx` lays the whole page out before the first jump, so links always land where they should. Clips and sound load only when they are about to play.
 
 ## Search engines and AI agents
 
@@ -73,10 +86,14 @@ Everything below is generated from `src/content`, so it cannot drift from the pa
 | `/index.md`, `/fa.md` | Each page as Markdown |
 | `/` and `/fa` with `Accept: text/markdown` | The same Markdown at the page's own address (`src/proxy.ts`) |
 | `/llms.txt` | A short index: who he is, what to ask him for, where the evidence is |
-| `/robots.txt`, `/sitemap.xml` | Open to every crawler |
-| JSON-LD in each page | Person, services, credentials, books, papers, songs and the open course |
+| `/robots.txt`, `/sitemap.xml` | Open to every crawler. The sitemap's dates come from `updated` in `profile.ts`: change them with the content |
+| JSON-LD in each page | Person, services, credentials, films, interviews, books, papers, songs and the open course |
+| `fill_visit_slip` on `/consult` | A WebMCP tool: the assistant in a visitor's browser fills in the slip, the visitor sends it |
+| `pnpm indexnow` | Tells Bing and the other IndexNow engines about a change. Run it once the change is live |
 
 Structured data and Markdown say only what the page also shows.
+
+**Share images.** Each page has its own `opengraph-image.jpg` (1200 x 630, under 300 KB, for WhatsApp) with its description beside it in `opengraph-image.alt.txt`. Words stay in the middle 1000 pixels and are at least 40 pixels tall, so they can be read in a chat.
 
 ## How the languages work
 

@@ -176,7 +176,7 @@ export function CareerPhone({ life, locale }: Props) {
           <Step label={life.later} off={stop === STOPS.length - 1} onClick={() => step(1)} d="M9.5 5.5 16 12l-6.5 6.5" />
         </div>
       </div>
-      <ul ref={cards} className="career-cards" onScroll={follow} onPointerDown={take} onTouchStart={take} onWheel={take}>
+      <ul ref={cards} tabIndex={0} className="career-cards" onScroll={follow} onPointerDown={take} onTouchStart={take} onWheel={take}>
         {STOPS.map((at, i) => (
           <li key={at} data-on={i === stop}>
             <span className="sr-only">{digits(yearOf(at, locale), locale)}</span>

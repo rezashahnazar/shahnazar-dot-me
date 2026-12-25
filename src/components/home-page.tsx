@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { courseIsOpen } from "@/content/course";
 import type { PageContent } from "@/content/types";
 import { Background } from "./background";
@@ -14,11 +14,14 @@ import { Works } from "./works";
 
 /**
  * A part of the page below the first screen. The browser lays it out when it comes near, and
- * React wakes it on its own, so a phone never does the work of the whole page at once.
+ * until then keeps its height free: about `phone` or `wide` pixels.
+ *
+ * No Suspense here: React would send the part hidden and let a script show it, and most
+ * assistants' crawlers read the page without running scripts.
  */
-const Later = ({ children }: { children: ReactNode }) => (
-  <div className="later">
-    <Suspense>{children}</Suspense>
+const Later = ({ phone, wide, children }: { phone: number; wide: number; children: ReactNode }) => (
+  <div className="later" style={{ "--phone": `${phone}px`, "--wide": `${wide}px` } as CSSProperties}>
+    {children}
   </div>
 );
 
@@ -44,13 +47,13 @@ export function HomePage({ content }: { content: PageContent }) {
       <main id="main">
         <Hero content={content} showCourse={showCourse} />
         <RoleWall label={content.roles.label} roles={content.roles.items} />
-        <Later>
+        <Later phone={3400} wide={2500}>
           <WorkWithMe content={content} showCourse={showCourse} />
         </Later>
-        <Later>
+        <Later phone={1430} wide={2300}>
           <Background content={content} />
         </Later>
-        <Later>
+        <Later phone={6600} wide={4400}>
           <Works content={content} />
         </Later>
       </main>

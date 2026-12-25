@@ -25,7 +25,7 @@ export function SiteNav({ items, here }: { items: NavItem[]; here?: string }) {
             <a
               href={item.href}
               aria-current={item.href === here ? "true" : undefined}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-ink aria-[current]:text-ink"
+              className="inline-flex min-h-11 min-w-6 items-center justify-center transition-colors hover:text-ink aria-[current]:text-ink"
             >
               {item.label}
             </a>

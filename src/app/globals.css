@@ -517,12 +517,12 @@
   /* The estimate keeps the scrollbar and the menu's jumps honest until a part has been seen once. */
   .later {
     content-visibility: auto;
-    contain-intrinsic-size: auto 1900px;
+    contain-intrinsic-size: auto var(--phone);
   }
 
   @media (min-width: 1024px) {
     .later {
-      contain-intrinsic-size: auto 1500px;
+      contain-intrinsic-size: auto var(--wide);
     }
   }
 
@@ -754,12 +754,19 @@
   .career-cards > li {
     flex: 0 0 min(calc(100% - 1.25rem), 26rem);
     scroll-snap-align: start;
-    opacity: 0.3;
-    transition: opacity 300ms var(--ease-filling);
   }
 
-  .career-cards > li[data-on="true"] {
-    opacity: 1;
+  /* Quieter until its turn, and still readable. */
+  .career-cards :is(b, div) {
+    transition: color 300ms var(--ease-filling), border-color 300ms var(--ease-filling);
+  }
+
+  .career-cards > li[data-on="false"] b {
+    color: var(--quiet);
+  }
+
+  .career-cards > li[data-on="false"] > div {
+    border-color: var(--rest) !important;
   }
 
   /* The last card needs room behind it to reach the start of the line. */

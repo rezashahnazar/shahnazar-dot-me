@@ -13,6 +13,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "indexnow": "node scripts/indexnow.mjs",
     "lint": "eslint \"src/**/*.{ts,tsx}\" \"*.{ts,mjs}\" --max-warnings 0"
   },
   "dependencies": {
