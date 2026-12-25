@@ -331,6 +331,19 @@ export const fa: PageContent = {
         href: "https://podcasts.apple.com/us/podcast/id1439014988?i=1000795882809",
       },
       {
+        // Both titles are the videos' own.
+        period: "مهر ۱۴۰۴",
+        title: "هوش مصنوعی و آیندهٔ پزشکی",
+        at: "Biophilia، یوتیوب",
+        href: "https://www.youtube.com/watch?v=TJlKDXEH5Uo",
+      },
+      {
+        period: "اردیبهشت ۱۴۰۴",
+        title: "هم‌صحبتی با رضا شاه‌نظر، متخصص قلب و فعال در حوزهٔ هوش مصنوعی",
+        at: "Biophilia، یوتیوب",
+        href: "https://www.youtube.com/watch?v=cRKKkU6QHB8",
+      },
+      {
         period: "اسفند ۱۴۰۱",
         title: "Data Science at Digikala",
         at: "پادکست طبقه ۱۶، قسمت ۸۵",

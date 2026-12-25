@@ -44,9 +44,11 @@ export function CourseSection({ content }: { content: PageContent }) {
               <a href={course.href} className="button button-gold h-14 px-8 text-lg">
                 {text.register}
               </a>
-              <span className="text-xl">
-                <Pair name={text.price[0]} value={text.price[1]} />
-              </span>
+              {text.price && (
+                <span className="text-xl">
+                  <Pair name={text.price[0]} value={text.price[1]} />
+                </span>
+              )}
             </div>
           </div>
           <div className="mx-auto w-full max-w-[34rem] lg:max-w-none">

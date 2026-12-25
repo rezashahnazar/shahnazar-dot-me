@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { courseIsOpen } from "@/content/course";
 import type { PageContent } from "@/content/types";
 import { Career } from "@/drawings/career";
+import { CourseCloser } from "./course-closer";
 import { CourseSection } from "./course-section";
 import { EndCard } from "./end-card";
 import { FilmsSection } from "./films-section";
@@ -20,8 +21,8 @@ import { SiteHeader } from "./site-header";
  * A part of the page below the first screen. The browser lays it out when it comes near, and
  * React wakes it on its own, so a phone never does the work of the whole page at once.
  */
-const Later = ({ children }: { children: ReactNode }) => (
-  <div className="later">
+const Later = ({ className = "", children }: { className?: string; children: ReactNode }) => (
+  <div className={`later ${className}`.trim()}>
     <Suspense>{children}</Suspense>
   </div>
 );
@@ -31,6 +32,7 @@ export function HomePage({ content }: { content: PageContent }) {
 
   return (
     <>
+      {showCourse && <CourseCloser />}
       <JsonLd content={content} />
       <Jumps />
       <a
@@ -47,7 +49,7 @@ export function HomePage({ content }: { content: PageContent }) {
           <HelpSection help={content.help} />
         </Later>
         {showCourse && (
-          <Later>
+          <Later className="while-open">
             <CourseSection content={content} />
           </Later>
         )}

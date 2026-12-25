@@ -74,7 +74,7 @@ export function Publications({ content }: { content: PageContent }) {
               <li key={talk.href}>
                 <Facts entry={talk}>
                   <span className="voices mb-4 block aspect-[400/72]" dir="ltr">
-                    <Voices height={72} offset={i * 37 + 9} />
+                    <Voices height={72} offset={i * 49 + 9} />
                   </span>
                 </Facts>
               </li>

@@ -113,7 +113,8 @@ export interface PageContent {
     status: string;
     title: string;
     body: string;
-    price: [amount: string, currency: string];
+    /** Shown on the Persian page only. */
+    price?: [amount: string, currency: string];
     register: string;
     loopLabel: string;
     sessions: Session[];

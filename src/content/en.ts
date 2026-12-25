@@ -98,7 +98,6 @@ export const en: PageContent = {
     status: "Registration open for a live online course, in Persian",
     title: "[Self-Improving] Multi-Agent Researcher",
     body: "Build a team of AI agents that divides a real question, searches, checks each other’s sources, and writes a report in which every claim leads to its source. Then teach it to learn from its mistakes.",
-    price: ["3,790,000", "toman"],
     register: "Register on Skyroom",
     loopLabel:
       "The team works in a loop: search, sources, reasoning, synthesis, report, improve. The second report is better than the first.",
@@ -140,7 +139,7 @@ export const en: PageContent = {
       items: [
         ["words", "No coding"],
         ["laptop", "A Mac or Windows laptop and a stable connection"],
-        ["account", "A Claude or ChatGPT account. The full exercises need a paid plan, which the price does not include."],
+        ["account", "A Claude or ChatGPT account. The full exercises need a paid plan, bought separately."],
       ],
     },
   },
@@ -277,6 +276,18 @@ export const en: PageContent = {
         title: "From cardiology to AI at Digikala",
         at: "Radio Karnakon, with Amin Aramesh",
         href: "https://podcasts.apple.com/us/podcast/id1439014988?i=1000795882809",
+      },
+      {
+        period: "October 2025",
+        title: "AI and the future of medicine",
+        at: "Biophilia, on YouTube",
+        href: "https://www.youtube.com/watch?v=TJlKDXEH5Uo",
+      },
+      {
+        period: "May 2025",
+        title: "A cardiologist working in AI",
+        at: "Biophilia, on YouTube",
+        href: "https://www.youtube.com/watch?v=cRKKkU6QHB8",
       },
       {
         period: "February 2023",

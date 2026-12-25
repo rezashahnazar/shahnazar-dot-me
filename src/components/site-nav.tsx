@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 export interface NavItem {
   href: string;
   label: string;
+  className?: string;
 }
 
 /** Wide screens: the white dot sits under the part of the page being read and moves with it. */
@@ -41,7 +42,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
     <nav className="relative hidden lg:block">
       <ul ref={list} className="flex gap-7">
         {items.map((item) => (
-          <li key={item.href}>
+          <li key={item.href} className={item.className}>
             <a
               href={item.href}
               aria-current={item.href === here ? "true" : undefined}

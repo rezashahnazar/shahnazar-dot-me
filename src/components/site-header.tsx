@@ -13,7 +13,7 @@ export function SiteHeader({ content, showCourse }: Props) {
   const { hero, nav, path, otherLanguage } = content;
   const items = [
     { href: "#help", label: nav.help },
-    ...(showCourse ? [{ href: "#course", label: nav.course }] : []),
+    ...(showCourse ? [{ href: "#course", label: nav.course, className: "while-open" }] : []),
     { href: "#background", label: nav.background },
     { href: "#publications", label: nav.publications },
     { href: "#music", label: nav.music },

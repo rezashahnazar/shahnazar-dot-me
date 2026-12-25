@@ -365,6 +365,11 @@
     }
   }
 
+  /* Registration has ended; see course-closer.tsx. */
+  [data-course="closed"] .while-open {
+    display: none !important;
+  }
+
   /* Services: one is open at a time. */
   .service-dot {
     flex: none;

@@ -25,7 +25,7 @@ All text and links live in `src/content`:
 | `films.ts` | The open call, the row of four films and the breakdown of the score |
 | `songs.ts` | His songs, their credits and links |
 | `score.ts` | The notes of thirteen seconds of a film score, copied from the score itself |
-| `course.ts` | The course now open: dates, price and registration link |
+| `course.ts` | The course now open: dates, end of registration, price (Persian page only) and link |
 | `papers.ts` | Papers, shared by both languages |
 | `profile.ts` | Name, email, profiles, the medical register record and SyncopeAI |
 
@@ -35,7 +35,7 @@ Headings use two marks: `**word**` is heavy, `[word]` is heavy and gold. Gold ma
 
 **Add a role.** Add it to `roles` in `life.ts` with its first and last month. Leave `to` out while it goes on. Then add it to the record in `en.ts` and `fa.ts`.
 
-**Announce a course.** Update `course.ts` and the `course` text in `en.ts` and `fa.ts`. The section and its links disappear when the first session starts; the pages rebuild hourly.
+**Announce a course.** Update `course.ts` and the `course` text in `en.ts` and `fa.ts`. At `registrationEndsAt` the section, its links and the notice leave the site by themselves: `course-closer.tsx` hides them on the minute, also in an open tab, and the next hourly rebuild removes them. The Markdown pages and `llms.txt` are written for each request.
 
 ## The look
 

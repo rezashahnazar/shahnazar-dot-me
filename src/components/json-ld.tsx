@@ -157,9 +157,9 @@ export function JsonLd({ content }: { content: PageContent }) {
       offers: {
         "@type": "Offer",
         url: course.href,
-        price: course.priceRial,
-        priceCurrency: "IRR",
+        ...(content.course.price && { price: course.priceRial, priceCurrency: "IRR" }),
         availability: "https://schema.org/InStock",
+        validThrough: course.registrationEndsAt,
       },
     });
   }

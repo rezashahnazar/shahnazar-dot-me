@@ -53,7 +53,7 @@ export function Hero({ content, showCourse }: Props) {
         {showCourse && (
           <a
             href="#course"
-            className="mt-2 inline-flex min-h-11 items-center gap-2.5 text-ink transition-colors hover:text-gold lg:mt-5"
+            className="while-open mt-2 inline-flex min-h-11 items-center gap-2.5 text-ink transition-colors hover:text-gold lg:mt-5"
           >
             <span className="size-2 rounded-full bg-gold" />
             {hero.courseNotice}

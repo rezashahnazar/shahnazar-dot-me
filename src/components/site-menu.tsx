@@ -2,10 +2,11 @@
 
 import { useRef } from "react";
 import { Strip } from "@/drawings/strip";
+import type { NavItem } from "./site-nav";
 
 interface Props {
   label: string;
-  items: { href: string; label: string }[];
+  items: NavItem[];
 }
 
 /** The phone's navigation: a full screen of large words, closed by tapping one. */
@@ -39,7 +40,7 @@ export function SiteMenu({ label, items }: Props) {
         </form>
         <ul className="mt-10 space-y-3">
           {items.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className={item.className}>
               <a href={item.href} onClick={close} className="type-title inline-block font-extrabold">
                 {item.label}
               </a>

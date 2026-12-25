@@ -17,6 +17,8 @@ export function Document({ content, fontClass = "", children }: Props) {
       lang={content.htmlLang}
       dir={content.dir}
       className={`${bricolage.variable} ${fontClass}`.trim()}
+      // course-closer.tsx may mark the page before React wakes.
+      suppressHydrationWarning
     >
       <body>{children}</body>
     </html>

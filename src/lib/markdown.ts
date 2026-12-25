@@ -41,6 +41,10 @@ function timeline(content: PageContent) {
   return list(rows.sort((a, b) => a.from - b.from).map((row) => row.text));
 }
 
+const firstSession = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Asia/Tehran" }).format(
+  new Date(course.startsAt),
+);
+
 /** The whole page as Markdown, from the same content as the HTML, so the two never drift apart. */
 export function pageMarkdown(content: PageContent): string {
   const { hero, help, meta, otherLanguage } = content;
@@ -55,7 +59,7 @@ export function pageMarkdown(content: PageContent): string {
     courseIsOpen() &&
       [
         `## ${plain(c.title)}\n\n${c.status}\n\n${c.body}`,
-        `${link(c.register, course.href)}. ${c.price.join(" ")}`,
+        [link(c.register, course.href), c.price?.join(" ")].filter(Boolean).join(". "),
         ...c.sessions.map(
           (s) => `### ${s.title}\n\n${s.date.join(" ")}. ${s.when.join(" ")}\n\n${list(s.topics)}`,
         ),
@@ -124,7 +128,7 @@ ${list(en.help.items.map((item) => `${link(plain(item.title), at(item.id))}: ${i
 - ${link("Books, papers and interviews", at("publications"))}
 - ${link("Songs he composed and produced", at("music"))}
 - ${link("Medical films", at("films"))}
-${courseIsOpen() ? `- ${link(`Course open for registration: ${course.title}`, at("course"))}\n` : ""}
+${courseIsOpen() ? `- ${link(`Course open for registration: ${course.title}`, at("course"))}, first session ${firstSession}\n` : ""}
 ## Profiles
 
 ${list(profiles.map((profile) => link(profile.label, profile.href)))}
@@ -135,6 +139,7 @@ export function markdownResponse(body: string, canonical?: string) {
   return new Response(body, {
     headers: {
       "content-type": "text/markdown; charset=utf-8",
+      "cache-control": "public, max-age=0, must-revalidate",
       ...(canonical && { link: `<${canonical}>; rel="canonical"` }),
     },
   });
