@@ -1,15 +1,11 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { site } from "@/content/profile";
+
+const languages = { en: `${site.url}/`, fa: `${site.url}/fa` };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   return [
-    {
-      url: new URL("/", siteConfig.url).toString(),
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    { url: languages.en, alternates: { languages } },
+    { url: languages.fa, alternates: { languages } },
   ];
 }

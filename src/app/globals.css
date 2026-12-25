@@ -2,346 +2,146 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colours come from the films' "Daylight" identity, with a night set beside it. */
+:root {
+  --ground: #faf7f4;
+  --ink: #1c1622;
+  --body: #4a4350;
+  --quiet: #6f6775;
+  --hair: #e3dbdc;
+  --stress: #a35f00;
+  --stage: #eee9e5;
+  color-scheme: light;
+}
+
+.dark {
+  --ground: #131017;
+  --ink: #f4f0ee;
+  --body: #cbc4cd;
+  --quiet: #9a92a0;
+  --hair: #2f2935;
+  --stress: #f0a83c;
+  --stage: #1f1b22;
+  color-scheme: dark;
+}
+
 @layer base {
   html {
-    font-size: 75%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
   }
 
-  @media (min-width: 375px) {
-    html {
-      font-size: 87.5%;
-    }
+  body {
+    @apply bg-ground text-body;
+    font-family: var(--font-latin), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
-  @media (min-width: 768px) {
-    html {
-      font-size: 100%;
-    }
+  [dir="rtl"] body {
+    /* Bricolage has no Persian letters, so those fall through to IRANYekan. */
+    font-family: var(--font-latin), var(--font-persian), system-ui, sans-serif;
+    line-height: 1.85;
   }
 
-  :root {
-    --white: #fff;
-    --black: #000;
-    --gray-50: #fafafa;
-    --gray-100: #f5f5f5;
-    --gray-200: #e5e5e5;
-    --gray-300: #d4d4d4;
-    --gray-400: #a3a3a3;
-    --gray-500: #737373;
-    --gray-600: #525252;
-    --gray-700: #404040;
-    --gray-750: #303030;
-    --gray-800: #262626;
-    --gray-900: #171717;
-    --gray-950: #0a0a0a;
-
-    --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --primary: 0 0% 9%;
-    --primary-rgb: 23 23 23;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --input-foreground: 0 0% 9%;
-    --ring: 0 0% 9%;
-    --radius: 0.5rem;
-
-    --main-surface-background: rgba(255, 255, 255, 0.95);
-    --message-surface: rgba(250, 250, 250, 0.9);
-    --sidebar-surface: #fafafa;
-    --sidebar-surface-floating: rgba(255, 255, 255, 0.98);
-    
-    /* Animation durations */
-    --duration-fast: 150ms;
-    --duration-normal: 300ms;
-    --duration-slow: 500ms;
-    --duration-slower: 700ms;
-
-    /* Spacing scale */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.25rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-10: 2.5rem;
-    --space-12: 3rem;
-    --space-16: 4rem;
-    --space-20: 5rem;
-    --space-24: 6rem;
-    --space-32: 8rem;
-    --space-40: 10rem;
-    --space-48: 12rem;
-    --space-64: 16rem;
-  }
-
-  .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-rgb: 250 250 250;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 12%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --input-foreground: 0 0% 98%;
-    --ring: 0 0% 98%;
-
-    --main-surface-background: rgba(10, 10, 10, 0.95);
-    --message-surface: rgba(23, 23, 23, 0.9);
-    --sidebar-surface: #171717;
-    --sidebar-surface-floating: rgba(23, 23, 23, 0.98);
-  }
-
-  * {
-    @apply border-border;
-  }
-}
-
-body {
-  @apply antialiased bg-background text-foreground;
-  font-feature-settings: "rlig" 1, "calt" 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Noise texture */
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.15);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.25);
-}
-
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-/* Selection */
-::selection {
-  background-color: hsl(var(--foreground) / 0.1);
-  color: inherit;
-}
-
-/* Autofill styles */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-textarea:-webkit-autofill,
-textarea:-webkit-autofill:hover,
-textarea:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset;
-  -webkit-text-fill-color: hsl(var(--foreground));
-  transition: background-color 5000s ease-in-out 0s;
-}
-
-@layer utilities {
-  .text-balance {
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
     text-wrap: balance;
   }
 
-  /* Animation delays */
-  .animation-delay-100 {
-    animation-delay: 100ms;
-  }
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
-  .animation-delay-400 {
-    animation-delay: 400ms;
-  }
-  .animation-delay-500 {
-    animation-delay: 500ms;
+  p {
+    text-wrap: pretty;
   }
 
-  /* Glass effect */
-  .glass {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background: hsl(var(--background) / 0.7);
+  :focus-visible {
+    outline: 2px solid var(--stress);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
-  .glass-subtle {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    background: hsl(var(--background) / 0.5);
-  }
-
-  /* Shine effect */
-  .shine {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .shine::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(var(--foreground) / 0.03),
-      transparent
-    );
-    transition: left 0.5s ease;
-  }
-
-  .shine:hover::before {
-    left: 100%;
-  }
-
-  /* Subtle border glow */
-  .border-glow {
-    box-shadow: 0 0 0 1px hsl(var(--border)),
-                0 0 20px -5px hsl(var(--foreground) / 0.1);
-  }
-
-  /* Section padding utility */
-  .section-padding-y {
-    @apply py-16 md:py-24 lg:py-32;
-  }
-
-  .section-padding-x {
-    @apply px-5 sm:px-6 md:px-8 lg:px-12;
-  }
-
-  /* Container max widths */
-  .container-narrow {
-    @apply max-w-2xl mx-auto;
-  }
-
-  .container-default {
-    @apply max-w-4xl mx-auto;
-  }
-
-  .container-wide {
-    @apply max-w-6xl mx-auto;
-  }
-
-  /* Divider line */
-  .divider {
-    @apply w-full h-px bg-gradient-to-r from-transparent via-border to-transparent;
-  }
-
-  .divider-short {
-    @apply w-12 h-px bg-border/50;
-  }
-
-  /* Text gradient */
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70;
-  }
-
-  /* Hover lift */
-  .hover-lift {
-    @apply transition-transform duration-300 ease-out hover:-translate-y-0.5;
-  }
-
-  /* Focus ring */
-  .focus-ring {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-/* Component layer for reusable patterns */
 @layer components {
-  /* Section title pattern */
-  .section-title {
-    @apply flex items-center gap-3 mb-10 md:mb-12;
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
 
-  .section-title-icon {
-    @apply w-5 h-5 text-muted-foreground/70;
+  .display {
+    font-weight: 800;
+    font-stretch: 88%;
+    font-size: clamp(2.75rem, 11.5vw, 5.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
   }
 
-  .section-title-text {
-    @apply text-lg sm:text-xl md:text-2xl font-semibold text-foreground tracking-tight;
+  .heading {
+    font-weight: 800;
+    font-stretch: 88%;
+    font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
-  /* Card pattern */
-  .card-base {
-    @apply rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm;
+  /* Persian letters join, so they are never tracked, and they need more height. */
+  [dir="rtl"] .display {
+    font-size: clamp(2.75rem, 12vw, 5.5rem);
+    line-height: 1.2;
+    letter-spacing: 0;
   }
 
-  .card-hover {
-    @apply hover:border-border hover:bg-card/80 transition-all duration-300;
+  [dir="rtl"] .heading {
+    font-size: clamp(1.5rem, 3.6vw, 2.125rem);
+    line-height: 1.4;
+    letter-spacing: 0;
   }
 
-  /* Tag/Badge pattern */
-  .tag {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md;
-    @apply bg-muted/60 text-muted-foreground border border-border/30;
-    @apply transition-colors duration-200;
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 font-bold text-ground;
   }
 
-  .tag-interactive {
-    @apply hover:bg-muted hover:text-foreground hover:border-border/50;
+  .button:hover {
+    background: color-mix(in srgb, var(--ink) 84%, var(--ground));
   }
 
-  /* Timeline pattern */
-  .timeline-item {
-    @apply relative pl-6 md:pl-8 before:absolute before:left-0 before:top-2;
-    @apply before:w-1.5 before:h-1.5 before:rounded-full before:bg-muted-foreground/30;
+  .link {
+    @apply font-bold text-ink underline decoration-1;
+    text-decoration-color: var(--quiet);
+    text-underline-offset: 0.28em;
   }
 
-  .timeline-connector {
-    @apply absolute left-[2.5px] top-4 bottom-0 w-px bg-border/50;
+  .link:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  /* A row of covers: it scrolls sideways on phones and fits the page on desktop. */
+  .shelf {
+    @apply flex gap-3 overflow-x-auto px-5 pb-2 sm:px-8 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+
+  @media (min-width: 640px) {
+    .shelf {
+      scroll-padding-inline: 2rem;
+    }
+  }
+
+  .shelf::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shelf > li {
+    @apply w-[42vw] max-w-[13rem] shrink-0 lg:w-auto lg:max-w-none;
+    scroll-snap-align: start;
   }
 }
