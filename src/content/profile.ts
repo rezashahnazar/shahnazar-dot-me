@@ -7,15 +7,16 @@ export const site = {
   legalName: { en: "Reza Shahnazar Nezhad Khalesi", fa: "رضا شاه نظر نژاد خالصی" },
   birthDate: "1991-10-30",
   /** The first version of this site. */
-  since: "2025-01-22",
+  since: "2025-01-22T18:53:25+03:30",
   email: "reza.shahnazar@gmail.com",
 } as const;
 
 /**
- * The day each page's content last changed, for search engines. Change it with the content,
- * never with a deployment: a date that is always today tells them nothing.
+ * When each page's content last changed, for search engines. Change it with the content,
+ * never with a deployment: a date that is always today tells them nothing. Google asks for
+ * the time and the time zone too.
  */
-export const updated = { home: "2026-12-26", consult: "2026-12-26" } as const;
+export const updated = { home: "2026-12-26T20:10:00+03:30", consult: "2026-12-26T20:10:00+03:30" } as const;
 
 export const links = {
   telegram: "https://t.me/rezashahnazar",
