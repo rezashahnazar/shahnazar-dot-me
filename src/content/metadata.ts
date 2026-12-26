@@ -29,7 +29,8 @@ export function pageMetadata(content: PageContent): Metadata {
     },
     twitter: { card: "summary_large_image", creator: "@rezashahnazar" },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+    // Proves to Bing Webmaster Tools that the site is his. Google checks the domain itself.
+    verification: { other: { "msvalidate.01": "490A0580A866AD2C7FBDA153DE78E97E" } },
   };
 }
 
