@@ -10,7 +10,7 @@ export const en: PageContent = {
   meta: {
     title: "Reza Shahnazar, MD: cardiologist and software engineer",
     description:
-      "Reza Shahnazar is a cardiologist and software engineer. He offers personal AI consulting, advises on AI in medicine, teaches AI agents and the ECG, and makes medical films.",
+      "Reza Shahnazar is a cardiologist and software engineer: personal AI consulting, AI in medicine, courses on AI agents and the ECG, and medical films.",
   },
   skipLink: "Skip to content",
   nav: { label: "Menu", help: "Work with me", background: "Background", works: "Works", contact: "Contact" },
