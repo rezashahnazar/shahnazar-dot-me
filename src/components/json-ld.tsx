@@ -18,7 +18,7 @@ export function JsonLd({ content }: { content: PageContent }) {
     "@type": "Person",
     "@id": personId,
     name: site.name.en,
-    alternateName: [site.name.fa, site.legalName.en, site.legalName.fa],
+    alternateName: [site.name.fa, ...site.typedAs, site.legalName.en, site.legalName.fa],
     honorificSuffix: "MD",
     description: content.background.about,
     url: `${site.url}/`,

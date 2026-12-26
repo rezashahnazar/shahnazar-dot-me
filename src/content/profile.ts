@@ -2,6 +2,8 @@
 export const site = {
   url: "https://www.shahnazar.me",
   name: { en: "Reza Shahnazar", fa: "رضا شاه‌نظر" },
+  /** How people type the name when they search: with a space, joined, and with "Doctor". */
+  typedAs: ["رضا شاه نظر", "رضا شاهنظر", "دکتر رضا شاه نظر"],
   legalName: { en: "Reza Shahnazar Nezhad Khalesi", fa: "رضا شاه نظر نژاد خالصی" },
   birthDate: "1991-10-30",
   /** The first version of this site. */
