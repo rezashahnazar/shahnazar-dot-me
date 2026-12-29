@@ -6,6 +6,7 @@ import { Icon } from "@/drawings/icons";
 import { CourseLoop, SessionLoop } from "@/drawings/loops";
 import { Turn } from "@/drawings/turn";
 import { Pair } from "./brand";
+import { Disclosure } from "./disclosure";
 import { Invitations } from "./invitations";
 import { Index, Part } from "./part";
 import { Rich } from "./rich";
@@ -66,7 +67,7 @@ function Registration({ course, content }: { course: Course; content: PageConten
   const { register, price } = content[course.id];
   return (
     <>
-      <a href={course.href} className="button button-ink h-14 px-6 text-lg" aria-describedby={`${course.id}-title`}>
+      <a href={course.href} className="button button-gold min-h-14 px-6 text-lg" aria-describedby={`${course.id}-title`}>
         {register}
       </a>
       {price && (
@@ -80,18 +81,9 @@ function Registration({ course, content }: { course: Course; content: PageConten
 
 function Syllabus({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
   return (
-    <details className={`group/more mt-5 border-b border-hair ${className}`}>
-      <summary className="flex min-h-[4rem] cursor-pointer items-center justify-between gap-4 text-ink">
-        <h4 className="text-lg">
-          <b>{label}</b>
-        </h4>
-        <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5 shrink-0" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
-          <path d="M3 10h14" />
-          <path d="M10 3v14" className="group-open/more:hidden" />
-        </svg>
-      </summary>
+    <Disclosure label={label} className={`mt-5 ${className}`}>
       <div className="grid gap-x-16 gap-y-8 pb-12 pt-4 lg:grid-cols-2">{children}</div>
-    </details>
+    </Disclosure>
   );
 }
 
@@ -163,7 +155,7 @@ export function WorkWithMe({ content, courses }: { content: PageContent; courses
           title={<Rich>{visit.title}</Rich>}
           body={visit.body}
           action={
-            <a href={visit.page.href} className="button button-gold h-14 px-8 text-lg">
+            <a href={visit.page.href} className="button button-gold min-h-14 px-8 text-lg">
               {visit.page.label}
             </a>
           }

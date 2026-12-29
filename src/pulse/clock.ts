@@ -2,6 +2,8 @@
  * One heartbeat for the whole site. Every drawing reads the same clock, so the R wave
  * lands at the same instant in the halo, in the covers and in the smallest diagram.
  */
+import { paused, motionEvent } from "./preference";
+
 export const BEAT_MS = 800;
 
 /** Milliseconds since the page's first beat. */
@@ -36,7 +38,7 @@ function tick(now: number) {
 }
 
 function wake() {
-  if (!ready || frame || calm?.matches) return;
+  if (!ready || frame || calm?.matches || paused()) return;
   for (const drawing of drawings.values()) {
     if (drawing.visible) {
       frame = requestAnimationFrame(tick);
@@ -48,7 +50,7 @@ function wake() {
 function settle() {
   cancelAnimationFrame(frame);
   frame = 0;
-  if (calm?.matches) for (const drawing of drawings.values()) drawing.draw(drawing.rest);
+  if (calm?.matches || paused()) for (const drawing of drawings.values()) drawing.draw(drawing.rest);
   else wake();
 }
 
@@ -79,12 +81,13 @@ export function beatWith(element: Element, draw: Draw, rest = 0): () => void {
     );
     calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     calm.addEventListener("change", settle);
+    window.addEventListener(motionEvent, settle);
     awaitQuiet();
   }
 
   drawings.set(element, { draw, rest, visible: false });
   observer.observe(element);
-  if (calm?.matches) draw(rest);
+  if (calm?.matches || paused()) draw(rest);
 
   return () => {
     observer?.unobserve(element);

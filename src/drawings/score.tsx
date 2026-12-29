@@ -142,7 +142,7 @@ export function Score({ play, stop }: Props) {
       />
       <Roll wide at={at} />
       <Roll wide={false} at={at} />
-      <button type="button" onClick={toggle} className="button button-ink mt-8 gap-3">
+      <button type="button" onClick={toggle} className="button button-gold mt-8 gap-3">
         <svg viewBox="0 0 16 16" className="size-4 fill-current" aria-hidden="true">
           {playing ? <path d="M3 3h3.5v10H3zM9.5 3H13v10H9.5z" /> : <path d="M4 2.2v11.6a.6.6 0 0 0 .9.5l9.2-5.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z" />}
         </svg>

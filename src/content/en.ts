@@ -1,3 +1,4 @@
+import { syncope } from "./syncope";
 import { editions } from "./books";
 import { papers } from "./papers";
 import { medicalRegister, syncopeAi } from "./profile";
@@ -46,6 +47,7 @@ export const en: PageContent = {
     items: [
       {
         id: "ai-in-medicine",
+        projectLink: syncope.en.explore,
         title: "AI **in medicine**",
         body: "For health startups, clinics and researchers building or choosing AI tools: what the model may decide, what stays with the physician, how it fits clinical work, and how to test it. I design and build SyncopeAI, a patient assistant at Tehran Heart Center.",
         subject: "AI in medicine",
@@ -182,7 +184,7 @@ export const en: PageContent = {
         title: syncopeAi.name.en,
         at: "Research project at Tehran Heart Center",
         note: "An assistant that teaches patients about vasovagal syncope and helps them record their episodes, alongside their care. I design and build it. The clinic gives patients their accounts.",
-        href: syncopeAi.href,
+        href: "#syncopeai",
       },
       {
         period: "2026 to now",
@@ -338,6 +340,7 @@ export const en: PageContent = {
     email: "For teaching, talks and collaborations",
     telegram: "Message me on Telegram",
     copy: "Copy the address",
+    manual: "Select the email address above to copy it manually.",
     copied: "Copied",
   },
   missing: {

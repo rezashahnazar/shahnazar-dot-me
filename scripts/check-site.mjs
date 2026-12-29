@@ -82,3 +82,23 @@ for (const path of ["/", "/fa"]) {
     }
   });
 }
+
+for (const path of ["/", "/fa"]) {
+  test(`${path} exposes the SyncopeAI case study separately from clinic access`, async () => {
+    const html = await (await get(path)).text();
+    const graph = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+      .flatMap(([, json]) => JSON.parse(json)["@graph"]);
+    const app = graph.find((item) => item["@type"] === "WebApplication" && item.name === "SyncopeAI");
+    const anchor = new URL(`${path}#syncopeai`, "https://www.shahnazar.me").href;
+    assert.equal(app.subjectOf.url, anchor);
+    assert.equal(app.url, "https://syncopeai.shahnazar.me/");
+    assert.match(html, /href="#syncopeai"/);
+    const project = html.match(/<section id="syncopeai".*?<\/section>/s)?.[0] ?? "";
+    assert.ok(project.includes(`href="${app.url}"`));
+    assert.equal(app.featureList.length, 5);
+    assert.equal([...project.matchAll(/<summary>/g)].length, app.featureList.length);
+    const markdown = await (await get(path, { accept: "text/markdown" })).text();
+    assert.ok(markdown.includes(anchor) && markdown.includes(app.url));
+    for (const title of app.featureList) assert.ok(project.includes(title) && markdown.includes(title));
+  });
+}

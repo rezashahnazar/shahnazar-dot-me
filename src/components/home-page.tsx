@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { openCourses } from "@/content/course";
 import type { PageContent } from "@/content/types";
+import { SkipLink } from "./brand";
 import { Background } from "./background";
 import { CourseCloser } from "./course-closer";
 import { EndCard } from "./end-card";
@@ -37,12 +38,7 @@ export function HomePage({ content }: { content: PageContent }) {
       {courses.length > 0 && <CourseCloser />}
       <JsonLd content={content} />
       <Jumps />
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-30 focus:bg-night focus:p-3"
-      >
-        {content.skipLink}
-      </a>
+      <SkipLink label={content.skipLink} />
       <SiteHeader content={content} />
       <main id="main">
         <Hero content={content} courses={courses} />
@@ -53,7 +49,7 @@ export function HomePage({ content }: { content: PageContent }) {
         <Later phone={1430} wide={2300}>
           <Background content={content} />
         </Later>
-        <Later phone={6600} wide={4400}>
+        <Later phone={7800} wide={5350}>
           <Works content={content} />
         </Later>
       </main>

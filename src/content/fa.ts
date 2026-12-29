@@ -1,3 +1,4 @@
+import { syncope } from "./syncope";
 import { editions } from "./books";
 import { papers } from "./papers";
 import { medicalRegister, syncopeAi } from "./profile";
@@ -59,6 +60,7 @@ export const fa: PageContent = {
     items: [
       {
         id: "ai-in-medicine",
+        projectLink: syncope.fa.explore,
         title: "هوش مصنوعی **در پزشکی**",
         body: "برای استارتاپ‌های سلامت، مراکز درمانی و پژوهشگرانی که ابزار هوش مصنوعی می‌سازند یا انتخاب می‌کنند: چه تصمیمی با مدل است، چه تصمیمی با پزشک، و ابزار چطور ارزیابی می‌شود. SyncopeAI، دستیار بیماران سنکوپ در مرکز قلب تهران، را من طراحی کرده‌ام و می‌سازم.",
         subject: "هوش مصنوعی در پزشکی",
@@ -197,7 +199,7 @@ export const fa: PageContent = {
         at: "پروژهٔ پژوهشی در مرکز قلب تهران", // new
         // The first sentence is the app's own description. The rest is new.
         note: "دستیار آموزشی و ثبت رویداد برای بیماران سنکوپ وازوواگال، در کنار درمان. طراحی و ساخت آن با من است و کلینیک به بیماران حساب کاربری می‌دهد.",
-        href: syncopeAi.href,
+        href: "#syncopeai",
       },
       {
         period: "۱۴۰۵ تا اکنون",
@@ -402,6 +404,7 @@ export const fa: PageContent = {
     telegram: "پیام در تلگرام", // new
     phone: { number: "+989394718185", note: "لطفاً پیش از تماس پیام بدهید." }, // new
     copy: "کپی آدرس", // new
+    manual: "برای کپی، نشانی ایمیل بالا را انتخاب کنید.",
     copied: "کپی شد", // new
   },
   missing: {

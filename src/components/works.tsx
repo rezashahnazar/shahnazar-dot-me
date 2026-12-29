@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { textDirection } from "@/lib/direction";
 import { films as covers, scoreReel } from "@/content/films";
+import { syncope } from "@/content/syncope";
 import { links } from "@/content/profile";
 import { songs, type Song } from "@/content/songs";
 import type { Entry, Locale, PageContent } from "@/content/types";
@@ -12,6 +13,7 @@ import { FilmWall } from "./film-wall";
 import { OpenCall } from "./open-call";
 import { Index, Part, Room } from "./part";
 import { Research } from "./research";
+import { SyncopeProject } from "./syncope-project";
 import { Rich } from "./rich";
 
 function Facts({ entry, children }: { entry: Entry; children?: ReactNode }) {
@@ -20,14 +22,14 @@ function Facts({ entry, children }: { entry: Entry; children?: ReactNode }) {
       {children}
       <span
         {...textDirection(entry.title)}
-        className="block font-extrabold leading-snug text-ink underline decoration-hair underline-offset-4 transition-colors group-hover:decoration-current text-start"
+        className="link block leading-snug group-hover:decoration-current text-start"
       >
         {entry.title}
       </span>
       <span {...textDirection(entry.at ?? "")} className="type-small mt-1 block text-start">
         {entry.at}
       </span>
-      {entry.note && <span className="type-small block">{entry.note}</span>}
+      {entry.note && <span {...textDirection(entry.note)} className="type-small block text-start">{entry.note}</span>}
       <span className="type-small block text-quiet">{entry.period}</span>
     </a>
   );
@@ -53,7 +55,7 @@ function SongFacts({ song, locale, listen }: { song: Song; locale: Locale; liste
   );
 }
 
-/** Part three. Five kinds of work, each in a room of the same build. */
+/** Part three. Six kinds of work, each in a room of the same build. */
 export function Works({ content }: { content: PageContent }) {
   const { works, films, music, books, papers, talks, locale, nav } = content;
 
@@ -66,6 +68,7 @@ export function Works({ content }: { content: PageContent }) {
       beside={
         <Index
           items={[
+            { href: "#syncopeai", label: syncope[locale].name },
             { href: "#films", label: films.heading },
             { href: "#music", label: music.heading },
             { href: "#publications", label: books.heading },
@@ -76,6 +79,7 @@ export function Works({ content }: { content: PageContent }) {
       }
     >
       <div className="mt-12 lg:mt-20">
+        <SyncopeProject locale={locale} />
         <Room
           id="films"
           name={films.heading}

@@ -1,5 +1,7 @@
 "use client";
 
+import { motionEvent, paused } from "@/pulse/preference";
+
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Film } from "@/content/films";
@@ -31,15 +33,17 @@ export function FilmWall({ films, watch }: Props) {
     if (!element) return;
     const wide = window.matchMedia("(hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)");
     let inView = false;
-    const sync = () => setVisible(inView && wide.matches);
+    const sync = () => setVisible(inView && wide.matches && !paused());
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio >= 0.6;
       sync();
     }, { threshold: 0.6 });
     observer.observe(element);
+    window.addEventListener(motionEvent, sync);
     wide.addEventListener("change", sync);
     return () => {
       observer.disconnect();
+      window.removeEventListener(motionEvent, sync);
       wide.removeEventListener("change", sync);
     };
   }, []);
@@ -100,13 +104,27 @@ function FilmCover({ film, watch, turn }: { film: Film; watch: string; turn: boo
     clip.addEventListener("playing", cut);
 
     let observer: IntersectionObserver | undefined;
+    let centered = false;
+    const sync = () => {
+      if (paused() || reduce.matches) stop();
+      else if (centered || element.matches(":focus, :hover")) roll();
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    window.addEventListener(motionEvent, sync);
+    reduce.addEventListener("change", sync);
     if (window.matchMedia("(hover: none)").matches) {
-      observer = new IntersectionObserver(([entry]) => (entry.isIntersecting ? roll() : stop()), {
+      observer = new IntersectionObserver(([entry]) => {
+        centered = entry.isIntersecting;
+        if (centered) roll();
+        else stop();
+      }, {
         rootMargin: "-42% 0px -42% 0px",
       });
       observer.observe(element);
     }
     return () => {
+      window.removeEventListener(motionEvent, sync);
+      reduce.removeEventListener("change", sync);
       clip.removeEventListener("playing", cut);
       observer?.disconnect();
     };

@@ -1,3 +1,4 @@
+import "@/app/tokens.css";
 import "@/app/globals.css";
 import { bricolage } from "@/fonts/latin";
 import type { PageContent } from "@/content/types";

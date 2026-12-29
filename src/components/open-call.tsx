@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { motionEvent } from "@/pulse/preference";
+import { useEffect, useRef, useState } from "react";
 import waiting from "@/assets/clips/waiting.webp";
 import { openCall } from "@/content/films";
 import { Dots, Pair } from "./brand";
@@ -22,6 +23,23 @@ export function OpenCall() {
   const answer = useRef<HTMLVideoElement>(null);
   const attempt = useRef(0);
   useAmbient(wait, 0.2, !choice);
+
+  useEffect(() => {
+    if (!choice) return;
+    const finish = () => {
+      if (allowed()) return;
+      attempt.current++;
+      answer.current?.pause();
+      setScene("held");
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reduce.addEventListener("change", finish);
+    window.addEventListener(motionEvent, finish);
+    return () => {
+      reduce.removeEventListener("change", finish);
+      window.removeEventListener(motionEvent, finish);
+    };
+  }, [choice]);
 
   const call = (option: string) => {
     setChoice(option);
@@ -92,7 +110,7 @@ export function OpenCall() {
                 You said: <b>{choice.toLowerCase()}.</b> Now let her heart answer.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <a href={openCall.href} className="button button-ink">
+                <a href={openCall.href} className="button button-gold">
                   Watch the film
                 </a>
                 <button type="button" onClick={reopen} className="link min-h-11">

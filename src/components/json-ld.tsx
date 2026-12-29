@@ -1,3 +1,5 @@
+import { syncope } from "@/content/syncope";
+import icon from "@/assets/syncope/icon.png";
 import portrait from "@/assets/portrait.webp";
 import { openCourses } from "@/content/course";
 import { films, openCall } from "@/content/films";
@@ -107,7 +109,10 @@ export function JsonLd({ content }: { content: PageContent }) {
       "@type": "WebApplication",
       name: syncopeAi.name.en,
       alternateName: syncopeAi.name.fa,
-      description: content.work.entries.find((entry) => entry.href === syncopeAi.href)?.note,
+      description: syncope[content.locale].introduction,
+      image: new URL(icon.src, site.url).href,
+      featureList: syncope[content.locale].features.map((feature) => feature.title),
+      subjectOf: { "@type": "WebPageElement", url: `${pageUrl}#syncopeai` },
       applicationCategory: "HealthApplication",
       inLanguage: "fa",
       url: syncopeAi.href,

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { PageContent } from "@/content/types";
 import { Dots, Pair } from "./brand";
 import { LanguageLink } from "./language-link";
+import { MotionControl } from "./motion-control";
 import { SiteMenu } from "./site-menu";
 import { SiteNav } from "./site-nav";
 
@@ -52,18 +53,19 @@ export function SiteHeader({ content }: { content: PageContent }) {
 
   return (
     <header className="site-header sticky top-0 z-20" data-ground={part?.ground ?? "night"} data-here={part?.id}>
-      <div className="page flex h-16 items-center justify-between gap-6">
+      <div className="page flex h-16 items-center justify-between gap-1">
         <a href={path} className="flex min-h-11 items-center gap-2.5 text-ink">
-          <Dots state="open" className="h-4" />
-          <Pair name={hero.name} className={`site-header-name ${part ? "max-lg:sr-only" : ""}`} />
+          <Dots state="open" className="h-4 shrink-0 text-gold" />
+          <Pair name={hero.name} className={`site-header-name max-[420px]:sr-only ${part ? "max-lg:sr-only" : ""}`} />
           {part && (
-            <b aria-hidden="true" className="site-header-name lg:hidden">
+            <b aria-hidden="true" className="site-header-name max-[420px]:sr-only lg:hidden">
               {part.name}
             </b>
           )}
         </a>
-        <div className="flex items-center gap-4 lg:gap-8">
+        <div className="flex items-center gap-1 lg:gap-5">
           <SiteNav items={items} here={part && `#${part.id}`} />
+          <MotionControl locale={content.locale} />
           <LanguageLink {...otherLanguage} />
           <SiteMenu label={nav.label} closeLabel={nav.close} items={items} />
         </div>

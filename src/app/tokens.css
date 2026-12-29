@@ -1,0 +1,63 @@
+/* Easing measured from one heartbeat, as in the films. Ejection starts at once and settles;
+   filling is a rush, a pause and the atrial kick. */
+:root {
+  --radius-panel: 0.875rem;
+  --target: 2.75rem;
+  --control: 3rem;
+  --gutter: 1.25rem;
+  --inset: clamp(1.5rem, 3.25vw, 2.5rem);
+  --section: clamp(6rem, 11vw, 9rem);
+  --measure: 42rem;
+  --feedback: 160ms;
+  --ease-ejection: linear(0, 0.12 6.25%, 0.236 12.5%, 0.352 18.8%, 0.459 25%, 0.56 31.2%, 0.651 37.5%, 0.734 43.8%, 0.808 50%, 0.863 56.2%, 0.909 62.5%, 0.94 68.8%, 0.963 75%, 0.98 81.2%, 0.991 87.5%, 1 93.8%, 1);
+  --ease-filling: linear(0, 0.068 3.1%, 0.241 6.3%, 0.402 9.4%, 0.502 12.5%, 0.59 18.8%, 0.645 25%, 0.679 31.2%, 0.701 37.5%, 0.713 43.8%, 0.722 50%, 0.736 56.2%, 0.802 62.5%, 0.918 68.8%, 0.992 75%, 1 78.1%, 1);
+  --beat: 800ms;
+  /* The one gold, for buttons on either ground. */
+  --key: #ffc857;
+}
+
+/*
+ * Two grounds, and they mean something. Paper is for reading. Night is for what plays or
+ * opens: the opening frame, the career recording, the films, the panels a visitor can enter.
+ */
+:root,
+[data-ground="night"] {
+  color-scheme: dark;
+  --night: #07080b;
+  --ink: #f5f3ee;
+  --body: #bdbac3;
+  --quiet: #8f8c98;
+  --hair: rgb(255 255 255 / 0.13);
+  --gold: var(--key);
+  --pen: #fff;
+  --rest: #55525c;
+  --medicine: #45e68c;
+  --software: #a78bff;
+  --teaching: #ff7f6b;
+  --films: var(--key);
+  --music: #5cc4ff;
+}
+
+[data-ground="paper"] {
+  color-scheme: light;
+  --error: #a32227;
+  --night: #f5f3ee;
+  --ink: #0c0d11;
+  --body: #46444c;
+  --quiet: #696671;
+  --hair: rgb(12 13 17 / 0.16);
+  --gold: #8a5b00;
+  --pen: #0c0d11;
+  --rest: #b7b3ab;
+  --medicine: #0b7a45;
+  --software: #5b3fd1;
+  --teaching: #c03a26;
+  --films: #96650a;
+  --music: #0c69a6;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+}

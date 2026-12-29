@@ -10,7 +10,7 @@ function Item({ entry }: { entry: Entry }) {
         {entry.href ? (
           <a
             href={entry.href}
-            className="font-extrabold text-ink underline decoration-hair underline-offset-4 transition-colors hover:decoration-gold"
+            className="link"
           >
             {entry.title}
           </a>
@@ -23,13 +23,13 @@ function Item({ entry }: { entry: Entry }) {
           {entry.at}
         </p>
       )}
-      {entry.note && <p className="type-small mt-0.5">{entry.note}</p>}
+      {entry.note && <p {...textDirection(entry.note)} className="type-small mt-0.5 text-start">{entry.note}</p>}
       <p className="type-small mt-0.5 text-quiet">{entry.period}</p>
       {entry.proof && (
         <p className="type-small mt-1.5">
           <a
             href={entry.proof.href}
-            className="text-ink underline decoration-hair underline-offset-4 transition-colors hover:decoration-gold"
+            className="link"
           >
             {entry.proof.label}
           </a>
@@ -77,8 +77,8 @@ export function RecordColumn({ id, subject, group, open = false }: Props) {
     >
       <ul className="space-y-6">{list(group.entries)}</ul>
       {group.more && (
-        <details className="group/more mt-6">
-          <summary className="link inline-flex min-h-11 cursor-pointer items-center group-open/more:hidden">
+        <details className="mt-6">
+          <summary className="link inline-flex min-h-11 cursor-pointer items-center">
             {group.more.label}
           </summary>
           <ul className="space-y-6">{list(group.more.entries)}</ul>

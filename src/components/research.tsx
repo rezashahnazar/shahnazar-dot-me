@@ -27,7 +27,7 @@ export function Research({ papers, locale }: { papers: Paper[]; locale: Locale }
               {paper.kind[locale]}
               <span aria-hidden="true" className="size-1 rounded-full bg-current" />
               <time dateTime={paper.period}>{paper.period}</time>
-              <svg aria-hidden="true" viewBox="0 0 20 20" className="ms-auto size-5 text-ink" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="ms-auto size-5 text-gold" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <path d="M4 16 16 4M5 4h11v11" />
               </svg>
             </div>

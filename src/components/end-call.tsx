@@ -10,15 +10,15 @@ import type { PageContent } from "@/content/types";
  */
 export function EndCall({ text, email }: { text: PageContent["end"]; email: string }) {
   const [answered, setAnswered] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"copy" | "copied" | "manual">("copy");
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setAnswered(true);
-      setCopied(true);
+      setStatus("copied");
     } catch {
-      // No clipboard here. The address beside the button still opens the mail app.
+      setStatus("manual");
     }
   };
 
@@ -39,25 +39,26 @@ export function EndCall({ text, email }: { text: PageContent["end"]; email: stri
         href={`mailto:${email}`}
         dir="ltr"
         onClick={() => setAnswered(true)}
-        className="type-email mt-1 inline-block py-2 text-ink underline decoration-hair decoration-2 underline-offset-[0.25em] transition-colors hover:decoration-gold"
+        className="link type-email mt-1 inline-block select-all py-2"
       >
         {email}
       </a>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-        <a href={links.telegram} onClick={() => setAnswered(true)} className="button button-ink">
+        <a href={links.telegram} onClick={() => setAnswered(true)} className="button button-gold">
           {text.telegram}
         </a>
         <button type="button" onClick={copy} className="link min-h-11" aria-live="polite">
-          {copied ? text.copied : text.copy}
+          {status === "copied" ? text.copied : text.copy}
         </button>
       </div>
+      <p role="status">{status === "manual" && text.manual}</p>
       {text.phone && (
         <p className="mt-9">
           <a
             href={`sms:${text.phone.number}`}
             dir="ltr"
             onClick={() => setAnswered(true)}
-            className="inline-flex min-h-11 items-center text-2xl font-extrabold text-ink"
+            className="inline-flex min-h-11 items-center link text-2xl"
           >
             {text.phone.number}
           </a>

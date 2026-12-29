@@ -1,3 +1,4 @@
+import { syncope } from "@/content/syncope";
 import { consult } from "@/content/consult";
 import { openCourses } from "@/content/course";
 import { films, openCall, scoreReel } from "@/content/films";
@@ -12,16 +13,16 @@ export const plain = (text: string) => text.replace(/\*\*|\[|\]/g, "").replace(/
 const link = (text: string, href?: string) => (href ? `[${text}](${href})` : text);
 const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 
-function entry({ title, at, note, period, href, proof, earlier }: Entry) {
+function entry({ title, at, note, period, href, proof, earlier }: Entry, base: string) {
   const facts = [at, note, period].filter(Boolean).map((fact) => fact!.replace(/\.$/, ""));
   const before = earlier?.map((role) => `\n  - ${role.title}. ${role.period}`).join("") ?? "";
   const record = proof ? `. ${link(proof.label, proof.href)}` : "";
-  return `${link(title, href)}. ${facts.join(". ")}${record}${before}`;
+  return `${link(title, href?.startsWith("#") ? new URL(href, base).href : href)}. ${facts.join(". ")}${record}${before}`;
 }
 
-function group({ heading, lead, entries, more }: EntryGroup) {
+function entryGroup({ heading, lead, entries, more }: EntryGroup, base: string) {
   const title = [heading, lead].filter(Boolean).join(". ").replace(/\.$/, "");
-  return `### ${title}\n\n${list([...entries, ...(more?.entries ?? [])].map(entry))}`;
+  return `### ${title}\n\n${list([...entries, ...(more?.entries ?? [])].map((item) => entry(item, base)))}`;
 }
 
 /** Every role and event with its years, oldest first. */
@@ -47,6 +48,8 @@ const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "As
 /** The whole page as Markdown, in the page's four parts, from the same content as the HTML. */
 export function pageMarkdown(content: PageContent): string {
   const { hero, help, background, life, works, films: shown, music, end, nav, meta, otherLanguage } = content;
+  const group = (item: EntryGroup) => entryGroup(item, new URL(content.path, site.url).href);
+  const project = syncope[content.locale];
   const courses = openCourses();
   const course = courses.find(({ id }) => id === "course");
   const film = courses.find(({ id }) => id === "storytelling");
@@ -83,6 +86,10 @@ export function pageMarkdown(content: PageContent): string {
     ...[content.medicine, content.work, content.teaching].map(group),
 
     `## ${plain(works.heading)}`,
+    `### ${project.name} · ${project.clinic}\n\n${project.introduction}`,
+    ...project.features.map(({ title, body }) => `#### ${title}\n\n${body}`),
+    project.engineering,
+    `${link(project.signIn, syncopeAi.href)}. ${project.access}`,
     [
       `### ${shown.heading}`,
       shown.approach && plain(`${shown.approach} `).trim(),
@@ -184,7 +191,7 @@ ${list(en.help.items.map((item) => `${link(plain(item.title), at(item.id))}: ${i
 
 - ${link("Medicine, software work and teaching, with dates", at("background"))}
 - ${link("Cardiology specialty in the public register of the Medical Council of Iran", medicalRegister)}
-- ${link(syncopeAi.name.en, syncopeAi.href)}: ${en.work.entries.find((item) => item.href === syncopeAi.href)?.note}
+- ${link(syncopeAi.name.en, at("syncopeai"))}: ${syncope.en.introduction}
 - ${link("Books", at("publications"))}
 - ${link("Papers", at("papers"))}
 - ${link("Interviews and conversations", at("conversations"))}

@@ -44,7 +44,7 @@ export function Hero({ content, courses }: Props) {
           <span className="type-heading mt-4 block">{hero.byline}</span>
         </h1>
         <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-9">
-          <a href={`mailto:${site.email}`} className="button button-ink">
+          <a href={`mailto:${site.email}`} className="button button-gold">
             {hero.write}
           </a>
           <a href={links.instagram} className="link inline-flex min-h-11 items-center">
@@ -55,10 +55,10 @@ export function Hero({ content, courses }: Props) {
           <a
             key={id}
             href={`#${id}`}
-            className={`while-${id} flex min-h-11 w-fit items-center gap-2.5 text-ink transition-colors hover:text-gold first-of-type:mt-2 lg:first-of-type:mt-5`}
+            className={`while-${id} course-link flex min-h-11 w-fit items-center gap-2.5 first-of-type:mt-2 lg:first-of-type:mt-5`}
           >
             <span className="size-2 shrink-0 rounded-full bg-gold" />
-            {content[id].notice}
+            <span>{content[id].notice}</span>
           </a>
         ))}
       </div>

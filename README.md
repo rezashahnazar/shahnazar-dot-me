@@ -32,6 +32,7 @@ All text and links live in `src/content`:
 | `course.ts` | Course dates, prices (Persian page only) and registration links |
 | `books.ts` | The five editions and their covers in `src/assets/books`, sourced from the linked Digikala listings |
 | `papers.ts` | Original citations, publication types, research questions and thumbnail captions in both languages |
+| `syncope.ts` | Bilingual SyncopeAI case study, workflow steps and account access |
 | `profile.ts` | Name, email, profiles, the medical register record and SyncopeAI |
 
 Headings use two marks: `**word**` is heavy, `[word]` is heavy and gold. Gold marks one phrase per frame.
@@ -43,6 +44,8 @@ Headings use two marks: `**word**` is heavy, `[word]` is heavy and gold. Gold ma
 **Announce a course.** Update the relevant entry in `course.ts` and its matching text in `en.ts` and `fa.ts`. At each course’s `startsAt` the section, its links and the notice leave the site by themselves: `course-closer.tsx` hides them on the minute, also in an open tab, and the next hourly rebuild removes them. The Markdown pages and `llms.txt` are written for each request.
 
 ## The look
+
+Use the [brand and interface guide](docs/design-system.md) for layout, copy, typography, accessibility and release checks.
 
 It comes from the films: a near-black frame, Bricolage Grotesque in two weights, one gold phrase, the two dots of "Your call.", and lead II at its true proportions (10 mm/mV, 25 mm/s, 75 beats a minute).
 
@@ -70,12 +73,12 @@ Four parts, each with its own ground. **Paper is for reading, night is for what 
 
 | Part | Ground | Holds |
 | --- | --- | --- |
-| Work with me (`#help`) | Paper | A visit, the open course, six ways to invite him |
+| Work with me (`#help`) | Paper | A visit, open courses, six ways to invite him |
 | Background (`#background`) | Night | The career recording and the dated record |
-| Works (`#works`) | Paper | Films, music, books, papers, conversations, one room each |
+| Works (`#works`) | Paper | SyncopeAI, films, music, books, papers, conversations, one room each |
 | Contact (`#contact`) | Night | Email, Telegram, profiles |
 
-A part sets its ground with `data-ground`, and every colour follows from it (`globals.css`). The header takes the ground of the part under it and names that part. Four sizes of type carry the order: part, panel, heading, small.
+A part sets its ground with `data-ground`, and every colour follows from it (`src/app/tokens.css`). The header takes the ground of the part under it and names that part. Four sizes of type carry the order: part, panel, heading, small.
 
 ## Speed
 
@@ -91,7 +94,7 @@ Everything below is generated from `src/content`, so it cannot drift from the pa
 | `/` and `/fa` with `Accept: text/markdown` | The same Markdown at the page's own address (`src/proxy.ts`) |
 | `/llms.txt` | A short index: who he is, what to ask him for, where the evidence is |
 | `/robots.txt`, `/sitemap.xml` | Open to every crawler. The sitemap's dates come from `updated` in `profile.ts`: change them with the content |
-| JSON-LD in each page | Person, services, credentials, films, interviews, books, papers, songs and the open course |
+| JSON-LD in each page | Person, services, credentials, films, interviews, books, papers, songs and open courses |
 | `fill_visit_slip` on `/consult` | A WebMCP tool: the assistant in a visitor's browser fills in the slip, the visitor sends it |
 | `pnpm indexnow` | Tells Bing and the other IndexNow engines about a change. Run it once the change is live |
 

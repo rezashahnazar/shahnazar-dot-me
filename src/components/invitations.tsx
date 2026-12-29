@@ -10,6 +10,7 @@ import { Turn } from "@/drawings/turn";
 import { Vector } from "@/drawings/vector";
 import { Voices } from "@/drawings/voices";
 import { Workshop } from "@/drawings/workshop";
+import { motionEvent, paused } from "@/pulse/preference";
 import { Resting } from "@/pulse/use-pulse";
 import { Rich } from "./rich";
 
@@ -56,8 +57,21 @@ export function Invitations({ items, write }: { items: HelpItem[]; write: string
 
   useEffect(() => {
     if (!touring) return;
-    const next = setTimeout(() => setActive(((active ?? -1) + 1) % items.length), active === undefined ? 0 : TURN_MS);
-    return () => clearTimeout(next);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let next: ReturnType<typeof setTimeout>;
+    const sync = () => {
+      clearTimeout(next);
+      if (reduce.matches || paused()) return;
+      next = setTimeout(() => setActive(((active ?? -1) + 1) % items.length), active === undefined ? 0 : TURN_MS);
+    };
+    sync();
+    window.addEventListener(motionEvent, sync);
+    reduce.addEventListener("change", sync);
+    return () => {
+      clearTimeout(next);
+      window.removeEventListener(motionEvent, sync);
+      reduce.removeEventListener("change", sync);
+    };
   }, [active, items.length, touring]);
 
   return (
@@ -84,6 +98,7 @@ export function Invitations({ items, write }: { items: HelpItem[]; write: string
               <Rich>{item.title}</Rich>
             </h4>
             <p className="type-small mt-2">{item.body}</p>
+            {item.projectLink && <a href="#syncopeai" className="link me-5 mt-1 inline-flex min-h-11 items-center">{item.projectLink}</a>}
             <a
               href={`mailto:${site.email}?subject=${encodeURIComponent(item.subject)}`}
               className="link mt-1 inline-flex min-h-11 items-center"

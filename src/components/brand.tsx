@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
 
+export function SkipLink({ label }: { label: string }) {
+  return (
+    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-30 focus:bg-night focus:p-3 focus:text-gold">
+      {label}
+    </a>
+  );
+}
+
 /**
  * The stamp's mark. Two dots, the second higher, is an open call. The third dot
  * lands level when the call is answered, so it appears only at the end of the page.

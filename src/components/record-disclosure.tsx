@@ -11,7 +11,7 @@ interface Props {
   children: ReactNode;
 }
 
-/** Folds on phones and unfolds when a link leads to it. On a wide screen it is always open. */
+/** Folds on phones and unfolds when a link leads to it. On a wide screen it is open by default. */
 export function RecordDisclosure({ id, open, subject, heading, children }: Props) {
   const ref = useRef<HTMLDetailsElement>(null);
 
@@ -32,12 +32,12 @@ export function RecordDisclosure({ id, open, subject, heading, children }: Props
 
   return (
     <details ref={ref} id={id} open={open} className="record strand group/record" style={{ color: ink[subject] }}>
-      <summary className="flex min-h-[4.5rem] cursor-pointer items-center justify-between gap-4 text-ink lg:cursor-default">
+      <summary className="flex min-h-[4.5rem] cursor-pointer items-center justify-between gap-4 text-ink">
         {heading}
         <svg
           viewBox="0 0 20 20"
           aria-hidden="true"
-          className="size-5 shrink-0 lg:hidden"
+          className="size-5 shrink-0 text-gold"
           stroke="currentColor"
           strokeWidth="2.25"
           strokeLinecap="round"

@@ -1,5 +1,7 @@
 "use client";
 
+import { motionEvent, paused } from "@/pulse/preference";
+
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
@@ -36,12 +38,14 @@ export function HeroStage({ children }: { children: ReactNode }) {
       stage.style.removeProperty("--look-y");
     };
     const sync = () => {
-      if (motion.matches) window.addEventListener("pointermove", look, { passive: true });
+      if (motion.matches && !paused()) window.addEventListener("pointermove", look, { passive: true });
       else reset();
     };
     sync();
+    window.addEventListener(motionEvent, sync);
     motion.addEventListener("change", sync);
     return () => {
+      window.removeEventListener(motionEvent, sync);
       motion.removeEventListener("change", sync);
       reset();
     };

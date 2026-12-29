@@ -2,7 +2,8 @@ import { consult } from "@/content/consult";
 import { openCourses } from "@/content/course";
 import type { PageContent } from "@/content/types";
 import { Turn } from "@/drawings/turn";
-import { Dots, Pair } from "../brand";
+import { MotionControl } from "../motion-control";
+import { Dots, Pair, SkipLink } from "../brand";
 import { CourseCloser } from "../course-closer";
 import { LanguageLink } from "../language-link";
 import { Rich } from "../rich";
@@ -19,12 +20,16 @@ export function ConsultPage({ content }: { content: PageContent }) {
     <>
       {courses.length > 0 && <CourseCloser />}
       <ConsultJsonLd locale={locale} />
+      <SkipLink label={content.skipLink} />
       <header className="page flex h-16 items-center justify-between">
         <a href={path} className="flex min-h-11 items-center gap-2.5 text-ink">
-          <Dots state="open" className="h-4" />
-          <Pair name={content.hero.name} />
+          <Dots state="open" className="h-4 shrink-0 text-gold" />
+          <Pair className="max-[360px]:sr-only" name={content.hero.name} />
         </a>
-        <LanguageLink {...otherLanguage} href={consult[otherLanguage.locale].path} />
+        <div className="flex items-center gap-1 lg:gap-5">
+          <MotionControl locale={locale} />
+          <LanguageLink {...otherLanguage} href={consult[otherLanguage.locale].path} />
+        </div>
       </header>
 
       <main id="main" className="overflow-x-clip">
@@ -40,7 +45,7 @@ export function ConsultPage({ content }: { content: PageContent }) {
               <Rich>{text.heading}</Rich>
             </h1>
             <p className="type-lead mt-5 max-w-[32rem]">{text.lead}</p>
-            <a href="#intake" className="button button-ink mt-7 lg:hidden">
+            <a href="#intake" className="button button-gold mt-7">
               {text.begin}
             </a>
           </div>
@@ -54,7 +59,7 @@ export function ConsultPage({ content }: { content: PageContent }) {
           <Intake content={text} doctor={content.hero} />
         </section>
 
-        <section className="page pt-24 lg:pt-36">
+        <section className="page pt-[var(--section)]">
           <h2 className="type-title">
             <Rich>{text.ways.heading}</Rich>
           </h2>
@@ -74,7 +79,7 @@ export function ConsultPage({ content }: { content: PageContent }) {
           </ul>
         </section>
 
-        <section className="page pt-24 lg:pt-36">
+        <section className="page pt-[var(--section)]">
           <h2 className="type-title">
             <Rich>{text.steps.heading}</Rich>
           </h2>
@@ -90,7 +95,7 @@ export function ConsultPage({ content }: { content: PageContent }) {
           </ol>
         </section>
 
-        <section className="page pt-24 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:pt-36">
+        <section className="page pt-[var(--section)] lg:grid lg:grid-cols-2 lg:gap-x-16">
           <h2 className="type-title">
             <Rich>{text.about.heading}</Rich>
           </h2>
@@ -121,7 +126,7 @@ export function ConsultPage({ content }: { content: PageContent }) {
       <footer className="page pb-14 pt-28 text-center lg:pb-20 lg:pt-40">
         <p lang="en" dir="ltr" className="flex flex-col items-center gap-5 text-ink">
           <Dots state="open" className="h-7" />
-          <a href="#intake" className="type-title font-extrabold">
+          <a href="#intake" className="link type-title">
             Your call.
           </a>
         </p>

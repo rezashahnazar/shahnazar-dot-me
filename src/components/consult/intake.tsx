@@ -88,6 +88,7 @@ export function Intake({ content, doctor }: Props) {
     }
   };
   const write = (key: keyof Told) => ({
+    name: key,
     dir: "auto",
     value: told[key],
     onChange: (event: { target: { value: string } }) => {
@@ -168,8 +169,8 @@ export function Intake({ content, doctor }: Props) {
           </label>
           <label className="field">
             <span>{slip.goal}</span>
-            <textarea ref={goal} rows={2} maxLength={700} required aria-invalid={state === "missing"} {...write("goal")} />
-            {state === "missing" && <b role="alert" className="slip-missing">{slip.missing}</b>}
+            <textarea ref={goal} rows={2} maxLength={700} required aria-describedby={state === "missing" ? "goal-error" : undefined} aria-invalid={state === "missing"} {...write("goal")} />
+            {state === "missing" && <b id="goal-error" role="alert" className="slip-missing">{slip.missing}</b>}
           </label>
           <label className="field">
             <span>{slip.tried}</span>
@@ -181,7 +182,7 @@ export function Intake({ content, doctor }: Props) {
           </label>
         </div>
         <p className="mt-4 text-sm">{slip.care}</p>
-        <a href={telegram} target="_blank" rel="noopener" onClick={send} className="button button-gold mt-5 h-14 w-full text-lg">
+        <a href={telegram} target="_blank" rel="noopener" onClick={send} className="button button-gold mt-5 min-h-14 w-full text-lg">
           {slip.telegram}
         </a>
         <div className="mt-2 flex items-center justify-between gap-4">

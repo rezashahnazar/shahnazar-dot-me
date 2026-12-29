@@ -1,5 +1,7 @@
 "use client";
 
+import { motionEvent, paused } from "@/pulse/preference";
+
 import { useEffect, type RefObject } from "react";
 
 interface Props {
@@ -35,6 +37,7 @@ export function Clip({ name, loop = true, className, videoRef, onEnded }: Props)
 
 /** Whether this visitor wants footage at all. */
 export const allowed = () =>
+  !paused() &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
   !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 
@@ -62,9 +65,11 @@ export function useAmbient(ref: RefObject<HTMLVideoElement | null>, share = 0.35
       { threshold: share },
     );
     observer.observe(video);
+    window.addEventListener(motionEvent, sync);
     motion.addEventListener("change", sync);
     return () => {
       observer.disconnect();
+      window.removeEventListener(motionEvent, sync);
       motion.removeEventListener("change", sync);
       video.pause();
     };

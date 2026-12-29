@@ -51,6 +51,7 @@ export interface HelpItem {
   id: Service;
   title: string;
   body: string;
+  projectLink?: string;
   /** Subject line of the email it opens. */
   subject: string;
 }
@@ -167,6 +168,7 @@ export interface PageContent {
   end: {
     email: string;
     copy: string;
+    manual: string;
     copied: string;
     telegram: string;
     /** Persian page only. The number opens a message, because he asks for one before a call. */
