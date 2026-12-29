@@ -21,7 +21,6 @@ export const en: PageContent = {
     title: "Reza [Shahnazar, MD]",
     write: "Email me",
     follow: "Instagram",
-    courseNotice: "New live course on AI agents, in Persian",
   },
   roles: {
     label: "What I do",
@@ -34,7 +33,7 @@ export const en: PageContent = {
   },
   help: {
     heading: "Work **with me**",
-    doors: { visit: "Bring me a problem", course: "Join a class", invite: "Invite me" },
+    doors: { storytelling: "Scientific animation", visit: "Bring me a problem", course: "AI research", invite: "Invite me" },
     visit: {
       id: "private-sessions",
       title: "A visit **for your work**",
@@ -98,7 +97,24 @@ export const en: PageContent = {
       "Medical films where you make the call. I call this approach **Story-Designed Scientific Explanation:** a human story, accurate science, and ideas in the order that makes the mechanism clear.",
     disclaimer: "The films are for teaching. They are not advice for an individual patient.",
   },
+  storytelling: {
+    notice: "Animated Scientific Storytelling · Register now",
+    status: "7 and 8 January 2027 · Live online in Persian",
+    title: "Animated [Scientific Storytelling]",
+    body: "What makes someone stay for the next frame? Bring a scientific idea or a research finding. We’ll use AI agents to turn it into a short animation, from the first question to the moment the answer comes into view.",
+    register: "Register on Skyroom",
+    more: "What we’ll make and how",
+    topics: [
+      "Find the story in a mechanism or a dataset and write an opening that makes people curious.",
+      "Storyboard each scene and decide what the viewer should notice first.",
+      "Direct AI agents to animate the sequence, then check the science frame by frame.",
+      "Use an original score, sound effects and silence to guide attention.",
+      "Review the animation together and revise the moments where viewers lose the thread.",
+    ],
+    audience: "Starts Thursday, 7 January at 15:00 and ends Friday, 8 January at 17:00, Tehran time. Work on a topic from your own field. No previous course, coding, design, animation or music experience is required.",
+  },
   course: {
+    notice: "Multi-Agent Researcher · Register now",
     status: "Registration open for a live online course, in Persian",
     title: "[Self-Improving] Multi-Agent Researcher",
     body: "Build a team of AI agents that divides a real question, searches, checks each other’s sources, and writes a report in which every claim leads to its source. Then teach it to learn from its mistakes.",

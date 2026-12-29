@@ -1,5 +1,5 @@
 import { consult } from "@/content/consult";
-import { course, courseIsOpen } from "@/content/course";
+import { openCourses } from "@/content/course";
 import { films, openCall, scoreReel } from "@/content/films";
 import { links, medicalRegister, profiles, site, syncopeAi } from "@/content/profile";
 import { digits, moments, roles, yearOf } from "@/content/life";
@@ -42,21 +42,22 @@ function timeline(content: PageContent) {
   return list(rows.sort((a, b) => a.from - b.from).map((row) => row.text));
 }
 
-const firstSession = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Asia/Tehran" }).format(
-  new Date(course.startsAt),
-);
+const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Asia/Tehran" });
 
 /** The whole page as Markdown, in the page's four parts, from the same content as the HTML. */
 export function pageMarkdown(content: PageContent): string {
   const { hero, help, background, life, works, films: shown, music, end, nav, meta, otherLanguage } = content;
-  const c = content.course;
+  const courses = openCourses();
+  const course = courses.find(({ id }) => id === "course");
+  const film = courses.find(({ id }) => id === "storytelling");
+  const { course: c, storytelling } = content;
 
   const sections = [
     `# ${hero.name}\n\n${hero.byline}\n\n> ${meta.description}`,
 
     `## ${plain(help.heading)}`,
     `### ${plain(help.visit.title)}\n\n${help.visit.body}\n\n${link(help.visit.page.label, `${site.url}${help.visit.page.href}`)}`,
-    courseIsOpen() &&
+    course &&
       [
         `### ${plain(c.title)}\n\n${c.status}\n\n${c.body}`,
         [link(c.register, course.href), c.price?.join(" ")].filter(Boolean).join(". "),
@@ -65,6 +66,13 @@ export function pageMarkdown(content: PageContent): string {
         ),
         `#### ${c.included.heading}\n\n${list(c.included.items.map(([, text]) => text))}`,
         `#### ${c.needed.heading}\n\n${list(c.needed.items.map(([, text]) => text))}`,
+      ].join("\n\n"),
+    film &&
+      [
+        `### ${plain(storytelling.title)}\n\n${storytelling.status}\n\n${storytelling.body}`,
+        [link(storytelling.register, film.href), storytelling.price?.join(" ")].filter(Boolean).join(". "),
+        `#### ${storytelling.more}\n\n${list(storytelling.topics)}`,
+        storytelling.audience,
       ].join("\n\n"),
     `### ${plain(help.invite.heading)}\n\n${help.invite.note} ${help.write}: ${site.email}\n\n${list(
       help.items.map((item) => `**${plain(item.title)}.** ${item.body}`),
@@ -176,7 +184,7 @@ ${list(en.help.items.map((item) => `${link(plain(item.title), at(item.id))}: ${i
 - ${link("Interviews and conversations", at("conversations"))}
 - ${link("Songs he composed and produced", at("music"))}
 - ${link("Medical films", at("films"))}
-${courseIsOpen() ? `- ${link(`Course open for registration: ${course.title}`, at("course"))}, first session ${firstSession}\n` : ""}
+${openCourses().map((course) => `- ${link(`Course open for registration: ${course.title}`, at(course.id))}, starts ${date.format(new Date(course.startsAt))}\n`).join("")}
 ## Profiles
 
 ${list(profiles.map((profile) => link(profile.label, profile.href)))}

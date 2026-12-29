@@ -16,7 +16,7 @@ export const site = {
  * never with a deployment: a date that is always today tells them nothing. Google asks for
  * the time and the time zone too.
  */
-export const updated = { home: "2026-12-26T20:28:00+03:30", consult: "2026-12-29T15:04:56+03:30" } as const;
+export const updated = { home: "2026-12-29T15:12:00+03:30", consult: "2026-12-29T15:12:00+03:30" } as const;
 
 export const links = {
   telegram: "https://t.me/rezashahnazar",

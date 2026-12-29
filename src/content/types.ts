@@ -83,14 +83,13 @@ export interface PageContent {
     title: string;
     write: string;
     follow: string;
-    courseNotice: string;
   };
   roles: { label: string; items: Role[] };
   /** Part one: what a visitor can ask him for, the nearest first. */
   help: {
     heading: string;
-    /** The three doors of this part, as links. */
-    doors: { visit: string; course: string; invite: string };
+    /** The doors of this part, as links. */
+    doors: { visit: string; storytelling: string; course: string; invite: string };
     /** A visit for your work has a page and a panel of its own. */
     visit: HelpItem & { page: { href: string; label: string } };
     invite: { heading: string; note: string };
@@ -110,7 +109,19 @@ export interface PageContent {
     approach?: string;
     disclaimer: string;
   };
+  storytelling: {
+    notice: string;
+    status: string;
+    title: string;
+    body: string;
+    price?: [amount: string, currency: string];
+    register: string;
+    more: string;
+    topics: string[];
+    audience: string;
+  };
   course: {
+    notice: string;
     status: string;
     title: string;
     body: string;

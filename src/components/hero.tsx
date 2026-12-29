@@ -1,6 +1,7 @@
 import Image from "next/image";
 import set from "@/assets/hero-set.webp";
 import portrait from "@/assets/portrait.webp";
+import type { Course } from "@/content/course";
 import { links, site } from "@/content/profile";
 import type { PageContent } from "@/content/types";
 import { EcgHalo } from "./ecg-halo";
@@ -9,11 +10,11 @@ import { Rich } from "./rich";
 
 interface Props {
   content: PageContent;
-  showCourse: boolean;
+  courses: Course[];
 }
 
 /** The opening frame, built like the films' covers: a set, a trace, him, then the words. */
-export function Hero({ content, showCourse }: Props) {
+export function Hero({ content, courses }: Props) {
   const { hero } = content;
 
   return (
@@ -50,15 +51,16 @@ export function Hero({ content, showCourse }: Props) {
             {hero.follow}
           </a>
         </div>
-        {showCourse && (
+        {courses.map(({ id }) => (
           <a
-            href="#course"
-            className="while-open mt-2 inline-flex min-h-11 items-center gap-2.5 text-ink transition-colors hover:text-gold lg:mt-5"
+            key={id}
+            href={`#${id}`}
+            className={`while-${id} flex min-h-11 w-fit items-center gap-2.5 text-ink transition-colors hover:text-gold first-of-type:mt-2 lg:first-of-type:mt-5`}
           >
-            <span className="size-2 rounded-full bg-gold" />
-            {hero.courseNotice}
+            <span className="size-2 shrink-0 rounded-full bg-gold" />
+            {content[id].notice}
           </a>
-        )}
+        ))}
       </div>
     </section>
   );

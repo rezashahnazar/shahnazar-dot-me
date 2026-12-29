@@ -1,5 +1,5 @@
 import { consult } from "@/content/consult";
-import { courseIsOpen } from "@/content/course";
+import { openCourses } from "@/content/course";
 import type { PageContent } from "@/content/types";
 import { Turn } from "@/drawings/turn";
 import { Dots, Pair } from "../brand";
@@ -13,11 +13,11 @@ import { Intake } from "./intake";
 export function ConsultPage({ content }: { content: PageContent }) {
   const { locale, path, otherLanguage } = content;
   const text = consult[locale];
-  const showCourse = courseIsOpen();
+  const courses = openCourses();
 
   return (
     <>
-      {showCourse && <CourseCloser />}
+      {courses.length > 0 && <CourseCloser />}
       <ConsultJsonLd locale={locale} />
       <header className="page flex h-16 items-center justify-between">
         <a href={path} className="flex min-h-11 items-center gap-2.5 text-ink">
@@ -99,8 +99,15 @@ export function ConsultPage({ content }: { content: PageContent }) {
             <a href={path} className="link mt-4 inline-flex min-h-11 items-center">
               {text.about.link}
             </a>
-            {showCourse && (
-              <p className="while-open mt-8 max-w-[34rem] border-t border-hair pt-7">
+            {courses.some(({ id }) => id === "storytelling") && (
+              <p className="while-storytelling mt-8 max-w-[34rem] border-t border-hair pt-7">
+                <a href={`${path}#storytelling`} className="link">
+                  {content.storytelling.notice}
+                </a>
+              </p>
+            )}
+            {courses.some(({ id }) => id === "course") && (
+              <p className="while-course mt-8 max-w-[34rem] border-t border-hair pt-7">
                 {text.course.text}{" "}
                 <a href={`${path}#course`} className="link">
                   {text.course.link}

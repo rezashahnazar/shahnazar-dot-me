@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { course } from "@/content/course";
+import type { Course } from "@/content/course";
 import type { PageContent, Signed } from "@/content/types";
+import { Filmstrip } from "@/drawings/filmstrip";
 import { Icon } from "@/drawings/icons";
 import { CourseLoop, SessionLoop } from "@/drawings/loops";
 import { Turn } from "@/drawings/turn";
@@ -61,52 +62,75 @@ function SignedList({ heading, items }: { heading: string; items: Signed[] }) {
   );
 }
 
-/** Everything about the two sessions, for those who want to know before they register. */
-function CourseDetails({ text }: { text: PageContent["course"] }) {
+function Registration({ course, content }: { course: Course; content: PageContent }) {
+  const { register, price } = content[course.id];
   return (
-    <details className="while-open group/more mt-5 border-b border-hair">
+    <>
+      <a href={course.href} className="button button-ink h-14 px-6 text-lg" aria-describedby={`${course.id}-title`}>
+        {register}
+      </a>
+      {price && (
+        <span className="text-lg text-ink">
+          <b>{price[0]}</b> {price[1]}
+        </span>
+      )}
+    </>
+  );
+}
+
+function Syllabus({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <details className={`group/more mt-5 border-b border-hair ${className}`}>
       <summary className="flex min-h-[4rem] cursor-pointer items-center justify-between gap-4 text-ink">
         <h4 className="text-lg">
-          <b>{text.more}</b>
+          <b>{label}</b>
         </h4>
         <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5 shrink-0" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
           <path d="M3 10h14" />
           <path d="M10 3v14" className="group-open/more:hidden" />
         </svg>
       </summary>
-      <div className="grid gap-x-16 gap-y-12 pb-12 pt-4 lg:grid-cols-2">
-        {text.sessions.map((session, index) => (
-          <div key={session.title}>
-            <div className="flex items-start justify-between gap-6">
-              <p className="flex items-baseline gap-3">
-                <b className="text-5xl leading-none tracking-tight rtl:tracking-normal">{session.date[0]}</b>
-                <span className="text-lg text-quiet">{session.date[1]}</span>
-              </p>
-              <span className="size-16">
-                <SessionLoop session={index === 0 ? 1 : 2} />
-              </span>
-            </div>
-            <p className="mt-4">
-              <Pair name={session.when[0]} value={session.when[1]} />
-            </p>
-            <h5 className="mt-1 text-xl font-extrabold text-ink">{session.title}</h5>
-            <ul className="points mt-3 space-y-1.5">
-              {session.topics.map((topic) => (
-                <li key={topic}>{topic}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <SignedList {...text.included} />
-        <SignedList {...text.needed} />
-      </div>
+      <div className="grid gap-x-16 gap-y-8 pb-12 pt-4 lg:grid-cols-2">{children}</div>
     </details>
   );
 }
 
-/** Part one. Two doors to walk through now, then six reasons to write. */
-export function WorkWithMe({ content, showCourse }: { content: PageContent; showCourse: boolean }) {
-  const { help, course: text, nav } = content;
+function CourseDetails({ text }: { text: PageContent["course"] }) {
+  return (
+    <Syllabus label={text.more} className="while-course">
+      {text.sessions.map((session, index) => (
+        <div key={session.title}>
+          <div className="flex items-start justify-between gap-6">
+            <p className="flex items-baseline gap-3">
+              <b className="text-5xl leading-none tracking-tight rtl:tracking-normal">{session.date[0]}</b>
+              <span className="text-lg text-quiet">{session.date[1]}</span>
+            </p>
+            <span className="size-16">
+              <SessionLoop session={index === 0 ? 1 : 2} />
+            </span>
+          </div>
+          <p className="mt-4">
+            <Pair name={session.when[0]} value={session.when[1]} />
+          </p>
+          <h5 className="mt-1 text-xl font-extrabold text-ink">{session.title}</h5>
+          <ul className="points mt-3 space-y-1.5">
+            {session.topics.map((topic) => (
+              <li key={topic}>{topic}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <SignedList {...text.included} />
+      <SignedList {...text.needed} />
+    </Syllabus>
+  );
+}
+
+/** Part one. Consulting and open courses, then six reasons to write. */
+export function WorkWithMe({ content, courses }: { content: PageContent; courses: Course[] }) {
+  const { help, course: text, storytelling, nav } = content;
+  const course = courses.find(({ id }) => id === "course");
+  const film = courses.find(({ id }) => id === "storytelling");
   const { visit, doors, invite } = help;
 
   return (
@@ -119,7 +143,8 @@ export function WorkWithMe({ content, showCourse }: { content: PageContent; show
         <Index
           items={[
             { href: `#${visit.id}`, label: doors.visit },
-            ...(showCourse ? [{ href: "#course", label: doors.course, className: "while-open" }] : []),
+            ...(course ? [{ href: "#course", label: doors.course, className: "while-course" }] : []),
+            ...(film ? [{ href: "#storytelling", label: doors.storytelling, className: "while-storytelling" }] : []),
             { href: "#invite", label: doors.invite },
           ]}
         />
@@ -143,10 +168,10 @@ export function WorkWithMe({ content, showCourse }: { content: PageContent; show
             </a>
           }
         />
-        {showCourse && (
+        {course && (
           <Panel
             id="course"
-            className="while-open lg:flex-[5]"
+            className="while-course lg:flex-[5]"
             light="light-loop"
             drawing={
               <div className="w-full max-w-[22rem]">
@@ -157,22 +182,38 @@ export function WorkWithMe({ content, showCourse }: { content: PageContent; show
             title={<Rich>{text.title}</Rich>}
             titleProps={{ lang: "en", dir: "ltr" }}
             body={text.body}
-            action={
-              <>
-                <a href={course.href} className="button button-ink h-14 px-8 text-lg">
-                  {text.register}
-                </a>
-                {text.price && (
-                  <span className="text-lg">
-                    <Pair name={text.price[0]} value={text.price[1]} />
-                  </span>
-                )}
-              </>
-            }
+            action={<Registration course={course} content={content} />}
           />
         )}
       </div>
-      {showCourse && <CourseDetails text={text} />}
+      {course && <CourseDetails text={text} />}
+
+      {film && (
+        <div className="while-storytelling mt-10">
+          <Panel
+            id={film.id}
+            className="lg:flex-row lg:items-center lg:[&>div:last-child]:w-1/2"
+            light="light-loop"
+            drawing={
+              <div className="aspect-[4/3] w-full max-w-[27rem] lg:mb-10">
+                <Filmstrip />
+              </div>
+            }
+            now={storytelling.status}
+            title={<Rich>{storytelling.title}</Rich>}
+            body={storytelling.body}
+            action={<Registration course={film} content={content} />}
+          />
+          <Syllabus label={storytelling.more}>
+            <ul className="points space-y-2">
+              {storytelling.topics.map((topic) => (
+                <li key={topic}>{topic}</li>
+              ))}
+            </ul>
+            <p>{storytelling.audience}</p>
+          </Syllabus>
+        </div>
+      )}
 
       <section id="invite" aria-labelledby="invite-title" className="scroll-mt-4 pt-16 lg:pt-28">
         <h3 id="invite-title" className="type-panel">

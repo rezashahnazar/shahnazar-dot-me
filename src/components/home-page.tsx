@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { courseIsOpen } from "@/content/course";
+import { openCourses } from "@/content/course";
 import type { PageContent } from "@/content/types";
 import { Background } from "./background";
 import { CourseCloser } from "./course-closer";
@@ -30,11 +30,11 @@ const Later = ({ phone, wide, children }: { phone: number; wide: number; childre
  * for, where he comes from, what he has made, and how to reach him.
  */
 export function HomePage({ content }: { content: PageContent }) {
-  const showCourse = courseIsOpen();
+  const courses = openCourses();
 
   return (
     <>
-      {showCourse && <CourseCloser />}
+      {courses.length > 0 && <CourseCloser />}
       <JsonLd content={content} />
       <Jumps />
       <a
@@ -45,10 +45,10 @@ export function HomePage({ content }: { content: PageContent }) {
       </a>
       <SiteHeader content={content} />
       <main id="main">
-        <Hero content={content} showCourse={showCourse} />
+        <Hero content={content} courses={courses} />
         <RoleWall label={content.roles.label} roles={content.roles.items} />
-        <Later phone={3400} wide={2500}>
-          <WorkWithMe content={content} showCourse={showCourse} />
+        <Later phone={courses.length === 2 ? 4200 : 3400} wide={courses.length === 2 ? 3050 : 2500}>
+          <WorkWithMe content={content} courses={courses} />
         </Later>
         <Later phone={1430} wide={2300}>
           <Background content={content} />

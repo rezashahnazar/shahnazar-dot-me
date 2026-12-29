@@ -29,7 +29,7 @@ All text and links live in `src/content`:
 | `songs.ts` | His songs, their credits and links |
 | `score.ts` | The notes of thirteen seconds of a film score, copied from the score itself |
 | `consult.ts` | A visit for your work (`/consult`): what brings a person in, the visit that fits, and the slip a visitor sends |
-| `course.ts` | The course now open: dates, end of registration, price (Persian page only) and link |
+| `course.ts` | Course dates, prices (Persian page only) and registration links |
 | `papers.ts` | Papers, shared by both languages |
 | `profile.ts` | Name, email, profiles, the medical register record and SyncopeAI |
 
@@ -39,7 +39,7 @@ Headings use two marks: `**word**` is heavy, `[word]` is heavy and gold. Gold ma
 
 **Add a role.** Add it to `roles` in `life.ts` with its first and last month. Leave `to` out while it goes on. Then add it to the record in `en.ts` and `fa.ts`.
 
-**Announce a course.** Update `course.ts` and the `course` text in `en.ts` and `fa.ts`. At `registrationEndsAt` the section, its links and the notice leave the site by themselves: `course-closer.tsx` hides them on the minute, also in an open tab, and the next hourly rebuild removes them. The Markdown pages and `llms.txt` are written for each request.
+**Announce a course.** Update the relevant entry in `course.ts` and its matching text in `en.ts` and `fa.ts`. At each course’s `startsAt` the section, its links and the notice leave the site by themselves: `course-closer.tsx` hides them on the minute, also in an open tab, and the next hourly rebuild removes them. The Markdown pages and `llms.txt` are written for each request.
 
 ## The look
 

@@ -1,5 +1,5 @@
 import portrait from "@/assets/portrait.webp";
-import { course, courseIsOpen } from "@/content/course";
+import { openCourses } from "@/content/course";
 import { films, openCall } from "@/content/films";
 import { links, medicalRegister, profiles, site, syncopeAi, updated } from "@/content/profile";
 import { songs } from "@/content/songs";
@@ -176,7 +176,7 @@ export function JsonLd({ content }: { content: PageContent }) {
     })),
   ];
 
-  if (courseIsOpen()) {
+  for (const course of openCourses()) {
     graph.push({
       "@type": "EducationEvent",
       name: course.title,
@@ -191,9 +191,9 @@ export function JsonLd({ content }: { content: PageContent }) {
       offers: {
         "@type": "Offer",
         url: course.href,
-        ...(content.course.price && { price: course.priceRial, priceCurrency: "IRR" }),
+        ...(content[course.id].price && { price: course.priceRial, priceCurrency: "IRR" }),
         availability: "https://schema.org/InStock",
-        validThrough: course.registrationEndsAt,
+        validThrough: course.startsAt,
       },
     });
   }

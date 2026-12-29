@@ -624,7 +624,8 @@
   }
 
   /* Registration has ended; see course-closer.tsx. */
-  [data-course="closed"] .while-open {
+  [data-course="closed"] .while-course,
+  [data-storytelling="closed"] .while-storytelling {
     display: none !important;
   }
 
