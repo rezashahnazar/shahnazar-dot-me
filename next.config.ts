@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: { root: process.cwd() },
   poweredByHeader: false,
   // These pages answer in HTML or Markdown, so caches must keep the two apart.
   headers: async () => [

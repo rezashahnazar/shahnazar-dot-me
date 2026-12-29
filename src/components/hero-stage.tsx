@@ -12,7 +12,8 @@ export function HeroStage({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stage = ref.current;
-    if (!stage || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (!stage) return;
+    const motion = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
 
     let [x, y, toX, toY, frame] = [0, 0, 0, 0, 0];
     const glide = () => {
@@ -27,10 +28,22 @@ export function HeroStage({ children }: { children: ReactNode }) {
       toY = event.clientY / window.innerHeight - 0.5;
       frame ||= requestAnimationFrame(glide);
     };
-    window.addEventListener("pointermove", look, { passive: true });
-    return () => {
+    const reset = () => {
       window.removeEventListener("pointermove", look);
       cancelAnimationFrame(frame);
+      x = y = toX = toY = frame = 0;
+      stage.style.removeProperty("--look-x");
+      stage.style.removeProperty("--look-y");
+    };
+    const sync = () => {
+      if (motion.matches) window.addEventListener("pointermove", look, { passive: true });
+      else reset();
+    };
+    sync();
+    motion.addEventListener("change", sync);
+    return () => {
+      motion.removeEventListener("change", sync);
+      reset();
     };
   }, []);
 

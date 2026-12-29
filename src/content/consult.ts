@@ -35,6 +35,7 @@ export interface ConsultContent {
     email: string;
     copy: string;
     copied: string;
+    manual: string;
     /** Under the buttons, before and after one of them is used. */
     free: string;
     sent: string;
@@ -126,6 +127,7 @@ export const consult: Record<Locale, ConsultContent> = {
       email: "By email",
       copy: "Copy",
       copied: "Copied",
+      manual: "Automatic copy failed. Select and copy your message below.",
       free: "We arrange the time, the price and the payment there, in messages.",
       sent: "Your request is ready there. Press send, and it reaches me.",
     },
@@ -253,6 +255,7 @@ export const consult: Record<Locale, ConsultContent> = {
       email: "با ایمیل",
       copy: "کپی",
       copied: "کپی شد",
+      manual: "کپی خودکار انجام نشد. متن زیر را انتخاب و کپی کنید.",
       free: "زمان، هزینه و پرداخت را همان‌جا در پیام هماهنگ می‌کنیم.",
       sent: "درخواستتان آنجا آماده است. دکمهٔ ارسال را بزنید تا به من برسد.",
     },

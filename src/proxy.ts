@@ -17,6 +17,7 @@ const PERSIAN: Record<string, string> = { "/": "/fa", "/consult": "/fa/consult" 
  */
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname as keyof typeof MARKDOWN;
+  const destination = request.nextUrl.clone();
   const wanted = representation(request.headers.get("accept"));
 
   if (wanted === "none") {
@@ -26,13 +27,22 @@ export function proxy(request: NextRequest) {
     });
   }
 
+  // An explicit switch must work on the first request, even without cookies or scripts.
+  const language = PERSIAN[path] ? "en" : "fa";
+  const switching = destination.searchParams.get("lang") === language;
   let response: NextResponse;
   if (wanted === "markdown") {
-    response = NextResponse.rewrite(new URL(MARKDOWN[path], request.url));
-  } else if (PERSIAN[path] && prefersPersian(request)) {
-    response = NextResponse.redirect(new URL(PERSIAN[path], request.url));
+    destination.pathname = MARKDOWN[path];
+    response = NextResponse.rewrite(destination);
+  } else if (!switching && PERSIAN[path] && prefersPersian(request)) {
+    destination.pathname = PERSIAN[path];
+    response = NextResponse.redirect(destination);
   } else {
     response = NextResponse.next();
+    if (switching) {
+      response.cookies.set("lang", language, { path: "/", maxAge: 31536000, sameSite: "lax" });
+      response.headers.set("cache-control", "private, no-store");
+    }
     response.headers.set(
       "link",
       `<${MARKDOWN[path]}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/markdown"`,
@@ -45,7 +55,9 @@ export function proxy(request: NextRequest) {
 function prefersPersian(request: NextRequest) {
   const chosen = request.cookies.get("lang")?.value;
   const preferred = request.headers.get("accept-language")?.trim().toLowerCase() ?? "";
-  return chosen ? chosen === "fa" : /^fa\b/.test(preferred);
+  if (chosen === "fa" || chosen === "en") return chosen === "fa";
+  const first = preferred.split(",")[0];
+  return /^fa(?:-|;|$)/.test(first) && !/;\s*q=0(?:\.0*)?\s*$/.test(first);
 }
 
 export const config = { matcher: ["/", "/fa", "/consult", "/fa/consult"] };

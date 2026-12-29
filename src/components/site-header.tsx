@@ -65,7 +65,7 @@ export function SiteHeader({ content }: { content: PageContent }) {
         <div className="flex items-center gap-4 lg:gap-8">
           <SiteNav items={items} here={part && `#${part.id}`} />
           <LanguageLink {...otherLanguage} />
-          <SiteMenu label={nav.label} items={items} />
+          <SiteMenu label={nav.label} closeLabel={nav.close} items={items} />
         </div>
       </div>
     </header>

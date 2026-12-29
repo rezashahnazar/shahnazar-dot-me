@@ -13,8 +13,15 @@ export function SiteNav({ items, here }: { items: NavItem[]; here?: string }) {
   const [left, setLeft] = useState(0);
 
   useEffect(() => {
-    const link = list.current?.querySelector<HTMLElement>(`a[href="${here}"]`);
-    if (link) setLeft(link.offsetLeft + link.offsetWidth / 2);
+    const menu = list.current;
+    if (!menu || !here) return;
+    const link = menu.querySelector<HTMLElement>(`a[href="${here}"]`);
+    if (!link) return;
+    const measure = () => setLeft(link.offsetLeft + link.offsetWidth / 2);
+    const observer = new ResizeObserver(measure);
+    observer.observe(menu);
+    observer.observe(link);
+    return () => observer.disconnect();
   }, [here]);
 
   return (

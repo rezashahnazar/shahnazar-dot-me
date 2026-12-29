@@ -43,15 +43,30 @@ export function play(video: HTMLVideoElement | null) {
 }
 
 /** Plays while enough of the picture is on screen. */
-export function useAmbient(ref: RefObject<HTMLVideoElement | null>, share = 0.35) {
+export function useAmbient(ref: RefObject<HTMLVideoElement | null>, share = 0.35, enabled = true) {
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    if (!enabled) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const sync = () => {
+      if (visible && allowed()) play(video);
+      else video.pause();
+    };
     const observer = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? play(video) : video.pause()),
+      ([entry]) => {
+        visible = entry.intersectionRatio >= share;
+        sync();
+      },
       { threshold: share },
     );
     observer.observe(video);
-    return () => observer.disconnect();
-  }, [ref, share]);
+    motion.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      video.pause();
+    };
+  }, [ref, share, enabled]);
 }

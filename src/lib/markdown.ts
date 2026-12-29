@@ -159,6 +159,7 @@ Email: ${site.email}. Telegram: ${links.telegram}. ${en.help.boundary}
 - [English page in Markdown](${site.url}/index.md): everything on the site
 - [Persian page in Markdown](${site.url}/fa.md): همهٔ سایت به فارسی
 - [Consulting on AI, in Markdown](${site.url}/consult.md): one visit, ongoing sessions or one-to-one teaching, and how to get an appointment
+- [مشاورهٔ هوش مصنوعی به فارسی](${site.url}/fa/consult.md)
 
 ## ${plain(en.help.heading)}
 

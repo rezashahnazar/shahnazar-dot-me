@@ -30,7 +30,7 @@ export function ConsultPage({ content }: { content: PageContent }) {
       <main id="main" className="overflow-x-clip">
         <section className="page grid items-center gap-x-16 pt-6 lg:grid-cols-2 lg:pt-4">
           <div className="relative mx-auto w-full max-w-[24rem] max-lg:-mb-4 lg:order-1 lg:max-w-none">
-            <div className="light-turn absolute -inset-[18%]" />
+            <div className="light-turn pointer-events-none absolute -inset-[18%]" />
             <div className="relative aspect-[4/3] max-lg:aspect-[16/10]">
               <Turn />
             </div>
@@ -40,13 +40,13 @@ export function ConsultPage({ content }: { content: PageContent }) {
               <Rich>{text.heading}</Rich>
             </h1>
             <p className="type-lead mt-5 max-w-[32rem]">{text.lead}</p>
-            <a href="#start" className="button button-ink mt-7 lg:hidden">
+            <a href="#intake" className="button button-ink mt-7 lg:hidden">
               {text.begin}
             </a>
           </div>
         </section>
 
-        <section id="start" className="page pt-14 lg:pt-20">
+        <section id="intake" className="page pt-14 lg:pt-20">
           <h2 className="type-title">
             <Rich>{text.which}</Rich>
           </h2>
@@ -114,7 +114,7 @@ export function ConsultPage({ content }: { content: PageContent }) {
       <footer className="page pb-14 pt-28 text-center lg:pb-20 lg:pt-40">
         <p lang="en" dir="ltr" className="flex flex-col items-center gap-5 text-ink">
           <Dots state="open" className="h-7" />
-          <a href="#start" className="type-title font-extrabold">
+          <a href="#intake" className="type-title font-extrabold">
             Your call.
           </a>
         </p>

@@ -1,24 +1,35 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Strip } from "@/drawings/strip";
 import type { NavItem } from "./site-nav";
 
 interface Props {
   label: string;
+  closeLabel: string;
   items: NavItem[];
 }
 
 /** The phone's navigation: a full screen of large words, closed by tapping one. */
-export function SiteMenu({ label, items }: Props) {
+export function SiteMenu({ label, closeLabel, items }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const close = () => ref.current?.close();
+
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const dismiss = () => {
+      if (wide.matches) ref.current?.close();
+    };
+    wide.addEventListener("change", dismiss);
+    return () => wide.removeEventListener("change", dismiss);
+  }, []);
 
   return (
     <div className="lg:hidden">
       <button
         type="button"
         aria-label={label}
+        aria-haspopup="dialog"
         onClick={() => ref.current?.showModal()}
         className="-me-3 grid size-11 place-items-center text-ink"
       >
@@ -30,10 +41,10 @@ export function SiteMenu({ label, items }: Props) {
         ref={ref}
         aria-label={label}
         data-ground="night"
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-x-clip bg-night p-5 text-ink"
+        className="m-0 open:flex flex-col h-dvh max-h-none w-screen max-w-none overflow-x-clip overflow-y-auto overscroll-contain bg-night p-5 text-ink"
       >
         <form method="dialog" className="flex justify-end">
-          <button aria-label="Close" className="-me-3 -mt-2 grid size-11 place-items-center">
+          <button aria-label={closeLabel} className="-me-3 -mt-2 grid size-11 place-items-center">
             <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -48,7 +59,7 @@ export function SiteMenu({ label, items }: Props) {
             </li>
           ))}
         </ul>
-        <div className="absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+1.75rem)]" dir="ltr">
+        <div className="pointer-events-none -mx-5 mt-auto pb-[calc(env(safe-area-inset-bottom)+1.75rem)] pt-8" dir="ltr">
           <Strip />
         </div>
       </dialog>

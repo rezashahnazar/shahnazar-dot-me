@@ -75,7 +75,7 @@ export interface PageContent {
   meta: { title: string; description: string };
   skipLink: string;
   /** The four parts of the page, in order. The headings on the page use the same words. */
-  nav: { label: string; help: string; background: string; works: string; contact: string };
+  nav: { label: string; close: string; help: string; background: string; works: string; contact: string };
   otherLanguage: { label: string; href: "/" | "/fa"; locale: Locale };
   hero: {
     name: string;

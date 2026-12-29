@@ -3,11 +3,12 @@ import { consult } from "./consult";
 import { site } from "./profile";
 import type { Locale, PageContent } from "./types";
 
+export const metadata = { metadataBase: new URL(site.url) };
+
 export function pageMetadata(content: PageContent): Metadata {
   const { meta, path, locale } = content;
 
   return {
-    metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
     authors: [{ name: site.name.en, url: site.url }],
@@ -38,7 +39,6 @@ export function consultMetadata(locale: Locale): Metadata {
   const { meta, path } = consult[locale];
 
   return {
-    metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
     authors: [{ name: site.name.en, url: site.url }],

@@ -21,14 +21,27 @@ const TURN_MS = 4800;
  */
 export function FilmWall({ films, watch }: Props) {
   const wall = useRef<HTMLUListElement>(null);
-  const [running, setRunning] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const running = visible && !hovered;
   const [turn, setTurn] = useState(0);
 
   useEffect(() => {
-    if (!wall.current || !window.matchMedia("(hover: hover) and (min-width: 1024px)").matches) return;
-    const observer = new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting), { threshold: 0.6 });
-    observer.observe(wall.current);
-    return () => observer.disconnect();
+    const element = wall.current;
+    if (!element) return;
+    const wide = window.matchMedia("(hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    let inView = false;
+    const sync = () => setVisible(inView && wide.matches);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.6;
+      sync();
+    }, { threshold: 0.6 });
+    observer.observe(element);
+    wide.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      wide.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -40,8 +53,8 @@ export function FilmWall({ films, watch }: Props) {
   return (
     <ul
       ref={wall}
-      onPointerEnter={(event) => event.pointerType === "mouse" && setRunning(false)}
-      onPointerLeave={(event) => event.pointerType === "mouse" && setRunning(true)}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(false)}
       lang="en"
       dir="ltr"
       className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4"
@@ -61,6 +74,7 @@ function FilmCover({ film, watch, turn }: { film: Film; watch: string; turn: boo
   const video = useRef<HTMLVideoElement>(null);
   const [rolling, setRolling] = useState(false);
 
+  const [selected, setSelected] = useState(false);
   const roll = () => play(video.current);
   const stop = useCallback(() => {
     const clip = video.current;
@@ -71,10 +85,10 @@ function FilmCover({ film, watch, turn }: { film: Film; watch: string; turn: boo
   }, []);
 
   useEffect(() => {
-    if (!turn) return;
+    if (!turn && !selected) return;
     roll();
     return stop;
-  }, [stop, turn]);
+  }, [stop, turn, selected]);
 
   useEffect(() => {
     const clip = video.current;
@@ -104,10 +118,10 @@ function FilmCover({ film, watch, turn }: { film: Film; watch: string; turn: boo
       href={film.href}
       className="cover group block"
       data-rolling={rolling}
-      onPointerEnter={(event) => event.pointerType === "mouse" && roll()}
-      onPointerLeave={(event) => event.pointerType === "mouse" && stop()}
-      onFocus={roll}
-      onBlur={stop}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setSelected(true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && setSelected(false)}
+      onFocus={() => setSelected(true)}
+      onBlur={() => setSelected(false)}
     >
       <span className="relative block overflow-hidden rounded-lg">
         <Image

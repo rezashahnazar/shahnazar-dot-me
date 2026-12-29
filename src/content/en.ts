@@ -13,7 +13,7 @@ export const en: PageContent = {
       "Reza Shahnazar is a cardiologist and software engineer: personal AI consulting, AI in medicine, courses on AI agents and the ECG, and medical films.",
   },
   skipLink: "Skip to content",
-  nav: { label: "Menu", help: "Work with me", background: "Background", works: "Works", contact: "Contact" },
+  nav: { label: "Menu", close: "Close menu", help: "Work with me", background: "Background", works: "Works", contact: "Contact" },
   otherLanguage: { label: "فارسی", href: "/fa", locale: "fa" },
   hero: {
     name: "Reza Shahnazar, MD",

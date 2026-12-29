@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import waiting from "@/assets/clips/waiting.webp";
 import { openCall } from "@/content/films";
 import { Dots, Pair } from "./brand";
-import { Clip, allowed, play, useAmbient } from "./clip";
+import { Clip, allowed, useAmbient } from "./clip";
 import { Rich } from "./rich";
 
 type Scene = "waiting" | "answer" | "held";
@@ -20,21 +20,26 @@ export function OpenCall() {
   const [scene, setScene] = useState<Scene>("waiting");
   const wait = useRef<HTMLVideoElement>(null);
   const answer = useRef<HTMLVideoElement>(null);
-  useAmbient(wait, 0.2);
+  const attempt = useRef(0);
+  useAmbient(wait, 0.2, !choice);
 
   const call = (option: string) => {
     setChoice(option);
     const clip = answer.current;
     // Without footage (reduced motion, saved data) the last picture is the whole answer.
     if (!clip || !allowed()) return setScene("held");
+    const current = ++attempt.current;
     clip.currentTime = 0;
-    clip.addEventListener("playing", () => setScene("answer"), { once: true });
-    play(clip);
+    clip.play().then(
+      () => { if (attempt.current === current) setScene("answer"); },
+      () => { if (attempt.current === current) setScene("held"); },
+    );
   };
   const reopen = () => {
+    attempt.current++;
+    answer.current?.pause();
     setChoice(undefined);
     setScene("waiting");
-    play(wait.current);
   };
 
   const layer = "absolute inset-0 size-full object-cover object-[50%_20%]";
@@ -48,7 +53,7 @@ export function OpenCall() {
           name="answer"
           loop={false}
           videoRef={answer}
-          onEnded={() => setScene("held")}
+          onEnded={() => choice && setScene("held")}
           className={`${layer} ${scene === "waiting" ? "invisible" : ""}`}
         />
         {/* The cut the sweep has been building to. Loaded with the choice, so it is ready in time. */}

@@ -23,7 +23,7 @@ export function Intake({ content, doctor }: Props) {
   /** On a phone the list folds to the chosen sentence, so the slip follows on the same screen. */
   const [folded, setFolded] = useState(false);
   const [told, setTold] = useState<Told>({ name: "", goal: "", tried: "", when: "" });
-  const [state, setState] = useState<"free" | "missing" | "sent" | "copied">("free");
+  const [state, setState] = useState<"free" | "missing" | "sent" | "copied" | "manual">("free");
   const goal = useRef<HTMLTextAreaElement>(null);
   const top = useRef<HTMLDivElement>(null);
 
@@ -31,7 +31,11 @@ export function Intake({ content, doctor }: Props) {
   useEffect(() => {
     const follow = () => {
       const named = situations.find((one) => `#${one.id}` === window.location.hash);
-      if (!named) return;
+      if (!named) {
+        if (window.location.hash === "#intake") setFolded(false);
+        return;
+      }
+      setState("free");
       setChosen(named.id);
       setFolded(true);
       top.current?.scrollIntoView();
@@ -52,6 +56,11 @@ export function Intake({ content, doctor }: Props) {
     setState("free");
     setFolded(true);
   });
+
+  const changeReason = () => {
+    history.replaceState(history.state, "", "#intake");
+    setFolded(false);
+  };
 
   const visit = situations.find((one) => one.id === chosen)!;
   const message = compose(content, chosen, told, site.url);
@@ -75,7 +84,7 @@ export function Intake({ content, doctor }: Props) {
       await navigator.clipboard.writeText(message);
       setState("copied");
     } catch {
-      // No clipboard here. Telegram and email still carry the slip.
+      setState("manual");
     }
   };
   const write = (key: keyof Told) => ({
@@ -90,6 +99,10 @@ export function Intake({ content, doctor }: Props) {
     <div ref={top} className="consult-start mt-8 lg:mt-12 lg:grid lg:grid-cols-[1fr_31rem] lg:items-start lg:gap-x-20">
       <fieldset>
         <legend className="sr-only">{content.which.replaceAll("*", "")}</legend>
+        {/* A link to any reason lands at the top, even when its row is folded. */}
+        {situations.map(({ id }) => (
+          <span key={id} id={id} aria-hidden="true" className="block" />
+        ))}
         {situations.map((one) => {
           const on = one.id === chosen;
           return (
@@ -102,7 +115,9 @@ export function Intake({ content, doctor }: Props) {
                   checked={on}
                   onChange={() => setChosen(one.id)}
                   onClick={() => {
+                    setState("free");
                     setChosen(one.id);
+                    history.replaceState(history.state, "", `#${one.id}`);
                     setFolded(true);
                   }}
                   className="sr-only"
@@ -122,7 +137,7 @@ export function Intake({ content, doctor }: Props) {
           );
         })}
         {folded && (
-          <button type="button" onClick={() => setFolded(false)} className="link mt-1 min-h-11 lg:hidden">
+          <button type="button" onClick={changeReason} className="link mt-1 min-h-11 lg:hidden">
             {content.change}
           </button>
         )}
@@ -153,7 +168,7 @@ export function Intake({ content, doctor }: Props) {
           <label className="field">
             <span>{slip.goal}</span>
             <textarea ref={goal} rows={2} maxLength={700} required aria-invalid={state === "missing"} {...write("goal")} />
-            {state === "missing" && <b className="slip-missing">{slip.missing}</b>}
+            {state === "missing" && <b role="alert" className="slip-missing">{slip.missing}</b>}
           </label>
           <label className="field">
             <span>{slip.tried}</span>
@@ -177,8 +192,18 @@ export function Intake({ content, doctor }: Props) {
           </button>
         </div>
         <p className="mt-2 text-sm" role="status">
-          {state === "sent" ? slip.sent : slip.free}
+          {state === "missing" ? slip.free : slip[state]}
         </p>
+        {state === "manual" && (
+          <textarea
+            className="mt-2 w-full resize-y bg-transparent text-base"
+            aria-label={slip.copy}
+            rows={6}
+            readOnly
+            value={message}
+            onFocus={(event) => event.target.select()}
+          />
+        )}
       </div>
     </div>
   );

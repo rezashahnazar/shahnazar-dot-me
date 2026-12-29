@@ -19,6 +19,7 @@ export const fa: PageContent = {
   },
   skipLink: "رفتن به محتوای اصلی",
   nav: {
+    close: "بستن فهرست",
     label: "فهرست", // new
     help: "همکاری", // new
     background: "سوابق",

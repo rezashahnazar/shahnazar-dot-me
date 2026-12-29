@@ -3,7 +3,7 @@ import { Document } from "@/components/document";
 import { fa } from "@/content/fa";
 import { iranYekan } from "@/fonts/persian";
 
-export { viewport } from "@/content/metadata";
+export { metadata, viewport } from "@/content/metadata";
 
 export default function PersianLayout({ children }: { children: ReactNode }) {
   return (

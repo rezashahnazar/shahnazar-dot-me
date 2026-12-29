@@ -66,6 +66,10 @@
     scroll-padding-top: 5rem;
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     @apply bg-night text-body;
     font-family: var(--font-latin), system-ui, sans-serif;

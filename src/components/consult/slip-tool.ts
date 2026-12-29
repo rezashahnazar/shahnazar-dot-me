@@ -11,7 +11,7 @@ interface ModelContext {
       execute(input: Partial<Told> & { reason?: Situation }): Promise<string>;
     },
     options: { signal: AbortSignal },
-  ): Promise<unknown>;
+  ): void | Promise<unknown>;
 }
 
 /**
@@ -26,11 +26,11 @@ export function useSlipTool({ situations }: ConsultContent, fill: (reason: Situa
 
   useEffect(() => {
     const context = (document as Document & { modelContext?: ModelContext }).modelContext;
-    if (!context) return;
+    if (!context?.registerTool) return;
     const leaving = new AbortController();
     const text = (description: string) => ({ type: "string", description });
-    context
-      .registerTool(
+    async function register() {
+      await context?.registerTool(
         {
           name: "fill_visit_slip",
           description:
@@ -51,16 +51,22 @@ export function useSlipTool({ situations }: ConsultContent, fill: (reason: Situa
             required: ["reason", "goal"],
           },
           execute: async ({ reason, name = "", goal = "", tried = "", when = "" }) => {
+            if ([name, goal, tried, when].some((field) => typeof field !== "string")) return "Use text for each field.";
+            if (name.length > 80 || goal.length > 700 || tried.length > 500 || when.length > 160) {
+              return "Shorten the answers to fit the slip.";
+            }
             if (!goal.trim()) return "Not filled in: ask the visitor what they want to do or solve.";
             const known = situations.find((one) => one.id === reason);
-            latest.current(known?.id, { name, goal, tried, when });
+            if (!known) return "Choose a reason from the list.";
+            latest.current(known.id, { name, goal, tried, when });
             return "The slip is filled in and on the screen, not sent. Ask the visitor to read it and send it by Telegram or email.";
           },
         },
         { signal: leaving.signal },
-      )
-      // A trial feature that refuses must never break the form.
-      .catch(() => {});
+      );
+    }
+    // Experimental implementations may return void, reject or throw synchronously.
+    void register().catch(() => {});
     return () => leaving.abort();
   }, [situations]);
 }

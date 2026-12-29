@@ -36,7 +36,7 @@ export function Jumps() {
 
     const before = (event: MouseEvent) => {
       const link = (event.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
-      if (!link) return;
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       whole();
       const target = link.hash.length > 1 && document.getElementById(link.hash.slice(1));
       if (target) confirm(target);

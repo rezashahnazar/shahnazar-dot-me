@@ -12,6 +12,9 @@ pnpm dev        # http://localhost:3000
 pnpm typecheck
 pnpm lint
 pnpm build
+pnpm start
+# In another terminal, check the running server
+pnpm check:site
 ```
 
 ## Change the content
@@ -97,7 +100,7 @@ Structured data and Markdown say only what the page also shows.
 
 ## How the languages work
 
-Each language has its own root layout, in `src/app/(en)` and `src/app/(fa)`, so `lang` and `dir` are right in the first HTML. A visitor whose browser asks for Persian first goes from `/` to `/fa`. Choosing a language in the header sets a `lang` cookie, which wins from then on.
+Each language has its own root layout, in `src/app/(en)` and `src/app/(fa)`, so `lang` and `dir` are right in the first HTML. A visitor whose browser asks for Persian first goes from `/` to `/fa`. The header links specify the language in the URL, so they also work before hydration and without cookies. The server remembers the choice in a `lang` cookie. The browser removes the query parameter once the cookie is available.
 
 ## Fonts
 
