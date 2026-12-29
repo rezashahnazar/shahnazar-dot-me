@@ -55,3 +55,30 @@ test("Crawler files and localized missing pages", async () => {
     assert.equal((await get(path)).status, 404);
   }
 });
+
+for (const path of ["/", "/fa"]) {
+  test(`${path} pairs covers with books and keeps English citations left-to-right`, async () => {
+    const html = await (await get(path)).text();
+    const graph = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+      .flatMap(([, json]) => JSON.parse(json)["@graph"]);
+    const books = graph.filter((item) => item["@type"] === "Book");
+    const papers = graph.filter((item) => item["@type"] === "ScholarlyArticle");
+    assert.equal(books.length, 5);
+    assert.equal(new Set(books.map((book) => book.image)).size, books.length);
+    for (const book of books) {
+      assert.ok(html.includes(`href="${book.sameAs}"`));
+      assert.ok(html.includes(encodeURIComponent(new URL(book.image).pathname)));
+    }
+    assert.equal(papers.length, 4);
+    const citations = html.match(/<section id="papers".*?<\/section>/s)?.[0] ?? "";
+    const english = [...citations.matchAll(/<div lang="en" dir="ltr"[^>]*>(.*?)<\/div>/gs)];
+    for (const paper of papers) {
+      assert.ok(paper.genre);
+      assert.ok(english.some(([, entry]) => entry.includes(paper.headline) && entry.includes(paper.isPartOf.name)));
+    }
+    if (path === "/fa") {
+      assert.doesNotMatch(html, /برای سؤال دربارهٔ سلامت خودتان/);
+      assert.doesNotMatch(await (await get("/fa.md")).text(), /برای سؤال دربارهٔ سلامت خودتان/);
+    }
+  });
+}

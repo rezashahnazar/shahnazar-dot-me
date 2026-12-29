@@ -144,6 +144,7 @@ export function JsonLd({ content }: { content: PageContent }) {
     ...content.books.entries.map((book) => ({
       "@type": "Book",
       name: book.title,
+      image: new URL(book.cover.image.src, site.url).href,
       inLanguage: "fa",
       author: { "@id": personId },
       publisher: { "@type": "Organization", name: book.at },
@@ -169,9 +170,11 @@ export function JsonLd({ content }: { content: PageContent }) {
     ...content.papers.entries.map((paper) => ({
       "@type": "ScholarlyArticle",
       headline: paper.title,
+      genre: paper.kind.en,
+      inLanguage: "en",
       datePublished: paper.period,
       author: { "@id": personId },
-      isPartOf: { "@type": "Periodical", name: paper.at },
+      isPartOf: { "@type": paper.kind.en === "Preprint" ? "WebSite" : "Periodical", name: paper.at },
       sameAs: paper.href,
     })),
   ];

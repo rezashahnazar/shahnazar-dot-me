@@ -30,6 +30,7 @@ export function LanguageLink({ href, locale, label }: Props) {
     <a
       href={`${href}?lang=${locale}`}
       lang={locale}
+      dir={locale === "fa" ? "rtl" : "ltr"}
       hrefLang={locale}
       onClick={(event) => {
         event.currentTarget.hash = location.hash;

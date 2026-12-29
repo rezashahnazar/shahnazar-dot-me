@@ -1,3 +1,4 @@
+import { editions } from "./books";
 import { papers } from "./papers";
 import { medicalRegister, syncopeAi } from "./profile";
 import type { PageContent } from "./types";
@@ -260,32 +261,32 @@ export const en: PageContent = {
         title: "Classical Genetics",
         at: "Fatemi",
         note: "Five printings, more than 5,000 copies sold.",
-        href: "https://www.digikala.com/product/dkp-1902503/",
+        ...editions.genetics,
       },
       {
         period: "2010 to 2022",
         title: "Essentials of Biostatistics",
         at: "Danesh Pazhuhan Javan",
-        href: "https://www.digikala.com/product/dkp-13792425/",
+        ...editions.biostatistics,
       },
       {
         period: "2023",
         title: "Iran Biology Olympiads, first stage",
         at: "Danesh Pazhuhan Javan",
-        href: "https://www.digikala.com/product/dkp-10066431/",
+        ...editions.firstStage,
       },
       {
         period: "2023",
         title: "Iran Biology Olympiads, second stage",
         at: "Danesh Pazhuhan Javan",
-        href: "https://www.digikala.com/product/dkp-10066813/",
+        ...editions.secondStage,
       },
       {
         period: "2023",
         title: "International Biology Olympiads",
         at: "Danesh Pazhuhan Javan",
         note: "Compiled under my supervision.",
-        href: "https://www.digikala.com/product/dkp-10106563/",
+        ...editions.international,
       },
     ],
   },

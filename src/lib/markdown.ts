@@ -104,7 +104,12 @@ export function pageMarkdown(content: PageContent): string {
       `#### ${plain(music.score.heading)}`,
       `${music.score.body} ${link(music.score.reel, scoreReel)}`,
     ].join("\n\n"),
-    ...[content.books, content.papers, content.talks].map(group),
+    group(content.books),
+    group({
+      ...content.papers,
+      entries: content.papers.entries.map((paper) => ({ ...paper, note: paper.kind[content.locale] })),
+    }),
+    group(content.talks),
 
     `## ${nav.contact}\n\n${list([
       site.email,
@@ -112,7 +117,8 @@ export function pageMarkdown(content: PageContent): string {
       ...(end.phone ? [`${end.phone.number}. ${end.phone.note}`] : []),
       ...profiles.map((profile) => link(profile.label, profile.href)),
       link(otherLanguage.label, `${site.url}${otherLanguage.href}`),
-    ])}\n\n${help.boundary}`,
+    ])}`,
+    help.boundary,
   ];
 
   return `${sections.filter(Boolean).join("\n\n")}\n`;

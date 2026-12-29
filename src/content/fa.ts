@@ -1,3 +1,4 @@
+import { editions } from "./books";
 import { papers } from "./papers";
 import { medicalRegister, syncopeAi } from "./profile";
 import type { PageContent } from "./types";
@@ -46,7 +47,7 @@ export const fa: PageContent = {
   // new, all of it
   help: {
     heading: "همکاری **با من**",
-    doors: { storytelling: "انیمیشن علمی", visit: "مسئله‌تان را بیاورید", course: "پژوهش با هوش مصنوعی", invite: "دعوتم کنید" },
+    doors: { storytelling: "انیمیشن علمی", visit: "مشاوره", course: "پژوهش با هوش مصنوعی", invite: "دعوتم کنید" },
     visit: {
       id: "private-sessions",
       title: "ویزیت **کار شما**",
@@ -94,7 +95,6 @@ export const fa: PageContent = {
       },
     ],
     write: "ایمیل",
-    boundary: "برای سؤال دربارهٔ سلامت خودتان، به پزشک خودتان مراجعه کنید.",
   },
   background: {
     heading: "**سوابق**",
@@ -316,39 +316,39 @@ export const fa: PageContent = {
     },
   },
   books: {
-    heading: "تالیفات",
+    heading: "کتاب‌ها",
     entries: [
       {
         period: "۱۳۹۲ تا ۱۳۹۹",
         title: "ژنتیک کلاسیک",
         at: "انتشارات فاطمی",
         note: "۵ چاپ، بیش از ۵۰۰۰ نسخه فروش",
-        href: "https://www.digikala.com/product/dkp-1902503/",
+        ...editions.genetics,
       },
       {
         period: "۱۳۸۹ تا ۱۴۰۱",
         title: "مبانی آمار زیستی",
         at: "انتشارات دانش‌پژوهان جوان",
-        href: "https://www.digikala.com/product/dkp-13792425/",
+        ...editions.biostatistics,
       },
       {
         period: "۱۴۰۲",
         title: "المپیادهای زیست‌شناسی ایران (مرحله اول)",
         at: "انتشارات دانش‌پژوهان جوان",
-        href: "https://www.digikala.com/product/dkp-10066431/",
+        ...editions.firstStage,
       },
       {
         period: "۱۴۰۲",
         title: "المپیادهای زیست‌شناسی ایران (مرحله دوم)",
         at: "انتشارات دانش‌پژوهان جوان",
-        href: "https://www.digikala.com/product/dkp-10066813/",
+        ...editions.secondStage,
       },
       {
         period: "۱۴۰۲",
         title: "المپیادهای جهانی زیست‌شناسی",
         at: "انتشارات دانش‌پژوهان جوان",
         note: "تدوین و انتشار زیر نظر رضا شاه‌نظر",
-        href: "https://www.digikala.com/product/dkp-10106563/",
+        ...editions.international,
       },
     ],
   },

@@ -35,7 +35,7 @@ const Panel = ({ id, light, drawing, now, title, titleProps, body, action, class
           {now}
         </p>
       )}
-      <h3 id={`${id}-title`} {...titleProps} className="type-panel rtl:text-right">
+      <h3 id={`${id}-title`} {...titleProps} className="type-panel text-start">
         {title}
       </h3>
       <p className="mt-4 max-w-[34rem]">{body}</p>

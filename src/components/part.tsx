@@ -22,7 +22,7 @@ export function Part({ id, name, ground, heading, beside, children }: PartProps)
   return (
     <section id={id} data-part={name} data-ground={ground} aria-labelledby={`${id}-title`} className="part">
       <div className="page">
-        <div className="gap-x-14 lg:grid lg:grid-cols-[7fr_5fr] lg:items-end">
+        <div className={`gap-x-10 lg:grid lg:items-end ${ground === "paper" ? "lg:grid-cols-[auto_1fr]" : "lg:grid-cols-[7fr_5fr]"}`}>
           <h2 id={`${id}-title`} className="type-part">
             <Rich>{heading}</Rich>
           </h2>
@@ -36,7 +36,7 @@ export function Part({ id, name, ground, heading, beside, children }: PartProps)
 
 /** What a part holds, as links in the order they appear. */
 export const Index = ({ items }: { items: { href: string; label: string; className?: string }[] }) => (
-  <ul className="index type-lead flex flex-wrap gap-x-7 gap-y-0.5">
+  <ul className="index">
     {items.map((item) => (
       <li key={item.href} className={item.className}>
         <a href={item.href}>{item.label}</a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { textDirection } from "@/lib/direction";
 import { activeAt, digits, roles, yearOf } from "@/content/life";
 import type { Locale, PageContent } from "@/content/types";
 import { BEAT_MS } from "@/pulse/clock";
@@ -110,7 +111,7 @@ function Chart({ life, locale, onRead, reading }: ChartProps) {
                   top: percent(WIDE.base[role.subject] - WIDE.lift - topLane(role) * WIDE.step - 29, WIDE.height),
                 }}
               >
-                {role.mark[locale]}
+                <bdi {...textDirection(role.mark[locale])}>{role.mark[locale]}</bdi>
               </span>
             ),
         )}
@@ -155,8 +156,8 @@ export function CareerWide({ life, locale }: Props) {
             <dd className="mt-3 min-w-0 space-y-2.5">
               {rows.map((row) => (
                 <p key={row.title}>
-                  <span className="block text-ink">{row.title}</span>
-                  {row.at.length > 0 && <span className="type-small block">{row.at.join(life.and)}</span>}
+                  <span {...textDirection(row.title)} className="block text-start text-ink">{row.title}</span>
+                  {row.at.length > 0 && <span {...textDirection(row.at.join(life.and))} className="type-small block text-start">{row.at.join(life.and)}</span>}
                 </p>
               ))}
             </dd>

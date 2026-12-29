@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
-import { fa } from "@/content/fa";
+import { textDirection } from "@/lib/direction";
 import { films as covers, scoreReel } from "@/content/films";
 import { links } from "@/content/profile";
 import { songs, type Song } from "@/content/songs";
 import type { Entry, Locale, PageContent } from "@/content/types";
-import { Artery, Nerve, Splice } from "@/drawings/papers";
 import { Score } from "@/drawings/score";
 import { SongDrawing } from "@/drawings/song";
 import { Voices } from "@/drawings/voices";
@@ -12,24 +11,20 @@ import { BookShelf } from "./book-shelf";
 import { FilmWall } from "./film-wall";
 import { OpenCall } from "./open-call";
 import { Index, Part, Room } from "./part";
+import { Research } from "./research";
 import { Rich } from "./rich";
 
-/** The drawing beside each paper, in the order of papers.ts. */
-const SUBJECTS = [<Nerve key="nerve" />, <Artery key="artery" />, <Splice key="splice" />, <Splice key="skip" skip />];
-
-/** One published thing: its title, where, and when. The same three ranks everywhere. */
-function Facts({ entry, latin = false, children }: { entry: Entry; latin?: boolean; children?: ReactNode }) {
-  const direction = latin ? { lang: "en", dir: "ltr" as const } : {};
+function Facts({ entry, children }: { entry: Entry; children?: ReactNode }) {
   return (
     <a href={entry.href} className="group block">
       {children}
       <span
-        {...direction}
-        className="block font-extrabold leading-snug text-ink underline decoration-hair underline-offset-4 transition-colors group-hover:decoration-current rtl:text-right"
+        {...textDirection(entry.title)}
+        className="block font-extrabold leading-snug text-ink underline decoration-hair underline-offset-4 transition-colors group-hover:decoration-current text-start"
       >
         {entry.title}
       </span>
-      <span {...direction} className="type-small mt-1 block rtl:text-right">
+      <span {...textDirection(entry.at ?? "")} className="type-small mt-1 block text-start">
         {entry.at}
       </span>
       {entry.note && <span className="type-small block">{entry.note}</span>}
@@ -124,35 +119,18 @@ export function Works({ content }: { content: PageContent }) {
                 </a>
               </p>
             </div>
-            <p lang="en" dir="ltr" className="mt-6 text-sm text-quiet rtl:text-right">
+            <p lang="en" dir="ltr" className="mt-6 text-sm text-quiet text-start">
               Reverb: Spokane Woman’s Club, OpenAIR library; EMT 140 plate, Greg Hopkins. Both CC BY.
             </p>
           </article>
         </Room>
 
         <Room id="publications" name={books.heading} note={books.lead && <p>{books.lead}</p>}>
-          <div className="shelf-section gap-x-14 xl:grid xl:grid-cols-[1.15fr_1fr] xl:items-end">
-            {/* The books are in Persian, so their spines are too, on both pages. */}
-            <BookShelf titles={fa.books.entries.map((book) => book.title)} />
-            <ul className="shelf-list mt-9 grid gap-x-10 gap-y-5 sm:grid-cols-2 xl:mt-0 xl:grid-cols-1">
-              {books.entries.map((book) => (
-                <li key={book.title}>
-                  <Facts entry={book} />
-                </li>
-              ))}
-            </ul>
-          </div>
+          <BookShelf books={books.entries} />
         </Room>
 
         <Room id="papers" name={papers.heading} note={papers.lead && <p>{papers.lead}</p>}>
-          <ul className="grid gap-x-14 gap-y-9 xl:grid-cols-2">
-            {papers.entries.map((paper, i) => (
-              <li key={paper.href} className="grid grid-cols-[4.5rem_1fr] gap-5">
-                <span className="aspect-square">{SUBJECTS[i]}</span>
-                <Facts entry={paper} latin />
-              </li>
-            ))}
-          </ul>
+          <Research papers={papers.entries} locale={locale} />
         </Room>
 
         <Room id="conversations" name={talks.heading} note={talks.lead && <p>{talks.lead}</p>}>

@@ -1,17 +1,16 @@
 import type { Entry, EntryGroup } from "@/content/types";
 import type { Subject } from "@/pulse/ink";
+import { textDirection } from "@/lib/direction";
 import { RecordDisclosure } from "./record-disclosure";
 
-function Item({ entry, latin }: { entry: Entry; latin: boolean }) {
-  const direction = latin ? { lang: "en", dir: "ltr" as const } : {};
-
+function Item({ entry }: { entry: Entry }) {
   return (
     <li>
-      <p {...direction} className={`rtl:text-right ${latin ? "font-medium text-ink" : ""}`}>
+      <p {...textDirection(entry.title)} className="text-start">
         {entry.href ? (
           <a
             href={entry.href}
-            className={`${latin ? "" : "font-extrabold"} text-ink underline decoration-hair underline-offset-4 transition-colors hover:decoration-gold`}
+            className="font-extrabold text-ink underline decoration-hair underline-offset-4 transition-colors hover:decoration-gold"
           >
             {entry.title}
           </a>
@@ -20,7 +19,7 @@ function Item({ entry, latin }: { entry: Entry; latin: boolean }) {
         )}
       </p>
       {entry.at && (
-        <p {...direction} className="type-small mt-1 rtl:text-right">
+        <p {...textDirection(entry.at)} className="type-small mt-1 text-start">
           {entry.at}
         </p>
       )}
@@ -53,16 +52,15 @@ interface Props {
   id?: string;
   subject: Subject;
   group: EntryGroup;
-  latin?: boolean;
   /** Open on phones too. Every column is open on a wide screen. */
   open?: boolean;
 }
 
 /** One column of dated facts: study, teaching, work, books, papers or talks. */
-export function RecordColumn({ id, subject, group, latin = false, open = false }: Props) {
+export function RecordColumn({ id, subject, group, open = false }: Props) {
   const list = (entries: Entry[]) =>
     entries.map((entry) => (
-      <Item key={`${entry.title}${entry.at ?? ""}${entry.period}`} entry={entry} latin={latin} />
+      <Item key={`${entry.title}${entry.at ?? ""}${entry.period}`} entry={entry} />
     ));
 
   return (

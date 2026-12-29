@@ -30,7 +30,8 @@ All text and links live in `src/content`:
 | `score.ts` | The notes of thirteen seconds of a film score, copied from the score itself |
 | `consult.ts` | A visit for your work (`/consult`): what brings a person in, the visit that fits, and the slip a visitor sends |
 | `course.ts` | Course dates, prices (Persian page only) and registration links |
-| `papers.ts` | Papers, shared by both languages |
+| `books.ts` | The five editions and their covers in `src/assets/books`, sourced from the linked Digikala listings |
+| `papers.ts` | Original citations, publication types, research questions and thumbnail captions in both languages |
 | `profile.ts` | Name, email, profiles, the medical register record and SyncopeAI |
 
 Headings use two marks: `**word**` is heavy, `[word]` is heavy and gold. Gold marks one phrase per frame.
@@ -60,7 +61,7 @@ It comes from the films: a near-black frame, Bricolage Grotesque in two weights,
 | `vector.tsx` | The heart's vector and its shadow on lead II, from leads I and II |
 | `workshop.tsx`, `layers.tsx`, `filmstrip.tsx`, `voices.tsx` | The other services, and the interviews |
 | `loops.tsx`, `icons.tsx` | The course, as a pressure-volume loop, and its signs |
-| `papers.tsx` | The subject of each paper |
+| `papers.tsx` | Research illustrations. The counts come from [the cranial nerve study](https://pubmed.ncbi.nlm.nih.gov/37090887/) and [the Pars Cohort analysis](https://pubmed.ncbi.nlm.nih.gov/37252217/) |
 | `covers.tsx`, `strip.tsx`, `lead-off.tsx` | The four covers, the phone menu, the missing page |
 
 ## The order of the page

@@ -1,3 +1,5 @@
+import type { Book } from "./books";
+import type { Paper } from "./papers";
 import type { Sign } from "@/drawings/icons";
 
 export type Locale = "en" | "fa";
@@ -95,7 +97,7 @@ export interface PageContent {
     invite: { heading: string; note: string };
     items: HelpItem[];
     write: string;
-    boundary: string;
+    boundary?: string;
   };
   /** Part two: who he is, in plain sentences. People and search engines quote this. */
   background: { heading: string; about: string };
@@ -151,8 +153,8 @@ export interface PageContent {
   medicine: EntryGroup;
   teaching: EntryGroup;
   work: EntryGroup;
-  books: EntryGroup;
-  papers: EntryGroup;
+  books: Omit<EntryGroup, "entries"> & { entries: Book[] };
+  papers: Omit<EntryGroup, "entries"> & { entries: Paper[] };
   talks: EntryGroup;
   /** The songs are in songs.ts. `stages` name the five parts of the drawing. */
   music: {

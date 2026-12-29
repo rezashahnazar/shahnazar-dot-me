@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { textDirection } from "@/lib/direction";
 import { activeAt, digits, yearOf } from "@/content/life";
 import type { Locale, PageContent } from "@/content/types";
 import { BEAT_MS } from "@/pulse/clock";
@@ -185,7 +186,8 @@ export function CareerPhone({ life, locale }: Props) {
                 <span className="sr-only">{life.leads[one.lead]}: </span>
                 {one.rows.map((row) => (
                   <p key={row.title}>
-                    <b>{row.title}</b> <span className="text-quiet">{row.at.join(life.and)}</span>
+                    <b {...textDirection(row.title)}>{row.title}</b>{" "}
+                    <span {...textDirection(row.at.join(life.and))} className="text-quiet">{row.at.join(life.and)}</span>
                   </p>
                 ))}
               </div>

@@ -88,6 +88,7 @@ export function Intake({ content, doctor }: Props) {
     }
   };
   const write = (key: keyof Told) => ({
+    dir: "auto",
     value: told[key],
     onChange: (event: { target: { value: string } }) => {
       setTold({ ...told, [key]: event.target.value });
@@ -199,6 +200,7 @@ export function Intake({ content, doctor }: Props) {
             className="mt-2 w-full resize-y bg-transparent text-base"
             aria-label={slip.copy}
             rows={6}
+            dir="auto"
             readOnly
             value={message}
             onFocus={(event) => event.target.select()}
